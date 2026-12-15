@@ -1,0 +1,275 @@
+{
+  "primary_preserved": {
+    "contrast": "learned_gru minus distance_gru",
+    "metric": "gap_end_error",
+    "gap_seconds": 1.0,
+    "unit": "meters",
+    "difference": -0.0035723257692009476,
+    "ci95": [
+      -0.010235370456320036,
+      0.00318579469439436
+    ],
+    "source_group_clusters": 284,
+    "bootstrap_draws": 2000,
+    "seeds_per_model": {
+      "learned_gru": 3,
+      "distance_gru": 3
+    },
+    "interpretation": "Negative favors learned weights; source-group bootstrap conditional on this dataset and fitted seeds, not WOMD-wide evidence."
+  },
+  "exploratory_family": [
+    {
+      "difference_m": -0.39629562841357574,
+      "ci95": [
+        -0.5221227384770994,
+        -0.2758115414572064
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "target_gru",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.36436083988218493,
+      "ci95": [
+        -0.5081097014559641,
+        -0.2295404005069
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "target_map_gru",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.4111320357968941,
+      "ci95": [
+        -0.5813484185935996,
+        -0.2522148490411435
+      ],
+      "approximate_centered_bootstrap_p": 9.99950002499875e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "equal_gru",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.46873930061542585,
+      "ci95": [
+        -0.6380336616778857,
+        -0.3107815760209001
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "distance_gru",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.49409810880302,
+      "ci95": [
+        -0.6824014590605081,
+        -0.3150028909013806
+      ],
+      "approximate_centered_bootstrap_p": 9.99950002499875e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "learned_gru",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.5486310350061773,
+      "ci95": [
+        -0.7272980626359,
+        -0.3808272177614324
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "transformer",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.6525368066781283,
+      "ci95": [
+        -0.8287519780270178,
+        -0.4840510666596704
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "scene_attention",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.39450568938655506,
+      "ci95": [
+        -0.5501365476402591,
+        -0.24514639136096794
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "tcn_scene",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.4639597455337334,
+      "ci95": [
+        -0.615614085957759,
+        -0.32030892467792066
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "graph_attention",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.5857678070106608,
+      "ci95": [
+        -0.7594940805661207,
+        -0.4214367824205235
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "latent_attention",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": -0.6518815626145136,
+      "ci95": [
+        -0.8121654554706889,
+        -0.4992428880308605
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "conditional_vae",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    },
+    {
+      "difference_m": 1.6081320121995022,
+      "ci95": [
+        1.4029909016663082,
+        1.808510930219448
+      ],
+      "approximate_centered_bootstrap_p": 4.999750012499375e-05,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors named neural method; positive favors baseline",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "model": "trajectory_diffusion",
+      "baseline": "cv",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "seed_count": 3,
+      "holm_adjusted_approximate_p": 0.000599970001499925
+    }
+  ],
+  "procedure": "12 prespecified neural-minus-CV one-second pointADE comparisons; 20,000 paired source-cluster draws; two-sided centered-null approximate p; Holm stepdown.",
+  "bootstrap_seed": 2026,
+  "numpy_version": "2.5.4",
+  "quantile_method": "linear",
+  "cluster_order": "lexicographically sorted group_id",
+  "common_resampling": "same source order and seed across all12contrasts",
+  "limitations": [
+    "Nominal95% intervals are not multiplicity-adjusted; Holm applies to the reported approximate p values.",
+    "Inference is conditional on three fitted training/sampling seeds and detected source groups.",
+    "Centered cluster-bootstrap p values are asymptotic approximations, not exact randomized-treatment tests.",
+    "Cross-record source dependence may remain after negative overlap screening.",
+    "Architecture family, parameter count, objective, and sampled point-decision rule differ; a difference does not isolate one mechanism."
+  ]
+}

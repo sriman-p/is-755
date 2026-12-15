@@ -1,0 +1,18 @@
+{
+  "model": "target_gru",
+  "seed": 2,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 16,
+  "validation_score": 1.7090043483009798,
+  "elapsed_seconds": 55.62239599227905,
+  "parameters_allocated": 97161,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/target_gru_seed2_none/best.pt",
+  "training_fingerprint": "e281255cd889fca73aa7068d976dca30fbdcceb058fc8c320dddeec19983f3d0",
+  "checkpoint_sha256": "466a3a38e9029ea4cae6a36881fbd9ea7692353764a39c03e8d47370c1e4eef9",
+  "output_sha256": {
+    "validation_predictions.csv": "3c59b9af310602a0896c6931db91e44a1618f6cfde2ad2509b2fb87de3b60975",
+    "training.csv": "56ae2a93301bf299ecf8311583ee579ac7a405024123b9be353d1873cdf55ded"
+  }
+}

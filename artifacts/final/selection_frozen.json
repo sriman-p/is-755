@@ -1,0 +1,189 @@
+{
+  "selected_model": "scene_attention",
+  "mean_validation_score": 1.5244491222809453,
+  "candidate_scope": "12 trainable neural architectures; CV/CA are external reference baselines",
+  "selection_rule": "minimum mean validation score across three seeds",
+  "tie_break": "lexicographic model name",
+  "validation_utility": "mean pointADE across4gaps plusmean gap-end error acrossnonzero gaps",
+  "leaderboard": [
+    {
+      "model": "scene_attention",
+      "mean_validation_score": 1.5244491222809453,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        17,
+        17,
+        18
+      ]
+    },
+    {
+      "model": "conditional_vae",
+      "mean_validation_score": 1.5466474215007124,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        13,
+        18,
+        11
+      ]
+    },
+    {
+      "model": "latent_attention",
+      "mean_validation_score": 1.61198967658882,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "model": "transformer",
+      "mean_validation_score": 1.7490796368127715,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "model": "distance_gru",
+      "mean_validation_score": 1.756417973236564,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        17
+      ]
+    },
+    {
+      "model": "learned_gru",
+      "mean_validation_score": 1.758029614745781,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "model": "target_gru",
+      "mean_validation_score": 1.774106601213794,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        16,
+        17,
+        16
+      ]
+    },
+    {
+      "model": "tcn_scene",
+      "mean_validation_score": 1.7940394003896047,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        18
+      ]
+    },
+    {
+      "model": "graph_attention",
+      "mean_validation_score": 1.7951732628249273,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        14,
+        16,
+        15
+      ]
+    },
+    {
+      "model": "equal_gru",
+      "mean_validation_score": 1.827544478017905,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        18,
+        14
+      ]
+    },
+    {
+      "model": "target_map_gru",
+      "mean_validation_score": 1.879167094695745,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        18,
+        17,
+        11
+      ]
+    },
+    {
+      "model": "trajectory_diffusion",
+      "mean_validation_score": 3.9318596320638886,
+      "fitted_seeds": [
+        0,
+        1,
+        2
+      ],
+      "selected_epochs": [
+        6,
+        6,
+        5
+      ]
+    }
+  ],
+  "external_scores_opened": false,
+  "frozen_at_utc": "2026-11-09T03:15:51.080518+00:00",
+  "training_complete_sha256": "cbb38864ad95e50a1a5645d79e37f189bbb5426bbd3eeed9dd138e1246d6e455",
+  "protocol_sha256": "fd16611615753db57bbe7e2a442fbddbe9ed0703a27345e6d990ddda7ef3d1a2",
+  "ablation_cases": [
+    "no_neighbors",
+    "no_maps",
+    "context16_32",
+    "context8_64",
+    "context16_64"
+  ]
+}

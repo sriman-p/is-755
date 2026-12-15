@@ -1,0 +1,90 @@
+{
+  "title": "IS755 vehicle position reconstruction and trajectory forecasting",
+  "model": "scene_attention",
+  "checkpoint": "selected_model_seed0.pt",
+  "seed": 0,
+  "selected_epoch": 17,
+  "selection": "Architecture minimizes mean three-seed tuning utility; seed0 is a fixed representative, not chosen on external scores.",
+  "validation_score_seed0": 1.5145932110261964,
+  "mean_validation_utility": 1.5244491222809453,
+  "checkpoint_sha256": "32cb7232010fb743ebf10216eca89108978ecba86daa9d74f96caa4029efe879",
+  "fit_data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "required_code": "src/is755_motion; load with build_model(checkpoint[model], hidden=checkpoint[hidden], modes=6)",
+  "input_shapes": {
+    "target": [
+      "B",
+      41,
+      6
+    ],
+    "target_valid": [
+      "B",
+      41
+    ],
+    "neighbors": [
+      "B",
+      41,
+      8,
+      6
+    ],
+    "neighbors_valid": [
+      "B",
+      41,
+      8
+    ],
+    "maps": [
+      "B",
+      32,
+      4
+    ],
+    "map_valid": [
+      "B",
+      32
+    ],
+    "gap_steps": [
+      "B"
+    ],
+    "relative_times": [
+      "B",
+      71
+    ]
+  },
+  "input_features": [
+    "x",
+    "y",
+    "vx",
+    "vy",
+    "sin_heading",
+    "cos_heading"
+  ],
+  "coordinates": "Last observed target center and heading; x/y meters, velocity m/s, real timestamp offsets.",
+  "observations": "Exactly21visible target states; missing/invalid states zero with masks. Neighbor prefixes through current hidden step only.",
+  "forecast_horizon": "Indices41..70 after sharedcutoff40, approximately3seconds; gap lengths0,.5,1,2seconds.",
+  "outputs": {
+    "reconstruction": [
+      "B",
+      20,
+      2
+    ],
+    "trajectories": [
+      "B",
+      6,
+      30,
+      2
+    ],
+    "logits": [
+      "B",
+      6
+    ]
+  },
+  "point_decision_rule": "Highest-logit complete trajectory",
+  "sampling": "For unranked models pass sample_seed from FinalDataset for per-case hash-fixed noise; no labels required.",
+  "torch_version": "2.15.0",
+  "device": "cpu",
+  "scope": "Offline custom annotation-masking benchmark, not an official challenge reproduction or deployed driving system.",
+  "limitations": [
+    "Data convenience sample and complete-label selection; context limits8neighbors/32lane points.",
+    "Mode logits are not demonstrated calibrated probabilities; generative samples are unranked.",
+    "No physical-occlusion, online sensing, closed-loop collision, or deployment validation.",
+    "The final report describes full repeated-seed results; this single checkpoint is only an inference handoff."
+  ]
+}

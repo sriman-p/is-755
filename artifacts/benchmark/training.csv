@@ -1,0 +1,2 @@
+model,seed,epoch,train_loss,val_ade_top1,val_gap_end_error,val_score
+learned_gru,0,1,24.209467887878418,2.95270957108587,0.4089684549175824,3.3616780260034527

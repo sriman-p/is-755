@@ -1,0 +1,18 @@
+{
+  "model": "transformer",
+  "seed": 2,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 18,
+  "validation_score": 1.6404832525292303,
+  "elapsed_seconds": 158.97259879112244,
+  "parameters_allocated": 125385,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/transformer_seed2_none/best.pt",
+  "training_fingerprint": "143668523d59c48fd3c4eedcb0c893d372c9eee7312e55260ae859ea51b7c6b8",
+  "checkpoint_sha256": "e61bef53edd0dda7616e204c6ce62b4b8104a14a20a3860dc0ce25bc84760515",
+  "output_sha256": {
+    "validation_predictions.csv": "ccf7afefce0af38b5da32b7f45da6fc0a92d48eb8dfac99947f74ca3a238e696",
+    "training.csv": "155c24078996d3257d419371005048a073b610863eeece173b4b226263342c5d"
+  }
+}

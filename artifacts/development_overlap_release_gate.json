@@ -1,0 +1,235 @@
+{
+  "release_status": "cleared",
+  "model_performance_read": false,
+  "source_files": [
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00000-of-01000",
+      "cohort": "development",
+      "sha256": "7e4162b2eff3e597124e13405d3a783976453865aba0021dc1416ea904432a6f",
+      "records_scanned": 75,
+      "valid_records": 75,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "cohort": "development",
+      "sha256": "37868a008a384aa70172be3521035b33051f5dfafa0ebd0b56305a1685ee29dc",
+      "records_scanned": 74,
+      "valid_records": 73,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00002-of-01000",
+      "cohort": "development",
+      "sha256": "b2a9b9cf333223940d2e416f8c466659b124e18affac08bac90c51373c8c93b4",
+      "records_scanned": 66,
+      "valid_records": 66,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00003-of-01000",
+      "cohort": "development",
+      "sha256": "faae7830ec3dcef6553b4cae94c3060de5de49179bb0d02141ed449f6c150f99",
+      "records_scanned": 78,
+      "valid_records": 78,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/raw/motion_data_one_scenario.tfrecord",
+      "cohort": "development_fixture",
+      "sha256": "953f907b38e009ed5dfd34f8d33c3bfec3f815ddc66e68ac37eda6fec6510be3",
+      "records_scanned": 1,
+      "valid_records": 1,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/raw/womd_scenario_input.tfrecord",
+      "cohort": "development_fixture",
+      "sha256": "a0a714e107038c20054b3d37655bb635da4bd8b542f61439db1de31aea7d4f3b",
+      "records_scanned": 1,
+      "valid_records": 1,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00004-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "9b0731468597b52d411d50c9cee3fe39da35bfd799659c6a071d06e09c946e44",
+      "records_scanned": 70,
+      "valid_records": 70,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00005-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "a0142a940b9f258282aa85f491b54c245b779f0eb81477822f339e3588362e66",
+      "records_scanned": 65,
+      "valid_records": 65,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00006-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "b2ec322e11f55e997f7b4ac4eb017d53e75f33cf63e127099cf8b716b86db0a6",
+      "records_scanned": 85,
+      "valid_records": 85,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00007-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "39c5b3d0b57e7b2c76d4dd787da5760b742e30d9bb76442827905e9e49f07a04",
+      "records_scanned": 72,
+      "valid_records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00008-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "38aaaa761ffabe74819a1be14c27159fa61243d387fd6039eaf834c5e7a9b6a5",
+      "records_scanned": 80,
+      "valid_records": 80,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00009-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "0b49cd0ac65597309346fec54db0bc5ab3a92ca1a77a5de5dede2afae6a7ac05",
+      "records_scanned": 80,
+      "valid_records": 80,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00010-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "91b52656a589f170de62efb3da40ff04d5c0566e57248199bce814867c0e2ad3",
+      "records_scanned": 78,
+      "valid_records": 78,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00011-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "84c8803f6625682ed75a1527001799278f221edd93faa0770ed2cadaccb03222",
+      "records_scanned": 72,
+      "valid_records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "96a117d00e84bb381a009965fc6040cc934c301bc3ad393cab951e5b8fdb1d67",
+      "records_scanned": 76,
+      "valid_records": 74,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00013-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "e319b7a40e402ec48f64c573708fac7ce09a892b8756cc108d56509068abb861",
+      "records_scanned": 67,
+      "valid_records": 67,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00014-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "1883f96bef64eee3710c8bbe223d32a2270a9e395914e2c9b548391f705c6a26",
+      "records_scanned": 83,
+      "valid_records": 83,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00015-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "1d7e090e6a81780249c17d6009524cf03949853b812aed21e8d5802838911f98",
+      "records_scanned": 61,
+      "valid_records": 61,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00016-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "f57e09bd6d7f4b2042bb222e6a01a94ab99433bf727783ffcaeede1c01246729",
+      "records_scanned": 72,
+      "valid_records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00017-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "9f5f475a1e7e6d29a57a1882cace6f45f4a6b1b2db06d1096064877dd0e30253",
+      "records_scanned": 68,
+      "valid_records": 68,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00018-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "103d972ef021c4b72d9d5e2676c9a8f7637f7f978dcb54513d2f1934fd1f051d",
+      "records_scanned": 62,
+      "valid_records": 62,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00019-of-01000",
+      "cohort": "final_train20s",
+      "sha256": "6f18db51bf8957c1dc2274b66bd524aa3099587997482185e2de20cf5c54ab46",
+      "records_scanned": 74,
+      "valid_records": 74,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/validation/validation.tfrecord-00000-of-00150",
+      "cohort": "final_external9s",
+      "sha256": "272260d9e724f429fd41ede3bbbb4776a6eb08aa419486317f6a2896205d3e18",
+      "records_scanned": 286,
+      "valid_records": 286,
+      "all_tfrecord_crc32c_verified": true
+    }
+  ],
+  "excluded_malformed_records": [
+    {
+      "source": "data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "record_index": 42,
+      "reason": "Scenario 424ff6ebf97676ac: timestamp/track length mismatch"
+    },
+    {
+      "source": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "record_index": 1,
+      "reason": "Scenario 61527c401f6020f9: timestamp/track length mismatch"
+    },
+    {
+      "source": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "record_index": 3,
+      "reason": "Scenario 2569601e2b351b77: timestamp/track length mismatch"
+    }
+  ],
+  "development_valid_records": 294,
+  "final_valid_records": 1449,
+  "exact_scenario_id_matches": [],
+  "trajectory_matches_against_development": [],
+  "matched_final_records_requiring_quarantine": [],
+  "matched_development_records": [],
+  "screening_method": "Up to12 ID-hash-selected tracks moving>=1m/s per record; shared track IDs and positions/velocities quantized to0.01; >=3 tracks with>=3 matches each at a common state-index offset",
+  "signature_keys": 201791,
+  "frozen_final_dataset_hashes": [
+    {
+      "path": "data/processed/womd_final_train.npz",
+      "sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e"
+    },
+    {
+      "path": "data/processed/womd_final_external.npz",
+      "sha256": "2be5114b175575a84c8c90eca1375cf919e45323abd385331cb91a659f7f8a42"
+    }
+  ],
+  "existing_final_to_final_audit": "data/processed/womd_final.overlap.json",
+  "scope": "All four old training_20s pilot shards and both official fixtures versus all new fit/tune and reserved external sources",
+  "limitations": [
+    "A negative match result does not establish independence; sparse/static scenes, differing IDs, map origins, label revisions, and track sampling can hide dependence.",
+    "Same-location records with nearly identical moving trajectories may be conservatively merged.",
+    "Clustered external windows are evaluated as repeated observations within groups, not independent examples.",
+    "Negative screening is not proof of independent source provenance.",
+    "Initial first-record counts/duration metadata from a regular training record and the reserved external file was inspected before the pilot; no external prediction errors or model-selection scores were used.",
+    "Unseen external refers to exclusion from model fitting/model selection, not absence of necessary preprocessing or provenance inspection."
+  ]
+}

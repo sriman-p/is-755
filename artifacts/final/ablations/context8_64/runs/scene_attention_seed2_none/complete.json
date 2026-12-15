@@ -1,0 +1,18 @@
+{
+  "model": "scene_attention",
+  "seed": 2,
+  "ablation": "none",
+  "data_sha256": "2239a2d29d65b4115e3bb90638b54cbd83532a69709d6cf9b9030f82e6c910b9",
+  "epochs_budget": 18,
+  "selected_epoch": 16,
+  "validation_score": 1.4825687271507526,
+  "elapsed_seconds": 455.30770683288574,
+  "parameters_allocated": 99321,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/ablations/context8_64/runs/scene_attention_seed2_none/best.pt",
+  "training_fingerprint": "daab60ccf1b296b837bc2495a8abcf313e12e7b5519c7e189b73309e0db0fe29",
+  "checkpoint_sha256": "cb1189c885c3af9ceffec2b85a66a8f6620cd64c8185e20ad93a4e6b3a749403",
+  "output_sha256": {
+    "validation_predictions.csv": "2fe199997cbff20ea254e1e3d61eabec672bb7c4175e71e16ab3d079baddaafb",
+    "training.csv": "62c596380da60fd8611bf64fec1856ac0f16c6e05b36fef58b51018903ebcc25"
+  }
+}

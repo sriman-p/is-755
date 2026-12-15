@@ -1,0 +1,21 @@
+{
+  "model": "scene_attention",
+  "seed": 0,
+  "row": 0,
+  "scenario_id": "b85e1bd6cc8e74c0",
+  "target_id": "1807",
+  "gap_seconds": 0.0,
+  "forecast_steps": 30,
+  "point_end_xy": [
+    53.23469924926758,
+    -0.29926902055740356
+  ],
+  "metrics": {
+    "ade_point": 0.2595653831958771,
+    "fde_point": 1.0815820693969727,
+    "minade6": 0.2595653831958771,
+    "minfde6": 0.9691793322563171,
+    "gap_mean_error": null,
+    "gap_end_error": null
+  }
+}

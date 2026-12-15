@@ -1,0 +1,39 @@
+{
+  "phase": "train",
+  "data": "/Users/sriman/Documents/is-755-project/data/processed/womd_final_context16_32_train.npz",
+  "external_data": null,
+  "output": "/Users/sriman/Documents/is-755-project/artifacts/final/ablations/context16_32",
+  "models": [
+    "scene_attention"
+  ],
+  "seeds": [
+    2
+  ],
+  "epochs": 18,
+  "batch_size": 128,
+  "hidden": 48,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "threads": 2,
+  "ablation": "none",
+  "selection_file": "/Users/sriman/Documents/is-755-project/artifacts/final/selection_frozen.json",
+  "model": "scene_attention",
+  "seed": 2,
+  "data_sha256": "c8f038c3ee9254eb08ea23e72417bf4bb5536ffd603ff40df84765e3deb302a7",
+  "torch_version": "2.15.0",
+  "selection_rule": "validation mean pointADE + mean gap-end error over nonzero gaps",
+  "target_count_train": 1783,
+  "target_count_val": 468,
+  "code_sha256": {
+    "src/is755_motion/__init__.py": "43e53a4bac2e28702d5cbb94047e8ba8da25e19f54cef485148b1e0e95a0a767",
+    "src/is755_motion/advanced.py": "7e3dac482052a56f8dd302244039c087150a3dbda2478b9a1003866e6b5dd05c",
+    "src/is755_motion/attention.py": "5772207fc50a10fb91dbf9b1031c986010e7a11a3317fb0efc76705ef7e06c05",
+    "src/is755_motion/data.py": "5768d1254379cbb09f12ee280c0ed0f91e675f486829cf4d0d78ad2672e96031",
+    "src/is755_motion/generative.py": "72196dbecf8064678aee0be265378d25aaadf0aa7d92f9435e0dfdf4825bf515",
+    "src/is755_motion/models.py": "648de08bfa0a9d73d0dafa0f79cb5bc5b0e4a1183ec8a566c7daa9a1228ae36e",
+    "src/is755_motion/overlap.py": "9e9994cd7ce4afe6b88261b75b5b700616dd40128a36a3a96b68cae18b08a1b3",
+    "scripts/run_final_experiments.py": "f341a5b0d5f78618d422915458f33ef7213cf7228cf99c1e1a1db4adc4924371",
+    "scripts/run_final_suite.py": "d29755e8867dc929b99ccdd1e0e4d01b0d52cdd553d200ae769769404a04c91f",
+    "scripts/run_experiments.py": "b1ee2e8e04b0ec172a0f42088beb83b496572dab419214742fa3a779b31f3a8a"
+  }
+}

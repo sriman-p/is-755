@@ -1,0 +1,284 @@
+{
+  "task": "known-target terminal missing-observation forecasting",
+  "fixture_only": true,
+  "source_kind": "official repository test fixtures",
+  "sources": [
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/raw/motion_data_one_scenario.tfrecord",
+      "sha256": "953f907b38e009ed5dfd34f8d33c3bfec3f815ddc66e68ac37eda6fec6510be3",
+      "records": 1,
+      "crc32c_verified": true
+    },
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/raw/womd_scenario_input.tfrecord",
+      "sha256": "a0a714e107038c20054b3d37655bb635da4bd8b542f61439db1de31aea7d4f3b",
+      "records": 1,
+      "crc32c_verified": true
+    }
+  ],
+  "scenarios": 2,
+  "target_count": 33,
+  "examples": 132,
+  "gaps_steps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "cutoff_index": 40,
+  "history_states": 21,
+  "future_indices_inclusive": [
+    41,
+    70
+  ],
+  "neighbor_policy": "up to 8 tracks valid at last target observation, nearest within 50 m; candidate IDs frozen before the gap",
+  "coordinates": "last observed target center/heading; xy metres, velocity m/s",
+  "map_policy": "nearest 32 static lane-centerline points and tangent vectors at last observed target frame",
+  "splits": {
+    "fixture": 132
+  },
+  "source_grouping": "not split: fixtures only",
+  "array_shapes": {
+    "target": [
+      132,
+      41,
+      6
+    ],
+    "target_valid": [
+      132,
+      41
+    ],
+    "neighbors": [
+      132,
+      41,
+      8,
+      6
+    ],
+    "neighbors_valid": [
+      132,
+      41,
+      8
+    ],
+    "neighbor_ids": [
+      132,
+      8
+    ],
+    "maps": [
+      132,
+      32,
+      4
+    ],
+    "map_valid": [
+      132,
+      32
+    ],
+    "reconstruction": [
+      132,
+      20,
+      2
+    ],
+    "reconstruction_valid": [
+      132,
+      20
+    ],
+    "future": [
+      132,
+      30,
+      2
+    ],
+    "gap_steps": [
+      132
+    ],
+    "anchor_velocity": [
+      132,
+      2
+    ],
+    "relative_times": [
+      132,
+      71
+    ],
+    "center": [
+      132,
+      2
+    ],
+    "rotation": [
+      132,
+      2,
+      2
+    ],
+    "scenario_ids": [
+      132
+    ],
+    "target_ids": [
+      132
+    ],
+    "group_ids": [
+      132
+    ],
+    "split": [
+      132
+    ]
+  },
+  "scene_audit": [
+    {
+      "scenario_id": "637f20cafde22ff8",
+      "tracks": 83,
+      "eligible_targets": 23,
+      "moving_targets_index30": 7,
+      "future_only_original_history": 28,
+      "neighbor_counts": [
+        27,
+        27,
+        27,
+        28,
+        22,
+        24,
+        23,
+        24,
+        29,
+        31,
+        27,
+        29,
+        18,
+        20,
+        20,
+        17,
+        9,
+        8,
+        8,
+        7,
+        9,
+        8,
+        8,
+        8,
+        9,
+        8,
+        10,
+        11,
+        5,
+        5,
+        7,
+        8,
+        5,
+        6,
+        6,
+        7,
+        27,
+        24,
+        21,
+        18,
+        8,
+        8,
+        8,
+        8,
+        18,
+        16,
+        16,
+        15,
+        25,
+        25,
+        27,
+        26,
+        27,
+        29,
+        29,
+        32,
+        19,
+        22,
+        21,
+        17,
+        36,
+        33,
+        30,
+        31,
+        25,
+        26,
+        25,
+        25,
+        17,
+        15,
+        16,
+        14,
+        16,
+        12,
+        17,
+        15,
+        31,
+        29,
+        26,
+        23,
+        35,
+        32,
+        30,
+        28,
+        4,
+        5,
+        4,
+        3,
+        27,
+        25,
+        23,
+        16
+      ],
+      "neighbors_truncated": 69,
+      "duration_seconds": 9.00004
+    },
+    {
+      "scenario_id": "ee519cf571686d19",
+      "tracks": 257,
+      "eligible_targets": 10,
+      "moving_targets_index30": 1,
+      "future_only_original_history": 141,
+      "neighbor_counts": [
+        59,
+        66,
+        68,
+        68,
+        64,
+        70,
+        71,
+        68,
+        38,
+        36,
+        41,
+        46,
+        33,
+        31,
+        33,
+        36,
+        56,
+        57,
+        56,
+        49,
+        63,
+        69,
+        69,
+        62,
+        68,
+        73,
+        72,
+        67,
+        65,
+        70,
+        70,
+        65,
+        61,
+        66,
+        67,
+        59,
+        32,
+        29,
+        31,
+        34
+      ],
+      "neighbors_truncated": 40,
+      "duration_seconds": 9.022
+    }
+  ],
+  "limitations": [
+    "Synthetic removal of valid annotations does not label physical occlusion.",
+    "Offline annotations do not establish causal online sensor availability.",
+    "The common valid-0:70 cohort favors continuously tracked vehicles.",
+    "Eight-neighbor/32-map-point caps reduce context; truncation is counted."
+  ]
+}

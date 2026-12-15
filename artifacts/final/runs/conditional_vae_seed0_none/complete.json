@@ -1,0 +1,18 @@
+{
+  "model": "conditional_vae",
+  "seed": 0,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 13,
+  "validation_score": 1.503574349049127,
+  "elapsed_seconds": 357.63180708885193,
+  "parameters_allocated": 161853,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/conditional_vae_seed0_none/best.pt",
+  "training_fingerprint": "6f7fa69f099f0aaba7d736d21aab1a0893740e413cf54ac9418ba423fd8a4105",
+  "checkpoint_sha256": "0b579a4daa37f3f9f6a00620b261f9318c5aaccfcb8a540030578c6d3c739532",
+  "output_sha256": {
+    "validation_predictions.csv": "13ddcd3a228dbb6750c104d7eea515acf20b480df683ff7f8597dfaa853751ee",
+    "training.csv": "d57caa0b4bc77d98a7b5113eb6c1571732e1ca62e1c035159ca45d407782adc7"
+  }
+}

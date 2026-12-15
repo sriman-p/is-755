@@ -1,0 +1,18 @@
+{
+  "model": "distance_gru",
+  "seed": 2,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 17,
+  "validation_score": 1.7142204895920379,
+  "elapsed_seconds": 96.66305375099182,
+  "parameters_allocated": 97161,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/distance_gru_seed2_none/best.pt",
+  "training_fingerprint": "103d67cb7763f1e53641a006f56374fc1e444a6508790a986892d5348ada11f5",
+  "checkpoint_sha256": "8ce928dcfb293d19b6acae3499361a06aa4d8aae37221277f2854fcea875bb2f",
+  "output_sha256": {
+    "validation_predictions.csv": "73b327457afa4e4857b13cb89d3302ff2294a8411fbcec8060c1926eccb42597",
+    "training.csv": "4e78066ba5dd3f853713d7fa3b1d93fac7e9a9e23f94d8e9385a01ba98bd0a2c"
+  }
+}

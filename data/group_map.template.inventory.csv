@@ -1,0 +1,3 @@
+scenario_id,source_file,record_index,time_steps,timestamp_start,timestamp_end,tracks,eligible_targets
+637f20cafde22ff8,/Users/sriman/Documents/is-755-project/data/raw/motion_data_one_scenario.tfrecord,0,91,0.0,9.00004,83,23
+ee519cf571686d19,/Users/sriman/Documents/is-755-project/data/raw/womd_scenario_input.tfrecord,0,91,0.0,9.022,257,10

@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-11-09T01:56:01.025714+00:00",
+  "bucket": "waymo_open_dataset_motion_v_1_3_1",
+  "authentication": "anonymous",
+  "download_requested": true,
+  "max_bytes": 16106127360,
+  "bytes_downloaded": 0,
+  "probes": [
+    {
+      "url": "https://storage.googleapis.com/waymo_open_dataset_motion_v_1_3_1?prefix=uncompressed%2Fscenario%2Ftraining%2F&max-keys=1000",
+      "http_status": 403,
+      "operation": "list",
+      "response": "<?xml version='1.0' encoding='UTF-8'?><Error><Code>AccessDenied</Code><Message>Access denied.</Message><Details>Anonymous caller does not have storage.objects.list access to the Google Cloud Storage bucket. Permission 'storage.objects.list' denied on resource '//storage.googleapis.com/projects/_/buckets/waymo_open_dataset_motion_v_1_3_1' (or it may not exist).</Details></Error>"
+    }
+  ],
+  "files": [],
+  "status": "blocked_access",
+  "dataset_terms_accepted_by_tool": false,
+  "required_action": "Sign in/register through https://waymo.com/open/download/ using an account authorized for this dataset. A 401/403 means current credentials cannot list this bucket; object existence is not established by this denial."
+}

@@ -1,0 +1,112 @@
+{
+  "figures": "output/figures",
+  "example": {
+    "scope": "Registered WOMD source-record pilot; diagnostic example, not causal interpretation",
+    "model": "scene_attention",
+    "scenario_id": "9adafd638f77e66",
+    "row_index": 1246,
+    "selection": "Largest CV top1 ADE at1s gap among test scenes; independent of learned-model scores",
+    "seed": 0,
+    "with_neighbors_top1_ade": 9.287281036376953,
+    "without_neighbors_top1_ade": 9.712876319885254,
+    "warning": "Removing inputs creates distribution shift. A change in error does not establish that attention identifies a causal influence. After scene self-attention, slot weights refer to contextualized tokens, not isolated raw agents.",
+    "neighbor_attention_mass_during_gap": [
+      0.4856528043746948,
+      0.4931281507015228,
+      0.49937862157821655,
+      0.5059400200843811,
+      0.5129308104515076,
+      0.5187577605247498,
+      0.5255202651023865,
+      0.5346759557723999,
+      0.546242892742157,
+      0.559626042842865
+    ]
+  },
+  "runtime": [
+    {
+      "model": "target_gru",
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_loss": 79064,
+      "batch_size": 64,
+      "milliseconds_per_batch": 15.709541697287932,
+      "milliseconds_per_example_amortized": 0.24546158902012394,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "target_map_gru",
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_loss": 81656,
+      "batch_size": 64,
+      "milliseconds_per_batch": 14.473775000078604,
+      "milliseconds_per_example_amortized": 0.22615273437622818,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "equal_gru",
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_loss": 92264,
+      "batch_size": 64,
+      "milliseconds_per_batch": 17.39708340028301,
+      "milliseconds_per_example_amortized": 0.271829428129422,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "distance_gru",
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_loss": 92264,
+      "batch_size": 64,
+      "milliseconds_per_batch": 17.36020419630222,
+      "milliseconds_per_example_amortized": 0.2712531905672222,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "learned_gru",
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_loss": 97161,
+      "batch_size": 64,
+      "milliseconds_per_batch": 20.743670797673985,
+      "milliseconds_per_example_amortized": 0.324119856213656,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "transformer",
+      "parameters_allocated": 125385,
+      "parameters_connected_to_training_loss": 125385,
+      "batch_size": 64,
+      "milliseconds_per_batch": 25.659516599262133,
+      "milliseconds_per_example_amortized": 0.40092994686347083,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    },
+    {
+      "model": "scene_attention",
+      "parameters_allocated": 99321,
+      "parameters_connected_to_training_loss": 99321,
+      "batch_size": 64,
+      "milliseconds_per_batch": 62.69611659809016,
+      "milliseconds_per_example_amortized": 0.9796268218451587,
+      "device": "CPU",
+      "threads": 2,
+      "warmups": 3,
+      "repeats": 10
+    }
+  ]
+}

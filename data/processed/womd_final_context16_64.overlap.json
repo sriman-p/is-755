@@ -1,0 +1,40 @@
+{
+  "records_screened": 1449,
+  "signature_keys": 912102,
+  "connected_components": 1448,
+  "components_with_multiple_records": 1,
+  "records_quarantined_for_cross_split_components": 0,
+  "quarantined_records": [],
+  "evidence": [
+    {
+      "left": {
+        "scenario_id": "5115996d71c9080",
+        "cohort": "external9s",
+        "split": "test"
+      },
+      "right": {
+        "scenario_id": "9b7cf4f6e53d3291",
+        "cohort": "external9s",
+        "split": "test"
+      },
+      "time_index_offset": 50,
+      "matching_moving_track_state_counts": {
+        "2177": 26,
+        "2181": 14,
+        "2173": 41,
+        "2193": 40,
+        "2175": 41,
+        "2218": 41,
+        "2185": 29,
+        "2183": 34
+      }
+    }
+  ],
+  "method": "Up to12 ID-hash-selected tracks moving>=1m/s per record; shared track IDs and positions/velocities quantized to0.01; >=3 tracks with>=3 matches each at a common state-index offset",
+  "scope": "All available raw states are used for overlap provenance only; these fingerprints are never model features or target-selection scores",
+  "limitations": [
+    "A negative match result does not establish independence; sparse/static scenes, differing IDs, map origins, label revisions, and track sampling can hide dependence.",
+    "Same-location records with nearly identical moving trajectories may be conservatively merged.",
+    "Clustered external windows are evaluated as repeated observations within groups, not independent examples."
+  ]
+}

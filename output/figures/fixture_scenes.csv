@@ -1,0 +1,3 @@
+scenario_id,tracks,vehicles,eligible_targets,eligible_moving_at_index30,future_only_at_original_cutoff10,valid_tracks_at_original_cutoff10,complete_original_history0to10,eligible_median_speed_mps,eligible_p90_speed_mps,neighbor8_cap_truncated_examples,example_count
+637f20cafde22ff8,83,70,23,7,28,50,43,0.0,10.73550591593462,69,92
+ee519cf571686d19,257,189,10,1,141,84,64,0.0,0.30048361208377744,40,40

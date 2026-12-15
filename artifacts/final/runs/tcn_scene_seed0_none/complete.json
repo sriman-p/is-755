@@ -1,0 +1,18 @@
+{
+  "model": "tcn_scene",
+  "seed": 0,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 18,
+  "validation_score": 1.8386661089944156,
+  "elapsed_seconds": 163.51932907104492,
+  "parameters_allocated": 88472,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/tcn_scene_seed0_none/best.pt",
+  "training_fingerprint": "c47e6ac965c16e83f4d327d39a988fcaeae1a56e287d25fffabfca21eeba2613",
+  "checkpoint_sha256": "32fa3e7093c9d78836e9e513754e979e8755fd165c845a5a5e694054872240d9",
+  "output_sha256": {
+    "validation_predictions.csv": "ef893c701ce585d49a0c01524d2f624b28315aa0d6356321d727a34b2a420b7e",
+    "training.csv": "2d1898986918c40745ecf333c9865dc545023e6f57653b66cc77a989c2d09602"
+  }
+}

@@ -1,0 +1,810 @@
+\documentclass{article}
+
+% NeurIPS 2026 style (preprint option shows author names cleanly without double-blind anonymization or submission line numbers)
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{amsmath}        % math environments
+\usepackage{amssymb}        % math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage[protrusion=true,expansion=false]{microtype} % fast microtypography (protrusion only; avoids slow font expansion on Overleaf)
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}       % figures
+\usepackage{tabularx}       % auto-wrapping tables
+\usepackage{multirow}       % multirow table cells
+\usepackage{array}          % column formatting
+\usepackage{enumitem}       % compact lists
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+% Clear the default "Preprint." notice string at the bottom of page 1.
+\makeatletter
+\renewcommand{\@noticestring}{}
+\makeatother
+
+% Compact float, list, and table spacing while preserving exact NeurIPS 2026 margins and 10pt body font.
+\setlength{\textfloatsep}{5pt plus 2pt minus 1pt}
+\setlength{\floatsep}{5pt plus 2pt minus 1pt}
+\setlength{\intextsep}{5pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\parskip}{3.5pt}
+\setlength{\bibsep}{1.5pt}
+\renewcommand{\arraystretch}{0.86}
+\setlist{nosep, leftmargin=1.5em}
+
+\title{Interaction-Aware Vehicle Position Reconstruction and Trajectory Forecasting under Missing Observations}
+
+\author{%
+  Sriman\thanks{Team Vision, IS 755: Advanced Artificial Intelligence (Fall 2026).} \\
+  Dept.\ of Information Systems \\
+  Univ.\ of Maryland, Baltimore County \\
+  Baltimore, MD 21250 \\
+  \And
+  Vamsi\footnotemark[1] \\
+  Dept.\ of Information Systems \\
+  Univ.\ of Maryland, Baltimore County \\
+  Baltimore, MD 21250 \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When a previously tracked vehicle becomes temporarily unobserved, kinematic extrapolation can miss braking, turning, and interactive maneuvers, while nearby road users may supply either informative or distracting cues. We present an audited, reproducible comparative study of fourteen compact position-reconstruction and trajectory-forecasting variants under controlled missing-observation gaps on registered Waymo Open Motion Dataset (WOMD v1.3.1) records. Using 2,251 fit/tune vehicle targets (9,004 masked examples) from fresh 20-second shards and 561 targets (2,244 examples; 284 source clusters) from a reserved official validation shard, we evaluate four gaps ($0, 0.5, 1.0, 2.0\text{ s}$) sharing cutoff $t_c{=}40$ and a three-second horizon ($t \in \{41,\dots,70\}$). Across two physical baselines, ten deterministic neural architectures (target/map controls, equal/distance/learned GRU weighting, hybrid Transformer, GRU-free Scene Attention, Causal TCN, Graph Attention, and Perceiver-style Latent Attention), and two conditional generative heads (Conditional VAE and Residual-Trajectory Diffusion), we execute 36 main neural fits (12 architectures $\times$ 3 seeds) plus 15 retrained context ablations (51 fits total) under a frozen, leak-tested CPU protocol. On our prespecified confirmatory test, the paired learned-minus-distance GRU $1.0\text{ s}$ gap-end contrast is $-0.0036\text{ m}$ (95\% cluster bootstrap CI $[-0.0102, +0.0032]\text{ m}$), resolving no clear advantage for learned GRU weighting over inverse-distance weighting. In exploratory comparisons, validation-selected \texttt{Scene Attention} achieves the lowest point ADE across all four gaps ($1.189\text{ m}$ vs.\ $1.842\text{ m}$ for Constant Velocity at $1.0\text{ s}$), \texttt{Conditional VAE} matches point accuracy ($1.190\text{ m}$) with the lowest $1.0\text{ s}$ gap-end error ($0.196\text{ m}$), and \texttt{Trajectory Diffusion} underfits future decoding ($3.450\text{ m}$ ADE) despite competitive gap reconstruction ($0.224\text{ m}$). We report inter-seed and per-target dispersion, population-reweighting sensitivity, five retrained context controls, sub-millisecond amortized CPU inference latency, qualitative/attention diagnostics, limitations, and future work. Code, tests, and reproduction scripts are available at \url{https://github.com/sriman-p/is-755}.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Reliable motion forecasting for surrounding vehicles is a foundational requirement for safe autonomous driving. In real perception pipelines, previously tracked road users frequently experience temporary observation dropouts due to occlusion by larger vehicles, sensor range or field-of-view limits, or tracker association breaks. During such missing-observation intervals, naive kinematic continuations---such as extrapolating a vehicle's last observed velocity---fail to anticipate deceleration, turning, or responses to surrounding traffic. Intuitively, the concurrent trajectories of neighboring road users and static road geometry (lane centerlines) can supply indirect evidence about how the unobserved target evolved during the gap and where it is likely to travel next. At the same time, nearby traffic can also carry irrelevant or confounding motion signals, raising an empirical question: \emph{when does learned interaction modeling actually improve missing-interval position reconstruction and future trajectory forecasting over simple physical or heuristic-weighting controls?}
+
+This technical report documents the completed IS 755 final research project by Team Vision. Starting from our submitted proposal---which formulated a controlled comparison of constant-velocity extrapolation against compact Gated Recurrent Unit (GRU) models using equal, inverse-distance, and dynamically learned neighbor weights---we expanded the project into a comprehensive, strictly audited comparative study spanning fourteen distinct forecasting methods across five architectural families, backed by registered Waymo Open Motion Dataset (WOMD v1.3.1) trajectories \citep{ettinger2021womd}.
+
+\paragraph{Research Questions.}
+Our study separates one prespecified confirmatory question from broader exploratory comparisons:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Confirmatory primary hypothesis:} Holding the compact recurrent encoder, decoder, causal inputs, target cohort, seeds, and training budget fixed, does dynamically learned neighbor interaction weighting (\texttt{learned\_gru}) reduce $1.0\text{ s}$ missing-interval endpoint position error compared with fixed inverse-distance weighting (\texttt{distance\_gru})?
+  \item \textbf{Exploratory family comparison:} Under the same causal missing-observation protocol and bounded compute budget, how do physical controls, recurrent weighting variants, hybrid and GRU-free attention encoders (\texttt{transformer}, \texttt{scene\_attention}, \texttt{tcn\_scene}, \texttt{graph\_attention}, \texttt{latent\_attention}), and conditional generative heads (\texttt{conditional\_vae}, \texttt{trajectory\_diffusion}) compare in reconstruction accuracy, point-forecast ADE/FDE, six-sample oracle coverage (\texttt{minADE@6}/\texttt{minFDE@6}), discrete energy score, subgroup robustness, context sensitivity, and runtime?
+\end{enumerate}
+
+\paragraph{Summary of Contributions and Explicit Scope Boundaries.}
+This work delivers an end-to-end, reproducible applied benchmark rather than a new neural algorithm or a state-of-the-art leaderboard entry. Specifically, we contribute:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Audited WOMD v1.3.1 pipeline and anti-leakage protocol:} Cryptographic verification (MD5, SHA-256, TFRecord CRC32C) over 56 official shards (16.784\,GiB), moving-trajectory overlap screening across 1,449 final records and 294 earlier development records, strict source-cluster splitting, and a frozen external-evaluation gate.
+  \item \textbf{Causal missing-observation task formulation:} A unified four-gap benchmark ($0, 0.5, 1.0, 2.0\text{ s}$) with fixed cutoff $t_c = 40$, a $3.0\text{ s}$ forecast horizon, frozen last-observed neighbor candidate sets, actual-timestamp kinematic integration, and 123 automated unit tests (plus 89 subtests) verifying zero future leakage and permutation/batch invariances.
+  \item \textbf{Fourteen implemented methods across 51 fitted runs:} Two kinematic baselines, ten deterministic neural architectures, and two conditional generative heads trained across three seeds (36 main fits), followed by 15 retrained context-removal and context-cap ablations on the validation-frozen winner (\texttt{scene\_attention}).
+  \item \textbf{Rigorous statistical, population, and diagnostic analyses:} Source-cluster paired bootstrap inference for the primary hypothesis, Holm-adjusted exploratory contrasts, inverse-inclusion vehicle reweighting, motion/density/maneuver stratifications, parameter-allocation and CPU-latency audits, qualitative case replays, non-causal attention-weight diagnostics, and an offline prediction CLI.
+\end{itemize}
+
+\paragraph{Claim Boundaries.}
+Throughout this report we maintain strict methodological discipline: masks withhold otherwise valid offline target annotations while contemporary neighbor annotations remain available. Consequently, our results do \emph{not} certify physical sensor occlusion recovery, online tracker robustness, unknown-agent discovery, full-state (heading/yaw-rate) recovery, calibrated predictive probabilities, causal neighbor attribution, official WOMD leaderboard performance, or closed-loop deployment safety. Negative and null results---including the inconclusive primary GRU contrast and the poor diffusion performance under bounded compute---are reported transparently as first-class empirical findings.
+
+% ==============================================================================
+\section{Related Work and Study Positioning}
+\label{sec:related}
+% ==============================================================================
+
+Our work sits at the intersection of multi-agent motion forecasting, missing-observation trajectory reconstruction, relational sequence modeling, and conditional generative trajectory prediction. Table~\ref{tab:related_work} summarizes how established literature motivates each architectural family in our benchmark and delineates where our compact implementations intentionally diverge from the original published systems.
+
+\paragraph{Motion Forecasting Benchmarks and Interactive Attention.}
+The Waymo Open Motion Dataset (WOMD) \citep{ettinger2021womd} established a large-scale benchmark for interactive multi-agent forecasting with high-definition road-graph context and official scenario/map protobuf schemas \citep{waymo2026about,waymo2026scenario,waymo2026map}. Early interaction models such as Social Attention \citep{vemula2018socialattention} demonstrated that learning dynamic social relevance weights over neighboring agents can outperform proximity-only heuristics in human crowds; our primary GRU ablation directly tests whether that principle yields measurable endpoint gains under our specific vehicle missing-annotation protocol. Subsequent transformer-based architectures---including AgentFormer \citep{yuan2021agentformer}, which jointly models social and temporal dependencies with agent-aware attention, and Wayformer \citep{nayakanti2022wayformer}, which fuses motion histories and map tokens via factorized or early-fusion attention---motivate our hybrid Transformer and GRU-free \texttt{scene\_attention} encoders.
+
+\paragraph{Missing Observations and Partial Observability.}
+Forecasting under incomplete visibility has been approached through both environmental completion and physics-informed reconstruction. \citet{krueger2022recognition} study reasoning-based completion of environmental models for occluded vehicles (verified via the authors' TU Dortmund publication record; full publisher text was unavailable in our session, limiting architecture-level comparison). Scene Informer \citep{lange2024sceneinformer} combines anchor-based occlusion inference with transformer trajectory forecasting on WOMD. \citet{liao2024physics} propose physics-informed trajectory prediction under missing observations using reconstruction and kinematic constraints. Building directly on these foundations, our study isolates the reconstruction-to-forecasting subproblem for a \emph{previously observed} target under contiguous terminal masking, without claiming algorithmic novelty for the masking setup or attempting unknown-agent occupancy inference.
+
+\paragraph{Temporal, Relational, Latent, and Generative Mechanisms.}
+To address instructor feedback asking why a comparative study should rely solely on recurrent encoders, we include three distinct compact deterministic encoder families alongside two conditional generative heads. Dilated causal Temporal Convolutional Networks (TCNs) \citep{bai2018tcn} provide an explicit finite temporal receptive field without recurrence. Graph Attention Networks (GAT) \citep{velickovic2018gat} formulate multi-agent interaction as directed edge-featured message passing. Perceiver-style latent attention \citep{jaegle2021perceiver} compresses variable-length multimodal context into a fixed-size learned latent bottleneck. Finally, Conditional Variational Autoencoders (CVAEs) \citep{sohn2015cvae} and Denoising Diffusion models \citep{ho2020ddpm,nichol2021improved} with deterministic DDIM sampling \citep{song2021ddim} motivate our two stochastic residual-trajectory forecast heads. In every case, our implementations are compact course-scale adaptations trained under a matched compute ceiling rather than exact reproductions of full-scale published driving systems.
+
+\begin{table}[t]
+  \caption{Related work positioning: established mechanisms in the literature, how they motivate our compact benchmark families, and explicit boundaries of our implementation.}
+  \label{tab:related_work}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Prior Work} & \textbf{Established Mechanism, Connection, and Scope Boundary} \\
+    \midrule
+    WOMD \citep{ettinger2021womd,waymo2026about,waymo2026scenario,waymo2026map} & Interactive multi-agent driving trajectories and HD lane geometry. Our later cutoff ($t_c{=}40$), two-per-source target cap, and $3\text{ s}$ horizon differ from the official challenge; scores are not leaderboard-comparable. \\
+    Social Attention \citep{vemula2018socialattention} & Learned social relevance weights beyond geometric proximity. Our matched \texttt{equal\_gru}, \texttt{distance\_gru}, and \texttt{learned\_gru} controls test this mechanism under missing target observations. \\
+    AgentFormer / Scene Informer \citep{yuan2021agentformer,lange2024sceneinformer} & Socio-temporal transformer attention and partial-observability forecasting motivate our attention comparisons. Anchor-based occupancy inference and original latent-intent modules are outside our scope. \\
+    Missing-obs.\ models \citep{liao2024physics,krueger2022recognition} & Physics-informed trajectory reconstruction and occluded-vehicle model completion precede this study. Contiguous terminal masking is a controlled task specification, not a novelty claim. \\
+    Wayformer \citep{nayakanti2022wayformer} & Attention-based early fusion of motion and map tokens motivates our GRU-free \texttt{scene\_attention} encoder, without reproducing Wayformer's full capacity or large-scale training. \\
+    TCN / GAT / Perceiver \citep{bai2018tcn,velickovic2018gat,jaegle2021perceiver} & Dilated causal convolution, edge-conditioned graph message passing, and learned latent-bottleneck compression motivate our three compact advanced deterministic encoder families. \\
+    CVAE / Diffusion \citep{sohn2015cvae,ho2020ddpm,song2021ddim,nichol2021improved} & Conditional Gaussian latent variables and cosine-schedule residual denoising with DDIM sampling motivate our two generative forecast heads; source papers establish mechanisms, not task-specific rankings. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Task Formulation, Causal Protocol, and Data Auditing}
+\label{sec:data_protocol}
+% ==============================================================================
+
+\subsection{Known-Target Missing-Observation Task}
+\label{subsec:task_formulation}
+
+Each WOMD scenario provides 10\,Hz state sequences with per-step timestamps $\tau_t$ (in seconds). We fix the prediction cutoff at zero-based index $t_c = 40$ and evaluate three-second future trajectory forecasting over indices $t \in \{41, \dots, 70\}$ (30 future steps). To isolate the effect of observation staleness while keeping observed target history length constant, every eligible target vehicle is evaluated under four gap lengths $g \in \{0, 0.5, 1.0, 2.0\}\text{ s}$, summarized in Table~\ref{tab:gap_protocol}. In every setting, the target supplies exactly $21$ observed states (spanning approximately $2.0\text{ s}$), ending at last observed index $t_{\text{obs}} = t_c - 10g$. Because larger gaps shift the 21-step observation window earlier in the scenario, cross-gap comparisons inherently change both history content and observation staleness; within any fixed gap, all fourteen methods receive identical target/mask inputs.
+
+\begin{table}[t]
+  \caption{Frozen four-gap task protocol (inclusive, zero-based indices at 10\,Hz). Every target instance supplies exactly 21 observed history states and is evaluated on the same 30-step future horizon.}
+  \label{tab:gap_protocol}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Gap Setting ($g$)} & \textbf{Observed Indices} & \textbf{Last Obs.\ ($t_{\text{obs}}$)} & \textbf{Hidden Gap ($\mathcal{G}$)} & \textbf{Forecast Horizon} \\
+    \midrule
+    $0.0\text{ s}$ (Control) & $20\text{--}40$ (21 steps) & $40$ & None ($\emptyset$) & $41\text{--}70$ (30 steps) \\
+    $0.5\text{ s}$ & $15\text{--}35$ (21 steps) & $35$ & $36\text{--}40$ (5 steps) & $41\text{--}70$ (30 steps) \\
+    $1.0\text{ s}$ (Primary) & $10\text{--}30$ (21 steps) & $30$ & $31\text{--}40$ (10 steps) & $41\text{--}70$ (30 steps) \\
+    $2.0\text{ s}$ & $0\text{--}20$ (21 steps) & $20$ & $21\text{--}40$ (20 steps) & $41\text{--}70$ (30 steps) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Causal Coordinate Frame and Input Tensors.}
+All positions, velocities, headings, and lane tangents are transformed into a target-centric local coordinate frame anchored at the target's \emph{last observed} center $(x_{t_{\text{obs}}}, y_{t_{\text{obs}}})$ and heading $\psi_{t_{\text{obs}}}$---never at the withheld cutoff $t_c$. Every agent state vector at step $t \in \{0, \dots, 40\}$ has six dimensions:
+\begin{equation}
+  s_a(t) = \bigl[\,\tilde{x}_a(t),\; \tilde{y}_a(t),\; \tilde{v}_{x,a}(t),\; \tilde{v}_{y,a}(t),\; \sin(\tilde{\psi}_a(t)),\; \cos(\tilde{\psi}_a(t))\,\bigr] \in \mathbb{R}^6,
+\end{equation}
+paired with boolean validity masks and actual scenario timestamps $\tau_t$. For the target vehicle, all entries at $t > t_{\text{obs}}$ are explicitly zeroed and masked out. Neighbor candidates are selected using only tracks valid at $t_{\text{obs}}$ within a $50\text{ m}$ radius of the last observed target position, retaining up to $N_{\max} = 8$ nearest neighbors in the primary protocol (and $0$ or $16$ in supplementary ablations). Candidate neighbor IDs remain \emph{frozen} across the gap: tracks that appear only after $t_{\text{obs}}$ are excluded so their later existence cannot leak, while per-step validity masks deactivate frozen neighbors whenever they become unavailable at step $t$. Static map context selects up to $M_{\max} = 32$ nearest lane-centerline points (or $0$ / $64$ in ablations) relative to $(x_{t_{\text{obs}}}, y_{t_{\text{obs}}})$, each represented by 4 features $[\tilde{x}_m, \tilde{y}_m, \text{d}\tilde{x}_m, \text{d}\tilde{y}_m]$. Camera, LiDAR, traffic-signal states, and curated interaction labels are not used.
+
+\paragraph{Causal Boundary Verification.}
+At each missing step $t \in \{t_{\text{obs}}+1, \dots, t_c\}$, reconstruction may access only the observed target prefix ($0\text{--}t_{\text{obs}}$), static lane geometry, prior reconstructed states, and neighbor prefixes up to step $t$. No neighbor state beyond $t_c$ enters forecasting. To verify implementation integrity, our automated test suite (\texttt{tests/}, 123 passed tests and 89 passed subtests, 0 failures) perturbs future labels, reconstruction labels, hidden target slots, later neighbor states ($t' > t$), neighbor ordering, masked context slots, and batch ordering, asserting strict invariance of earlier reconstructions and label-free generative inference within floating-point tolerance.
+
+\subsection{Data Acquisition, Cohort Selection, and Overlap Auditing}
+\label{subsec:data_audit}
+
+The retained local registered WOMD v1.3.1 cache comprises 56 files, 18,732 serialized TFRecord scenarios, and 16.784\,GiB, verified against official MD5 metadata and TFRecord length/payload CRC32C checksums. Because serialized 9-second WOMD task windows can overlap in time and space, raw record counts do not equal independent scenes.
+
+\paragraph{Partition Isolation and Cohort Counts.}
+Earlier development work used the first four \texttt{training\_20s} shards (Section~\ref{subsec:dev_evidence}). To preserve a clean confirmatory separation, our final fit/tune cohort draws exclusively from fresh \texttt{training\_20s} shards \texttt{00004--00019} (1,165 inspected records; 2 malformed records excluded for track/timestamp length mismatch without guessed alignment, leaving 1,163 valid records). Our reserved external test cohort draws from a separate official validation shard (286 valid records). Eligibility requires a non-self-driving-car (non-SDC) vehicle with valid annotations throughout indices $0\text{--}70$. To prevent dense urban intersections from dominating the sample, at most two eligible vehicles per source record are selected deterministically via an ID hash---without any future-motion ranking. All four gap masks for a target and all selected targets from a source group stay together under a frozen 80/20 hash split of fit/tune groups. Table~\ref{tab:cohort_counts} summarizes the resulting partitions.
+
+\begin{table}[t]
+  \caption{Audited final WOMD v1.3.1 data partitions. Target instances denote distinct $(\text{scenario\_id}, \text{track\_id})$ pairs; each instance supplies all four observation gaps ($0, 0.5, 1.0, 2.0\text{ s}$). External labels never inform training, checkpointing, or architecture selection.}
+  \label{tab:cohort_counts}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Partition (WOMD v1.3.1 Source)} & \textbf{Records} & \textbf{Groups} & \textbf{Targets} & \textbf{Mask Pairs} \\
+    \midrule
+    Training (\texttt{training\_20s} 00004--00019) & 918 & 901 & 1,783 & 7,132 \\
+    Validation (\texttt{training\_20s} 00004--00019) & 245 & 239 & 468 & 1,872 \\
+    External test (reserved official validation) & 286 & 284 & 561 & 2,244 \\
+    \midrule
+    \textbf{Total Final Cohort} & \textbf{1,449} & \textbf{1,424} & \textbf{2,812} & \textbf{11,248} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Overlap and Development-Separation Audits.}
+Using our moving-trajectory fingerprinting auditor (\texttt{src/is755\_motion/overlap.py}), we sample up to 12 ID-hash-selected moving tracks per record, quantize positions/velocities to $0.01$ precision, and screen for multi-track corroborated matches at common time offsets. Screening all 1,449 final-cohort records detected exactly one multi-record connected component: two overlapping windows inside the external partition offset by 50 states, which were merged into a single source cluster (yielding 284 contributing external groups from 286 records). Screening the 294 earlier pilot/fixture records against all 1,449 final records detected zero exact-ID or moving-trajectory overlaps across splits. We note explicitly that negative overlap screening does not prove full statistical independence, as stationary scenes, re-indexed IDs, or shifted coordinate origins can evade trajectory matching.
+
+\paragraph{Population Shift and Context Truncation.}
+Figure~\ref{fig:cohort_eda} illustrates two critical cohort diagnostics uncovered during exploratory data analysis (EDA). First, capping each record at two targets shifts the evaluated motion mix: among all eligible vehicles (18,550 fit/tune; 4,800 external), only $25.5\%$ (fit/tune) and $27.7\%$ (external) move at least $1.0\text{ m/s}$ at the shared observed index $20$, whereas among hash-selected target instances the moving share rises to $41.0\%$ (922/2,251) and $41.2\%$ (231/561), respectively. Our primary estimand is the selected-target cohort; to quantify subsampling sensitivity, we separately report inverse-inclusion vehicle-weighted metrics assigning each vehicle weight $w = N_{\text{eligible, source}} / N_{\text{selected, source}}$. Second, Panel~D shows that the primary 8-neighbor cap truncates candidate neighbors in 6,545/9,004 fit/tune pairs and 1,688/2,244 external pairs, motivating our explicit 16-neighbor and 64-map-point retrained ablations (Section~\ref{subsec:ablations}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/final_cohort_eda.png}
+  \caption{Audited final WOMD v1.3.1 cohorts. \textbf{(A--B)} Source groups and selected target instances remain strictly separated across training, validation, and external test splits. \textbf{(C)} Capping each source at two ID-hash-selected vehicles raises the index-20 moving fraction ($\ge 1\text{ m/s}$) from $25.5\%\text{--}27.7\%$ to $41.0\%\text{--}41.2\%$. \textbf{(D)} Empirical CDF of available neighbors within $50\text{ m}$ prior to the primary 8-neighbor truncation cap.}
+  \label{fig:cohort_eda}
+\end{figure}
+
+% ==============================================================================
+\section{Methods: Fourteen Variants Across Five Model Families}
+\label{sec:methods}
+% ==============================================================================
+
+We implement fourteen forecasting methods organized into five conceptual families (Table~\ref{tab:model_taxonomy}). All neural architectures share hidden width $d = 48$ and operate on identical causal inputs. Below we specify the exact mathematical mechanisms implemented in \texttt{src/is755\_motion/\{models,attention,advanced,generative\}.py}.
+
+\begin{table}[t]
+  \caption{Summary of all fourteen implemented methods, their actual computational mechanisms, number of predicted trajectories $K$, and declared point-forecast decision rules.}
+  \label{tab:model_taxonomy}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}llcl >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Family} & \textbf{Method} & $K$ & \textbf{Point Rule} & \textbf{Actual Implemented Mechanism} \\
+    \midrule
+    \multirow{2}{*}{Physical} & \texttt{cv} & 1 & Single path & Constant-velocity continuation from $(p_{t_{\text{obs}}}, v_{t_{\text{obs}}})$ via actual $\Delta\tau$. \\
+     & \texttt{ca} & 1 & Single path & Unclipped OLS acceleration slope over last 5 observed velocities. \\
+    \midrule
+    \multirow{5}{*}{Recurrent} & \texttt{target\_gru} & 6 & Highest logit & Target-history GRU only; no neighbor or static map inputs. \\
+     & \texttt{target\_map\_gru} & 6 & Highest logit & Target GRU + pooled static map MLP; no neighbor inputs. \\
+     & \texttt{equal\_gru} & 6 & Highest logit & Matched GRU encoder with uniform normalized neighbor weights. \\
+     & \texttt{distance\_gru} & 6 & Highest logit & Matched GRU encoder with $w_{ij}(t)\propto(1+d_{ij}(t))^{-1}$ weights. \\
+     & \texttt{learned\_gru} & 6 & Highest logit & Matched GRU encoder with learned MLP interaction scores \& softmax. \\
+    \midrule
+    Hybrid & \texttt{transformer} & 6 & Highest logit & Causal Transformer target encoder + recurrent neighbor/gap rollout. \\
+    \midrule
+    \multirow{4}{*}{Advanced} & \texttt{scene\_attention} & 6 & Highest logit & Prefix attention pooling + per-step scene transformer + target query. \\
+     & \texttt{tcn\_scene} & 6 & Highest logit & 4 depthwise-separable dilated causal TCN blocks (RF 31) + scene fusion. \\
+     & \texttt{graph\_attention} & 6 & Highest logit & 2 directed multi-head edge-featured GAT layers + pooled map fusion. \\
+     & \texttt{latent\_attention} & 6 & Highest logit & 8 Perceiver-style learned latent queries + latent transformer + readout. \\
+    \midrule
+    \multirow{2}{*}{Generative} & \texttt{conditional\_vae} & 6 & Mean of 6 & Scene reconstructor + 16-D conditional Gaussian prior/posterior CVAE. \\
+     & \texttt{trajectory\_diffusion} & 6 & Mean of 6 & Scene reconstructor + 32-level cosine residual $\epsilon$-diffusion (DDIM). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Physical Baselines and Shared Kinematic Rollout}
+\label{subsec:kinematic_rollout}
+
+\paragraph{Constant Velocity (\texttt{cv}) and Constant Acceleration (\texttt{ca}).}
+Both physical controls require no training and emit $K=1$ trajectory. \texttt{cv} integrates position linearly from the last observed position and velocity using actual scenario timestamps $\tau_t - \tau_{t_{\text{obs}}}$. \texttt{ca} estimates an unclipped 2D acceleration vector via ordinary least-squares linear regression of velocity against time over the final five observed target states ($t_{\text{obs}}-4 \dots t_{\text{obs}}$), then applies second-order kinematic rollout over both the missing interval and the 30-step forecast horizon.
+
+\paragraph{Shared Physical Gap Rollout.}
+All twelve neural variants share an explicit kinematic integration step during the missing interval $t \in \{t_{\text{obs}}+1, \dots, t_c\}$:
+\begin{align}
+  \hat{p}(t) &= \hat{p}(t-1) + \hat{v}(t-1)\,\Delta t + \tfrac{1}{2}\,\hat{a}(t)\,\Delta t^2, \label{eq:pos_rollout}\\
+  \hat{v}(t) &= \hat{v}(t-1) + \hat{a}(t)\,\Delta t, \label{eq:vel_rollout}
+\end{align}
+where $\Delta t = \tau_t - \tau_{t-1}$ uses actual record timestamps and $\hat{a}(t) \in \mathbb{R}^2$ is predicted from the model's causal context representation and current estimated target state $(\hat{p}(t-1), \hat{v}(t-1))$. Target heading remains fixed at $\psi_{t_{\text{obs}}}$ and is not reconstructed. Once cutoff $t_c = 40$ is reached, the deterministic future decoder predicts six complete 30-step future trajectories $\{\hat{P}^{(k)}\}_{k=1}^6$ (as residuals around the cutoff physical continuation) together with mode logits $\ell \in \mathbb{R}^6$.
+
+\paragraph{Deterministic Multi-Modal Objective.}
+All ten deterministic neural variants minimize a matched winner-takes-all (WTA) multi-task loss:
+\begin{equation}
+  \mathcal{L}_{\text{det}} = \mathcal{L}_{\text{future,WTA}} + 0.1\,\mathcal{L}_{\text{CE}}(\ell, k^*) + \mathcal{L}_{\text{gap}},
+  \label{eq:det_loss}
+\end{equation}
+where $k^* = \arg\min_{k \in \{1,\dots,6\}} \frac{1}{30}\sum_{t=41}^{70} \|\hat{p}^{(k)}_t - p_t\|_2^2$ is the detached closest mode, $\mathcal{L}_{\text{future,WTA}}$ is the mean squared error of mode $k^*$ over $t \in \{41,\dots,70\}$, $\mathcal{L}_{\text{CE}}(\ell, k^*)$ trains the mode logits to rank the winning mode highest, and $\mathcal{L}_{\text{gap}} = \frac{1}{\max(|\mathcal{G}|,1)}\sum_{t \in \mathcal{G}}\|\hat{p}(t) - p(t)\|_2^2$ supervises missing-interval position reconstruction (zero when $g = 0\text{ s}$).
+
+\subsection{Recurrent Controls and Hybrid Transformer}
+\label{subsec:recurrent_models}
+
+The five GRU variants share identical recurrent encoders, map pooling modules, and six-mode decoders so that context-availability and interaction-weighting comparisons remain tightly controlled. \texttt{target\_gru} removes both neighbors and maps; \texttt{target\_map\_gru} retains static lane-centerline encoding while excluding neighbors. Across the three social GRU controls, neighbor prefixes up to step $t$ are encoded causally into hidden vectors $h_j(t)$ and projected to value vectors $v_j(t)$, aggregated via $c_i(t) = \sum_{j=1}^{N_{\max}} \alpha_{ij}(t)\,v_j(t)$ over valid neighbors:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{\texttt{equal\_gru}:} Uniform normalized weights $\alpha_{ij}(t) = m_j(t) / \sum_{j'} m_{j'}(t)$ over currently valid neighbors ($m_j(t)\in\{0,1\}$).
+  \item \textbf{\texttt{distance\_gru}:} Inverse-distance weights $\alpha_{ij}(t) \propto m_j(t)\,(1 + \|\tilde{p}_j(t) - \hat{p}_i(t-1)\|_2)^{-1}$ computed from the target's prior estimate $\hat{p}_i(t-1)$ to each valid neighbor's current position.
+  \item \textbf{\texttt{learned\_gru}:} Dynamically computed attention scores from target hidden state $h_i(t-1)$, neighbor prefix state $h_j(t)$, relative position $\Delta p_{ij}(t) = \tilde{p}_j(t) - \hat{p}_i(t-1)$, and relative velocity $\Delta v_{ij}(t) = \tilde{v}_j(t) - \hat{v}_i(t-1)$:
+  \begin{equation}
+  e_{ij}(t) = \text{MLP}\bigl([h_i(t{-}1),\, h_j(t),\, \Delta p_{ij}(t),\, \Delta v_{ij}(t)]\bigr),\quad
+  \alpha_{ij}(t) = \text{masked\_softmax}_j\bigl(e_{ij}(t)\bigr).
+\end{equation}
+\end{itemize}
+Because \texttt{learned\_gru} activates the scoring MLP parameters ($97{,}161$ loss-connected parameters vs.\ $92{,}264$ for \texttt{equal\_gru}/\texttt{distance\_gru}), even this matched ablation inherently couples learned scoring with its scoring-head capacity. Finally, \texttt{transformer} replaces only the target-history GRU with a causal self-attention Transformer while keeping recurrent neighbor encoding and gap rollout, providing an explicit hybrid bridge to GRU-free models.
+
+\subsection{Advanced Temporal, Relational, and Latent Encoders}
+\label{subsec:advanced_models}
+
+To compare genuinely distinct inductive biases beyond recurrent encoders, we implement four compact deterministic architectures (all retaining Eq.~\eqref{eq:pos_rollout}--\eqref{eq:det_loss}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{\texttt{scene\_attention} (GRU-Free Scene Attention):} Encodes motion and elapsed-time tokens via prefix-only causal attention pooling, runs a per-step scene Transformer over target, valid neighbor, and static map tokens (recomputed at each reconstruction step to prevent future-to-past mixing), and reads out context via target-state cross-attention.
+  \item \textbf{\texttt{tcn\_scene} (Causal Dilated TCN + Scene Fusion):} Replaces temporal pooling with four depthwise-separable causal residual blocks (kernel size 3, dilations $1, 2, 4, 8$, pointwise channel mixing, per-time LayerNorm), yielding a 31-state receptive field that covers the full 21-state target history (though not every slot of the longest 41-step neighbor sequence), followed by target-query scene attention.
+  \item \textbf{\texttt{graph\_attention} (Edge-Featured GAT):} Applies two directed multi-head graph-attention message-passing layers over target and valid neighbor nodes with learned relative-position and relative-velocity edge biases and edge values, fused with pooled map features. Second-layer target readouts incorporate neighbor-to-neighbor interactions.
+  \item \textbf{\texttt{latent\_attention} (Perceiver-Style Bottleneck):} Compresses target, valid neighbor, and map tokens into $8$ learned latent queries via cross-attention, refines those latents through a latent self-attention Transformer, and queries the bottleneck using the current target state.
+\end{itemize}
+
+\subsection{Conditional Generative Forecast Heads}
+\label{subsec:generative_models}
+
+Both generative variants independently train the same causal \texttt{scene\_attention} reconstructor architecture from scratch (without reusing frozen checkpoints) and model normalized 60-coordinate future residuals $r = (P_{41:70} - P^{\text{phys}}_{41:70}) / \sigma_r$ relative to the cutoff physical continuation with fixed scale $\sigma_r = 10\text{ m}$. The reconstructor's original scored forecast heads remain allocated in the module but are disconnected from the generative loss; runtime tables therefore report both allocated and loss-connected parameter counts. Neither model accesses held-out future labels during inference, even in module training mode; six unranked samples are drawn using a deterministic per-example noise bank hashed from $(\text{model}, \text{seed}, \text{scenario\_id}, \text{target\_id}, \text{gap})$. Their arithmetic trajectory mean serves as the declared point forecast, while the fixed first sample is reported separately as an unranked selected sample.
+
+\paragraph{Conditional Variational Autoencoder (\texttt{conditional\_vae}).}
+Using a 16-dimensional latent variable $z \in \mathbb{R}^{16}$, the model learns a conditional diagonal-Gaussian prior $p_\theta(z \mid c)$ and a training-only supervised posterior $q_\phi(z \mid c, r)$ (both with log-variances clamped to $[-6, 3]$). The $\beta$-CVAE surrogate loss is:
+\begin{equation}
+  \mathcal{L}_{\text{CVAE}} = \mathcal{L}_{\text{gap}} + \frac{1}{60}\|\hat{r}_\theta(z, c) - r\|_2^2 + \beta(\text{epoch})\,\frac{1}{16}\,D_{\text{KL}}\bigl(q_\phi(z \mid c, r)\,\|\,p_\theta(z \mid c)\bigr),
+\end{equation}
+with linear KL warmup $\beta(\text{epoch}) = 0.01\,\min(\text{epoch}/5, 1)$. At test time, six latents $z^{(1)},\dots,z^{(6)} \sim p_\theta(z \mid c)$ are decoded into trajectory residuals.
+
+\paragraph{Residual-Trajectory Diffusion (\texttt{trajectory\_diffusion}).}
+A context- and timestep-conditioned MLP predicts Gaussian noise $\epsilon$ injected along a frozen 32-level cosine cumulative noise schedule ($\bar{\alpha}_T < 10^{-3}$) \citep{nichol2021improved}:
+\begin{equation}
+  r_s = \sqrt{\bar{\alpha}_s}\,r_0 + \sqrt{1 - \bar{\alpha}_s}\,\epsilon, \qquad
+  \mathcal{L}_{\text{diff}} = \mathcal{L}_{\text{gap}} + \mathbb{E}_{s,\epsilon}\!\left[\frac{1}{60}\|\hat{\epsilon}_\theta(r_s, s, c) - \epsilon\|_2^2\right].
+\end{equation}
+At inference, six noise draws from the per-example bank are denoised across all 32 reverse levels via deterministic DDIM ($\eta = 0$) \citep{song2021ddim}. Estimated clean normalized residuals are clamped to $[-8, 8]$ ($\pm 80\text{ m}$ per coordinate) as a fixed numeric stability guard.
+
+% ==============================================================================
+\section{Experiments}
+\label{sec:experiments}
+% ==============================================================================
+
+All experimental code, data-preparation scripts, frozen configuration manifests, audit checks, and reproduction entrypoints are available at \url{https://github.com/sriman-p/is-755}.
+
+\subsection{Frozen Protocol, Validation Selection, and Statistical Design}
+\label{subsec:protocol}
+
+\paragraph{Optimization Budget and Freezing.}
+Every trainable neural architecture is fitted across three random seeds $\{0, 1, 2\}$ under a frozen CPU budget: hidden width $48$, Adam optimizer with learning rate $10^{-3}$, batch size $128$, gradient-norm clipping at $5.0$, $2$ CPU threads per fit, and an 18-epoch ceiling. Checkpoint selection minimizes validation utility---defined as mean point-forecast ADE across all four gaps plus mean gap-end position error across the three nonzero gaps. Before opening any external test predictions, all 36 main neural fits completed (2,212.7\,s bounded parallel orchestration) and architecture selection for the five secondary context ablations was cryptographically frozen (\texttt{artifacts/final/selection\_frozen.json}). As shown in Table~\ref{tab:val_leaderboard} and Figure~\ref{fig:training_curves}, \texttt{scene\_attention} achieved the best three-seed mean validation utility ($1.524\text{ m}$), narrowly ahead of \texttt{conditional\_vae} ($1.547\text{ m}$) and \texttt{latent\_attention} ($1.612\text{ m}$).
+
+\begin{table}[t]
+  \caption{Validation-frozen model selection leaderboard across all 12 trainable neural variants (36 main fits; external test scores sealed). Utility equals mean point ADE across 4 gaps plus mean gap-end error across 3 nonzero gaps (lower is better).}
+  \label{tab:val_leaderboard}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}clccc@{}}
+    \toprule
+    \textbf{Rank} & \textbf{Architecture} & \textbf{Val.\ Util.\ (m)} & \textbf{Epochs (Seeds 0/1/2)} & \textbf{Fit Time (s)} \\
+    \midrule
+    1 & \textbf{\texttt{scene\_attention} (Frozen Winner)} & \textbf{1.524} & 17 / 17 / 18 & 352.2 \\
+    2 & \texttt{conditional\_vae} & 1.547 & 13 / 18 / 11 & 358.3 \\
+    3 & \texttt{latent\_attention} & 1.612 & 18 / 18 / 18 & 164.9 \\
+    4 & \texttt{transformer} & 1.749 & 18 / 18 / 18 & 158.9 \\
+    5 & \texttt{distance\_gru} & 1.756 & 18 / 18 / 17 & 96.2 \\
+    6 & \texttt{learned\_gru} & 1.758 & 18 / 18 / 18 & 112.9 \\
+    7 & \texttt{target\_gru} & 1.774 & 16 / 17 / 16 & 55.4 \\
+    8 & \texttt{tcn\_scene} & 1.794 & 18 / 18 / 18 & 163.5 \\
+    9 & \texttt{graph\_attention} & 1.795 & 14 / 16 / 15 & 227.4 \\
+    10 & \texttt{equal\_gru} & 1.828 & 18 / 18 / 14 & 92.9 \\
+    11 & \texttt{target\_map\_gru} & 1.879 & 18 / 17 / 11 & 55.6 \\
+    12 & \texttt{trajectory\_diffusion} & 3.932 & 6 / 6 / 5 & 354.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/final_training_curves.png}
+  \caption{Validation utility trajectories across all 36 main neural fits (12 architectures $\times$ 3 seeds $\times$ 18 epochs). Dots mark each run's validation-selected checkpoint. Most models improve steadily through epochs 14--18, whereas \texttt{trajectory\_diffusion} plateaus early near epoch 5--6 at roughly $4\text{ m}$ utility.}
+  \label{fig:training_curves}
+\end{figure}
+
+\paragraph{Evaluation Metrics and Inference.}
+External scoring runs 38 frozen jobs (12 neural models $\times$ 3 seeds + 2 deterministic physical baselines) over all 2,244 external examples, exporting 85,272 per-example prediction rows. We report: (i) \emph{Gap mean / endpoint error} (Euclidean position error over $\mathcal{G}$ and at $t_c=40$); (ii) \emph{Point ADE / FDE} (highest-logit mode for deterministic models; arithmetic mean of 6 unranked prior samples for generative heads); (iii) \emph{Selected ADE / FDE} (highest-logit mode or fixed first unranked generative sample); (iv) \emph{Oracle minADE@K / minFDE@K} (independently minimized across $K{=}6$ trajectories or $K{=}1$ for CV/CA); and (v) \emph{Discrete Energy Score} over whole trajectories normalized by $\sqrt{30}$ (using softmax categorical probabilities for deterministic models and uniform $1/6$ weights for unranked generative samples). For the prespecified primary contrast (\texttt{learned\_gru} minus \texttt{distance\_gru} $1.0\text{ s}$ gap-end error), we average fitted seeds per target and compute a 2,000-draw source-cluster bootstrap 95\% confidence interval over the 284 external groups. Exploratory families (12 neural-vs-CV contrasts; 5 retrained-ablation contrasts) use 20,000 centered source-cluster bootstrap draws with Holm stepdown adjusted $p$-values (plus-one Monte Carlo floor $1/20{,}001$).
+
+\subsection{Development Evidence: Synthetic Stress Test and Earlier Pilot}
+\label{subsec:dev_evidence}
+
+Prior to locking the final WOMD shards, two separate development experiments validated the pipeline and motivated our architectural expansion (kept strictly isolated from confirmatory final results):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Synthetic Correlated-Motion Stress Test:} On 260 synthetic scenes (160 train / 40 val / 60 test; 1,040 gap examples; 25 epochs, hidden 48), constructed correlated braking/turning confirmed that neural models and \texttt{scene\_attention} cleanly learned multimodal coverage (\texttt{scene\_attention} $1.0\text{ s}$ minADE@6 $= 0.740\text{ m}$ vs.\ \texttt{cv} $3.448\text{ m}$ and \texttt{learned\_gru} $1.414\text{ m}$), while highlighting that constant-acceleration physics (\texttt{ca} gap-end $0.165\text{ m}$) is strong under smooth synthetic kinematics.
+  \item \textbf{Four-Shard WOMD Development Pilot (Midterm Evidence):} Across four initial \texttt{training\_20s} shards (292 valid records, 563 targets, 39 test source groups, 12 epochs), \texttt{learned\_gru} underperformed \texttt{distance\_gru} at the $1.0\text{ s}$ gap: learned-minus-distance endpoint error was $+0.0166\text{ m}$ (95\% cluster CI $[+0.0048, +0.0282]\text{ m}$), while \texttt{scene\_attention} already led on point forecast ADE ($1.172\text{ m}$ vs.\ $1.390\text{ m}$ for \texttt{cv}). These pilot outcomes motivated expanding to fresh shards and adding TCN, GAT, Latent Attention, CVAE, and Diffusion for the final study.
+\end{itemize}
+
+\subsection{Main External Results and Primary Hypothesis Test}
+\label{subsec:main_results}
+
+Table~\ref{tab:main_1s} and Figure~\ref{fig:main_comparison} present the complete 14-method external benchmark at the primary $1.0\text{ s}$ missing-observation gap.
+
+\begin{table}[t]
+  \caption{Main external test results at the $1.0\text{ s}$ observation gap (561 targets across 284 source groups; errors in metres). Every neural entry reports \textbf{mean $\pm$ inter-seed SD} across the three fitted seeds $\{0,1,2\}$ (CV/CA are deterministic with zero seed variance). (G) denotes generative mean-of-six point rule. Best neural mean per column in \textbf{bold}.}
+  \label{tab:main_1s}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{1.8pt}
+  \begin{tabular}{@{}lcrrrrrr@{}}
+    \toprule
+    \textbf{Method} & $K$ & \textbf{Gap End} & \textbf{Point ADE} & \textbf{Point FDE} & \textbf{minADE@K} & \textbf{minFDE@K} & \textbf{Energy} \\
+    \midrule
+    \texttt{cv} (Const.\ vel.) & 1 & 0.315 \phantom{$\pm$ 0.000} & 1.842 \phantom{$\pm$ 0.000} & 3.874 \phantom{$\pm$ 0.000} & 1.842 \phantom{$\pm$ 0.000} & 3.874 \phantom{$\pm$ 0.000} & 2.135 \phantom{$\pm$ 0.000} \\
+    \texttt{ca} (Const.\ acc.) & 1 & 0.263 \phantom{$\pm$ 0.000} & 1.712 \phantom{$\pm$ 0.000} & 3.807 \phantom{$\pm$ 0.000} & 1.712 \phantom{$\pm$ 0.000} & 3.807 \phantom{$\pm$ 0.000} & 2.019 \phantom{$\pm$ 0.000} \\
+    \midrule
+    \texttt{target\_gru} & 6 & 0.249 $\pm$ 0.004 & 1.446 $\pm$ 0.098 & 3.127 $\pm$ 0.242 & 0.643 $\pm$ 0.025 & 1.322 $\pm$ 0.052 & 1.220 $\pm$ 0.029 \\
+    \texttt{target\_map\_gru} & 6 & 0.265 $\pm$ 0.017 & 1.478 $\pm$ 0.084 & 3.120 $\pm$ 0.155 & 0.690 $\pm$ 0.049 & 1.377 $\pm$ 0.090 & 1.283 $\pm$ 0.077 \\
+    \texttt{equal\_gru} & 6 & 0.258 $\pm$ 0.015 & 1.431 $\pm$ 0.130 & 2.984 $\pm$ 0.267 & 0.690 $\pm$ 0.046 & 1.378 $\pm$ 0.074 & 1.191 $\pm$ 0.094 \\
+    \texttt{distance\_gru} & 6 & 0.244 $\pm$ 0.004 & 1.373 $\pm$ 0.045 & 2.856 $\pm$ 0.089 & 0.678 $\pm$ 0.004 & 1.330 $\pm$ 0.016 & 1.145 $\pm$ 0.016 \\
+    \texttt{learned\_gru} & 6 & 0.240 $\pm$ 0.008 & 1.348 $\pm$ 0.101 & 2.820 $\pm$ 0.210 & 0.664 $\pm$ 0.097 & 1.300 $\pm$ 0.206 & 1.146 $\pm$ 0.097 \\
+    \texttt{transformer} & 6 & 0.250 $\pm$ 0.019 & 1.293 $\pm$ 0.068 & 2.683 $\pm$ 0.128 & 0.676 $\pm$ 0.011 & 1.341 $\pm$ 0.013 & 1.138 $\pm$ 0.074 \\
+    \midrule
+    \texttt{scene\_attention} & 6 & 0.219 $\pm$ 0.001 & \textbf{1.189} $\pm$ 0.019 & \textbf{2.517} $\pm$ 0.043 & \textbf{0.597} $\pm$ 0.001 & \textbf{1.200} $\pm$ 0.026 & \textbf{1.070} $\pm$ 0.026 \\
+    \texttt{tcn\_scene} & 6 & 0.269 $\pm$ 0.013 & 1.447 $\pm$ 0.161 & 3.041 $\pm$ 0.331 & 0.665 $\pm$ 0.019 & 1.308 $\pm$ 0.034 & 1.241 $\pm$ 0.060 \\
+    \texttt{graph\_attention} & 6 & 0.299 $\pm$ 0.014 & 1.378 $\pm$ 0.025 & 2.861 $\pm$ 0.060 & 0.711 $\pm$ 0.022 & 1.386 $\pm$ 0.064 & 1.253 $\pm$ 0.030 \\
+    \texttt{latent\_attention} & 6 & 0.233 $\pm$ 0.013 & 1.256 $\pm$ 0.100 & 2.661 $\pm$ 0.204 & 0.625 $\pm$ 0.041 & 1.253 $\pm$ 0.065 & 1.117 $\pm$ 0.079 \\
+    \midrule
+    \texttt{conditional\_vae} (G) & 6 & \textbf{0.196} $\pm$ 0.003 & 1.190 $\pm$ 0.012 & 2.543 $\pm$ 0.078 & 0.712 $\pm$ 0.032 & 1.473 $\pm$ 0.075 & 1.122 $\pm$ 0.013 \\
+    \texttt{trajectory\_diff.} (G) & 6 & 0.224 $\pm$ 0.017 & 3.450 $\pm$ 0.036 & 6.234 $\pm$ 0.308 & 3.165 $\pm$ 0.100 & 4.068 $\pm$ 0.060 & 3.364 $\pm$ 0.016 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/final_comparison.png}
+  \caption{Frozen 14-method external comparison at the $1.0\text{ s}$ observation gap across reconstruction error (left), point-forecast ADE (center), and whole-trajectory energy score (right). Error bars denote SD across the three fitted seeds (not confidence intervals). \texttt{scene\_attention} ($*$) was selected solely on validation.}
+  \label{fig:main_comparison}
+\end{figure}
+
+\paragraph{Prespecified Primary Hypothesis Result.}
+On the reserved external cohort, the paired \texttt{learned\_gru} minus \texttt{distance\_gru} gap-end reconstruction error at $1.0\text{ s}$ is \textbf{$-0.003572\text{ m}$} ($0.240\text{ m}$ vs.\ $0.244\text{ m}$), with a 95\% source-cluster bootstrap confidence interval of \textbf{$[-0.010235, +0.003186]\text{ m}$} over 284 groups. Because the interval spans zero and the point estimate is less than $4\text{ mm}$, the primary confirmatory test does \emph{not} establish an accuracy advantage for dynamically learned GRU neighbor weighting over fixed inverse-distance weighting on this cohort, conditional on the fitted seeds.
+
+\paragraph{Standard Deviation Metrics: Inter-Seed Stability vs.\ Cross-Target Dispersion.}
+To separate optimization randomness from scene-to-scene traffic variability, we distinguish two standard deviation metrics. First, \textbf{inter-seed SD} (Table~\ref{tab:main_1s}) measures reproducibility across the three random training seeds $\{0, 1, 2\}$: \texttt{scene\_attention} and \texttt{conditional\_vae} are the most stable neural architectures across every metric (\texttt{scene\_attention}: $\pm 0.001\text{ m}$ Gap End, $\pm 0.019\text{ m}$ Point ADE, $\pm 0.043\text{ m}$ Point FDE, $\pm 0.001\text{ m}$ \texttt{minADE@6}; \texttt{conditional\_vae}: $\pm 0.003\text{ m}$ Gap End, $\pm 0.012\text{ m}$ Point ADE), whereas \texttt{tcn\_scene} ($\pm 0.161\text{ m}$ ADE, $\pm 0.331\text{ m}$ FDE), \texttt{equal\_gru} ($\pm 0.130\text{ m}$ ADE), and \texttt{learned\_gru} ($\pm 0.101\text{ m}$ ADE, $\pm 0.097\text{ m}$ \texttt{minADE@6}) exhibit noticeably wider seed sensitivity. Second, \textbf{per-target SD} (Table~\ref{tab:target_dispersion}) quantifies error spread across the $N=561$ external vehicles (after seed averaging) alongside median and 95th-percentile (P95) tail errors. Across all methods, error distributions are heavily right-skewed because stationary and steady-cruise targets incur sub-0.5\,m error while braking and turning targets drive the upper tail. Notably, although Constant Acceleration (\texttt{ca}) lowers mean ADE slightly relative to Constant Velocity ($1.712\text{ m}$ vs.\ $1.842\text{ m}$), its unclipped acceleration slope inflates per-target ADE SD to $5.089\text{ m}$ (nearly $3\times$ higher than \texttt{scene\_attention}'s $1.759\text{ m}$ and \texttt{conditional\_vae}'s $1.631\text{ m}$). Meanwhile, \texttt{scene\_attention} achieves a median Point ADE of $0.364\text{ m}$ (median gap-end $0.089\text{ m}$) and cuts the 95th-percentile tail ADE from $7.541\text{ m}$ (\texttt{cv}) down to $4.489\text{ m}$.
+
+\begin{table}[t]
+  \caption{Cross-target error dispersion across all $N=561$ external targets at the $1.0\text{ s}$ gap (seed-averaged, in metres). Per-target SD, median, and 95th-percentile (P95) tail errors separate scene difficulty heterogeneity from the inter-seed SD reported in Table~\ref{tab:main_1s}.}
+  \label{tab:target_dispersion}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr|rrrr@{}}
+    \toprule
+    & \multicolumn{4}{c|}{\textbf{1.0 s Gap-End Error (m)}} & \multicolumn{4}{c}{\textbf{1.0 s Point-Forecast ADE (m)}} \\
+    \textbf{Method} & \textbf{Mean} & \textbf{Target SD} & \textbf{Median} & \textbf{P95} & \textbf{Mean} & \textbf{Target SD} & \textbf{Median} & \textbf{P95} \\
+    \midrule
+    \texttt{cv} & 0.315 & 0.517 & 0.068 & 1.245 & 1.842 & 2.732 & 0.323 & 7.541 \\
+    \texttt{ca} & 0.263 & 0.894 & 0.085 & 0.755 & 1.712 & 5.089 & 0.603 & 5.926 \\
+    \midrule
+    \texttt{target\_gru} & 0.249 & 0.393 & 0.089 & 0.771 & 1.446 & 2.157 & 0.275 & 6.228 \\
+    \texttt{target\_map\_gru} & 0.265 & 0.403 & 0.137 & 0.876 & 1.478 & 2.185 & 0.334 & 6.404 \\
+    \texttt{equal\_gru} & 0.258 & 0.395 & 0.132 & 0.887 & 1.431 & 2.047 & 0.418 & 5.696 \\
+    \texttt{distance\_gru} & 0.244 & 0.393 & 0.115 & 0.822 & 1.373 & 1.975 & 0.389 & 5.418 \\
+    \texttt{learned\_gru} & 0.240 & 0.376 & 0.118 & 0.796 & 1.348 & 1.899 & 0.551 & 5.216 \\
+    \texttt{transformer} & 0.250 & 0.391 & 0.119 & 0.818 & 1.293 & 1.866 & 0.367 & 5.129 \\
+    \midrule
+    \texttt{scene\_attention} & 0.219 & 0.385 & 0.089 & 0.789 & \textbf{1.189} & 1.759 & 0.364 & 4.489 \\
+    \texttt{tcn\_scene} & 0.269 & 0.448 & 0.084 & 1.065 & 1.447 & 2.025 & 0.339 & 5.529 \\
+    \texttt{graph\_attention} & 0.299 & 0.458 & 0.115 & 1.103 & 1.378 & 1.842 & 0.518 & 4.752 \\
+    \texttt{latent\_attention} & 0.233 & 0.403 & 0.088 & 0.837 & 1.256 & 1.818 & 0.360 & 4.590 \\
+    \midrule
+    \texttt{conditional\_vae} & \textbf{0.196} & \textbf{0.366} & 0.084 & \textbf{0.675} & 1.190 & \textbf{1.631} & 0.488 & \textbf{4.487} \\
+    \texttt{trajectory\_diffusion} & 0.224 & 0.379 & 0.104 & 0.740 & 3.450 & 1.407 & 3.156 & 6.023 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Exploratory Cross-Family Comparison and Statistical Contrasts.}
+Table~\ref{tab:holm_vs_cv} reports exploratory paired neural-minus-CV point-ADE contrasts at $1.0\text{ s}$ with Holm-adjusted approximate centered-bootstrap $p$-values. Eleven of the twelve neural variants reduce $1.0\text{ s}$ point ADE substantially relative to Constant Velocity (by $-0.364\text{ m}$ to $-0.653\text{ m}$; all Holm-adjusted $p = 0.0006$). Among deterministic encoders, the validation-selected \texttt{scene\_attention} achieves the lowest point ADE ($1.189 \pm 0.019\text{ m}$), point FDE ($2.517\text{ m}$), oracle \texttt{minADE@6} ($0.597\text{ m}$), \texttt{minFDE@6} ($1.200\text{ m}$), and discrete energy score ($1.070\text{ m}$), with low inter-seed variance. \texttt{latent\_attention} ranks second among deterministic models ($1.256\text{ m}$ ADE), followed by \texttt{transformer} ($1.293\text{ m}$), \texttt{learned\_gru} ($1.348\text{ m}$), \texttt{distance\_gru} ($1.373\text{ m}$), \texttt{graph\_attention} ($1.378\text{ m}$), and \texttt{tcn\_scene} ($1.447\text{ m}$).
+
+\begin{table}[t]
+  \caption{Exploratory neural-minus-CV point-ADE contrasts at the $1.0\text{ s}$ gap (20,000 paired source-cluster bootstrap draws over 284 groups after seed averaging). Negative favors the neural variant. CIs are nominal; Holm stepdown applies across the 12 contrasts (all Holm-adjusted $p = 0.0006$).}
+  \label{tab:holm_vs_cv}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lrr|lrr@{}}
+    \toprule
+    \textbf{Neural Method} & \textbf{$\Delta$ ADE} & \textbf{Nominal 95\% CI (m)} & \textbf{Neural Method} & \textbf{$\Delta$ ADE} & \textbf{Nominal 95\% CI (m)} \\
+    \midrule
+    \texttt{target\_gru} & $-0.3963$ & $[-0.5221, -0.2758]$ & \texttt{scene\_attention} & $\mathbf{-0.6525}$ & $[-0.8288, -0.4841]$ \\
+    \texttt{target\_map\_gru} & $-0.3644$ & $[-0.5081, -0.2295]$ & \texttt{tcn\_scene} & $-0.3945$ & $[-0.5501, -0.2451]$ \\
+    \texttt{equal\_gru} & $-0.4111$ & $[-0.5813, -0.2522]$ & \texttt{graph\_attention} & $-0.4640$ & $[-0.6156, -0.3203]$ \\
+    \texttt{distance\_gru} & $-0.4687$ & $[-0.6380, -0.3108]$ & \texttt{latent\_attention} & $-0.5858$ & $[-0.7595, -0.4214]$ \\
+    \texttt{learned\_gru} & $-0.4941$ & $[-0.6824, -0.3150]$ & \texttt{conditional\_vae} & $-0.6519$ & $[-0.8122, -0.4992]$ \\
+    \texttt{transformer} & $-0.5486$ & $[-0.7273, -0.3808]$ & \texttt{trajectory\_diff.} & $+1.6081$ & $[+1.4030, +1.8085]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Generative Head Diagnostics.}
+The two conditional generative models exhibit sharply contrasting behavior at the $1.0\text{ s}$ external gap. \texttt{conditional\_vae} attains the lowest $1.0\text{ s}$ gap-end error across all 14 models ($0.196\text{ m}$) and nearly ties \texttt{scene\_attention} in point ADE ($1.190 \pm 0.012\text{ m}$ vs.\ $1.189\text{ m}$) via its six-sample mean, although its individual unranked draws have higher error ($1.569\text{ m}$ fixed first-sample ADE; $1.552\text{ m}$ mean sample ADE; $1.232\text{ m}$ RMS spread around the six-path mean) and worse oracle \texttt{minADE@6} ($0.712\text{ m}$ vs.\ $0.597\text{ m}$). In contrast, \texttt{trajectory\_diffusion} achieves strong gap reconstruction ($0.224\text{ m}$, confirming that its shared causal scene reconstructor learned effectively), yet its 32-step residual denoising head fails severely under our 18-epoch CPU ceiling: individual unranked draws exhibit $6.565\text{ m}$ first-sample ADE, $6.543\text{ m}$ mean sample ADE, and $6.939\text{ m}$ RMS spread, dragging even the six-sample mean to $3.450\text{ m}$ ADE ($+1.608\text{ m}$ worse than Constant Velocity).
+
+\subsection{Multi-Gap Degradation, Motion Strata, and Population Sensitivity}
+\label{subsec:multigap_strata}
+
+\paragraph{Performance Across All Four Observation Gaps.}
+Figure~\ref{fig:multigap} and Table~\ref{tab:all_gaps} report external performance across all four gap durations ($0.0, 0.5, 1.0, 2.0\text{ s}$). Every model's error rises steeply as target observations grow older: for Constant Velocity, point ADE increases nearly $3.8\times$ from $0.824\text{ m}$ at $0\text{ s}$ to $3.107\text{ m}$ at $2.0\text{ s}$, while gap-end error grows from $0.120\text{ m}$ ($0.5\text{ s}$) to $1.006\text{ m}$ ($2.0\text{ s}$). Crucially, \texttt{scene\_attention} maintains the lowest point ADE and oracle \texttt{minADE@6} at \emph{every} gap ($0.580 / 0.913 / 1.189 / 2.096\text{ m}$ point ADE), while \texttt{conditional\_vae} maintains the lowest gap-end reconstruction error at every nonzero gap ($0.092 / 0.196 / 0.657\text{ m}$). Constant Acceleration improves upon Constant Velocity across all gaps ($0.690\text{ m}$ vs.\ $0.824\text{ m}$ at $0\text{ s}$; $0.842\text{ m}$ vs.\ $1.006\text{ m}$ gap-end at $2.0\text{ s}$), demonstrating the strength of short-horizon kinematic priors.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/final_report_comparison.png}
+  \caption{External error degradation across observation gap lengths ($0.0, 0.5, 1.0, 2.0\text{ s}$) for representative model families (seed-averaged on the same 561 external targets within each gap).}
+  \label{fig:multigap}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Complete multi-gap external benchmark across all fourteen methods and all four observation gaps ($0.0, 0.5, 1.0, 2.0\text{ s}$; metres, seed-averaged). Gap-end error is undefined (---) at $0.0\text{ s}$. Best value per column in \textbf{bold}.}
+  \label{tab:all_gaps}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l|rr|rrr|rrr|rrr@{}}
+    \toprule
+    & \multicolumn{2}{c|}{\textbf{0.0 s Gap}} & \multicolumn{3}{c|}{\textbf{0.5 s Gap}} & \multicolumn{3}{c|}{\textbf{1.0 s Gap}} & \multicolumn{3}{c}{\textbf{2.0 s Gap}} \\
+    \textbf{Method} & \textbf{ADE} & \textbf{minA} & \textbf{End} & \textbf{ADE} & \textbf{minA} & \textbf{End} & \textbf{ADE} & \textbf{minA} & \textbf{End} & \textbf{ADE} & \textbf{minA} \\
+    \midrule
+    \texttt{cv} & 0.824 & 0.824 & 0.120 & 1.364 & 1.364 & 0.315 & 1.842 & 1.842 & 1.006 & 3.107 & 3.107 \\
+    \texttt{ca} & 0.690 & 0.690 & 0.111 & 1.352 & 1.352 & 0.263 & 1.712 & 1.712 & 0.842 & 2.933 & 2.933 \\
+    \midrule
+    \texttt{target\_gru} & 0.742 & 0.383 & 0.106 & 1.113 & 0.575 & 0.249 & 1.446 & 0.643 & 0.849 & 2.435 & 1.064 \\
+    \texttt{target\_map\_gru} & 0.728 & 0.401 & 0.108 & 1.125 & 0.596 & 0.265 & 1.478 & 0.690 & 0.893 & 2.613 & 1.188 \\
+    \texttt{equal\_gru} & 0.733 & 0.410 & 0.108 & 1.075 & 0.600 & 0.258 & 1.431 & 0.690 & 0.828 & 2.472 & 1.138 \\
+    \texttt{distance\_gru} & 0.726 & 0.391 & 0.104 & 1.062 & 0.584 & 0.244 & 1.373 & 0.678 & 0.770 & 2.407 & 1.125 \\
+    \texttt{learned\_gru} & 0.715 & 0.381 & 0.103 & 1.073 & 0.564 & 0.240 & 1.348 & 0.664 & 0.785 & 2.348 & 1.092 \\
+    \texttt{transformer} & 0.683 & 0.375 & 0.112 & 1.023 & 0.589 & 0.250 & 1.293 & 0.676 & 0.780 & 2.280 & 1.132 \\
+    \midrule
+    \texttt{scene\_attention} & \textbf{0.580} & \textbf{0.321} & 0.098 & \textbf{0.913} & \textbf{0.509} & 0.219 & \textbf{1.189} & \textbf{0.597} & 0.696 & \textbf{2.096} & \textbf{1.004} \\
+    \texttt{tcn\_scene} & 0.721 & 0.355 & 0.111 & 1.116 & 0.569 & 0.269 & 1.447 & 0.665 & 0.869 & 2.488 & 1.111 \\
+    \texttt{graph\_attention} & 0.660 & 0.385 & 0.118 & 1.037 & 0.586 & 0.299 & 1.378 & 0.711 & 0.937 & 2.400 & 1.189 \\
+    \texttt{latent\_attention} & 0.628 & 0.351 & 0.100 & 0.978 & 0.544 & 0.233 & 1.256 & 0.625 & 0.765 & 2.291 & 1.038 \\
+    \midrule
+    \texttt{conditional\_vae} & 0.637 & 0.381 & \textbf{0.092} & 0.933 & 0.604 & \textbf{0.196} & 1.190 & 0.712 & \textbf{0.657} & 2.182 & 1.375 \\
+    \texttt{trajectory\_diffusion} & 3.251 & 3.249 & 0.099 & 3.285 & 3.158 & 0.224 & 3.450 & 3.165 & 0.752 & 4.318 & 3.718 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Motion Strata, Inverse-Inclusion Weighting, and Maneuver Diagnostics.}
+Because $58.8\%$ of selected external vehicles are slow or stationary ($< 1\text{ m/s}$ at index 20; 330 targets in 204 groups) and $41.2\%$ are moving (231 targets in 154 groups), aggregate metrics can mask high-speed behavior. Table~\ref{tab:motion_reweight} breaks down all fourteen methods across slow/stationary targets, moving targets, and inverse-inclusion vehicle-weighted populations at the $1.0\text{ s}$ gap. On moving vehicles, \texttt{cv} degrades to $3.739\text{ m}$ ADE, whereas \texttt{conditional\_vae} ($2.243\text{ m}$) and \texttt{scene\_attention} ($2.270\text{ m}$) reduce error by nearly $1.5\text{ m}$. Under inverse-inclusion vehicle reweighting (which upweights denser scenes containing more eligible stationary vehicles), absolute errors drop across every method, while the leading relative ordering (\texttt{scene\_attention} $0.799\text{ m}$ and \texttt{conditional\_vae} $0.804\text{ m}$ vs.\ \texttt{cv} $1.249\text{ m}$) remains consistent. Table~\ref{tab:density_maneuver} reports descriptive $1.0\text{ s}$ gap-end errors across exploratory neighbor-density strata (sparse $<4$ vs.\ crowded $\ge 4$ valid neighbors at $t_c$) and post-hoc maneuver heuristics (braking: final speed drop $> 2\text{ m/s}$; turning: future bearing $> 15^\circ$). Braking and turning exhibit the largest kinematic failures (\texttt{cv} $0.712\text{ m}$ and $1.123\text{ m}$), where neural encoders cut endpoint error roughly in half (\texttt{scene\_attention} $0.373\text{ m}$ and $0.647\text{ m}$); sparse and turning strata contain few groups ($30$ and $27$) and remain descriptive.
+
+\begin{table}[t]
+  \caption{Motion-stratum and inverse-inclusion population sensitivity across all fourteen methods at the $1.0\text{ s}$ external gap (metres). Slow/stationary: 330 targets (204 groups); Moving ($\ge 1\text{ m/s}$ at index 20): 231 targets (154 groups); Vehicle-weighted reweights within-source target subsampling.}
+  \label{tab:motion_reweight}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrr|lrrrr@{}}
+    \toprule
+    \textbf{Method} & \textbf{Slow} & \textbf{Moving} & \textbf{VW ADE} & \textbf{VW End} & \textbf{Method} & \textbf{Slow} & \textbf{Moving} & \textbf{VW ADE} & \textbf{VW End} \\
+    \midrule
+    \texttt{cv} & 0.514 & 3.739 & 1.249 & 0.209 & \texttt{transformer} & 0.520 & 2.398 & 0.948 & 0.179 \\
+    \texttt{ca} & 0.575 & 3.336 & 1.089 & 0.165 & \texttt{scene\_attention} & \textbf{0.433} & 2.270 & \textbf{0.799} & 0.145 \\
+    \texttt{target\_gru} & 0.537 & 2.743 & 0.998 & 0.182 & \texttt{tcn\_scene} & 0.512 & 2.784 & 0.964 & 0.175 \\
+    \texttt{target\_map\_gru} & 0.610 & 2.716 & 1.054 & 0.192 & \texttt{graph\_attention} & 0.548 & 2.564 & 0.947 & 0.196 \\
+    \texttt{equal\_gru} & 0.617 & 2.593 & 1.061 & 0.194 & \texttt{latent\_attention} & 0.484 & 2.359 & 0.833 & 0.156 \\
+    \texttt{distance\_gru} & 0.565 & 2.527 & 1.016 & 0.176 & \texttt{conditional\_vae} & 0.453 & \textbf{2.243} & 0.804 & \textbf{0.127} \\
+    \texttt{learned\_gru} & 0.575 & 2.451 & 0.998 & 0.173 & \texttt{trajectory\_diffusion} & 3.111 & 3.935 & 3.329 & 0.150 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Exploratory density and maneuver diagnostics ($1.0\text{ s}$ gap-end error in metres). Density splits by retained valid candidates at $t_c=40$ ($<4$ sparse vs.\ $\ge 4$ crowded). Maneuver categories are post-hoc evaluation heuristics over moving targets; small strata are descriptive only.}
+  \label{tab:density_maneuver}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Stratum} & \textbf{$N$} & \textbf{Groups} & \textbf{\texttt{cv}} & \textbf{\texttt{distance\_gru}} & \textbf{\texttt{learned\_gru}} & \textbf{\texttt{scene\_attention}} \\
+    \midrule
+    Sparse ($<4$ neighbors) & 38 & 30 & 0.353 & 0.285 & 0.288 & \textbf{0.262} \\
+    Crowded ($\ge 4$ neighbors) & 523 & 271 & 0.312 & 0.240 & 0.236 & \textbf{0.216} \\
+    \midrule
+    Braking ($\Delta v < -2\text{ m/s}$) & 70 & 56 & 0.712 & 0.368 & \textbf{0.339} & 0.373 \\
+    Turning (bearing $> 15^\circ$) & 28 & 27 & 1.123 & 0.844 & 0.839 & \textbf{0.647} \\
+    Other moving & 133 & 93 & 0.512 & 0.380 & \textbf{0.378} & 0.392 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Retrained Context Ablations and Input-Cap Sensitivity}
+\label{subsec:ablations}
+
+To probe context dependence without introducing inference-time distribution shift, we retrained the validation-frozen \texttt{scene\_attention} architecture from scratch (3 seeds $\times$ 18 epochs = 15 fits; 2,152.5\,s total orchestration) under five predeclared input controls sharing identical targets, masks, splits, and labels: removing neighbors (\texttt{no\_neighbors}), removing maps (\texttt{no\_maps}), and expanding context caps to $(16, 32)$, $(8, 64)$, and $(16, 64)$ neighbor/map slots. Cropping the expanded datasets back to $(8, 32)$ reproduces primary inputs bitwise.
+
+Table~\ref{tab:ablations} summarizes the external $1.0\text{ s}$ scores and exploratory Holm-adjusted paired contrasts (20,000 source-cluster draws). Descriptively, dropping neighbors or maps nudges point ADE slightly upward ($+0.0246\text{ m}$ and $+0.0295\text{ m}$), whereas doubling map points or both caps nudges point ADE slightly downward ($-0.0120\text{ m}$ and $-0.0166\text{ m}$), and expanding neighbors to 16 trims gap-end error ($0.209\text{ m}$ vs.\ $0.219\text{ m}$). However, \emph{every} 95\% cluster bootstrap interval crosses zero and all five Holm-adjusted $p$-values equal $1.0$. Thus, at this sample size and compact width ($d=48$), the exploratory ablation does not resolve a statistically clear benefit from either context removal or expanded caps over the frozen $(8, 32)$ policy.
+
+\begin{table}[t]
+  \caption{Retrained context ablations on the validation-frozen \texttt{scene\_attention} architecture (15 retrained fits + 3 primary fits) at the $1.0\text{ s}$ external gap. Contrasts are control minus primary $(8, 32)$ point ADE; negative favors the control. All 5 nominal 95\% CIs cross zero (Holm-adjusted $p = 1.0$).}
+  \label{tab:ablations}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccrr@{}}
+    \toprule
+    \textbf{Retrained Variant} & \textbf{Caps ($N, M$)} & \textbf{Gap End} & \textbf{Point ADE $\pm$ SD} & \textbf{minADE@6} & \textbf{$\Delta$ ADE (m)} & \textbf{Nominal 95\% CI (m)} \\
+    \midrule
+    \texttt{main} (Primary) & (8, 32) & 0.219 & 1.189 $\pm$ 0.019 & 0.597 & --- & --- \\
+    \texttt{no\_neighbors} & (0, 32) & 0.227 & 1.214 $\pm$ 0.057 & 0.609 & $+0.0246$ & $[-0.0588, +0.1087]$ \\
+    \texttt{no\_maps} & (8, 0) & 0.223 & 1.219 $\pm$ 0.027 & 0.592 & $+0.0295$ & $[-0.0176, +0.0782]$ \\
+    \texttt{context16\_32} & (16, 32) & \textbf{0.209} & 1.191 $\pm$ 0.044 & \textbf{0.584} & $+0.0014$ & $[-0.0638, +0.0662]$ \\
+    \texttt{context8\_64} & (8, 64) & 0.219 & 1.177 $\pm$ 0.066 & 0.604 & $-0.0120$ & $[-0.0575, +0.0335]$ \\
+    \texttt{context16\_64} & (16, 64) & 0.211 & \textbf{1.173} $\pm$ 0.035 & 0.612 & $-0.0166$ & $[-0.0728, +0.0405]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Computational Cost, Parameter Accounting, and Near-Instant Inference Delay}
+\label{subsec:compute}
+
+Table~\ref{tab:runtime} audits allocated parameters, loss-connected parameters (those receiving nonzero training gradients), batch latency (median and P10--P90 range across 10 repeats after 3 warmups), and amortized per-target latency (seed-0 checkpoints, main $(8,32)$ inputs, batch size 64, 2 CPU threads on Apple Silicon \texttt{arm64}, no GPU, after training stopped). Even at matched hidden width $d=48$, computational demands diverge across families: \texttt{scene\_attention} ($99{,}321$ parameters) requires $52.87\text{ ms/batch}$ because it recomputes per-step scene self-attention to enforce strict causality, compared with $20.40\text{ ms/batch}$ for \texttt{learned\_gru} and $22.84\text{ ms/batch}$ for \texttt{latent\_attention} (which achieves a favorable accuracy-to-speed trade-off at $1.256\text{ m}$ ADE via its 8-query Perceiver bottleneck). Generative heads incur both extra parameters ($161{,}853$ allocated / $111{,}735$ active for CVAE; $195{,}773$ / $145{,}655$ for Diffusion) and multi-sample decoding overhead ($53.68\text{ ms}$ for six CVAE prior decodes; $61.89\text{ ms}$ for six 32-step DDIM chains).
+
+\paragraph{Why Prediction Delay Is Near-Instant at Inference.}
+Across all fourteen methods, inference time delay is practically instantaneous relative to autonomous-driving perception rates. Because WOMD operates at $10\text{ Hz}$ ($100\text{ ms}$ per sensor frame), \emph{every} neural model processes a full simultaneous batch of \textbf{64 vehicles} in \textbf{$14.1\text{--}61.9\text{ ms}$} using only two standard CPU threads (no GPU, TensorRT, or quantization)---well inside a single $100\text{ ms}$ sensor tick. Amortized per target vehicle, prediction latency is \textbf{sub-millisecond across the entire benchmark}: $0.22\text{--}0.32\text{ ms/target}$ for the GRU variants, $0.36\text{ ms/target}$ for \texttt{latent\_attention} and \texttt{transformer}, \textbf{$0.83\text{ ms/target}$} for the validation-selected \texttt{scene\_attention} ($<1\%$ of a $100\text{ ms}$ frame), $0.84\text{ ms/target}$ for \texttt{conditional\_vae}, and $0.97\text{ ms/target}$ even for 32-step DDIM \texttt{trajectory\_diffusion}. Four architectural design choices keep inference delay near-instant and low-jitter (P10--P90 batch spread $\le 1.1\text{ ms}$):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Cache-resident compact weights:} With $88\text{k}\text{--}196\text{k}$ FP32 parameters ($0.35\text{--}0.78\text{ MB}$ total footprint), every model resides entirely inside CPU L2/L3 cache, avoiding memory-bandwidth bottlenecks.
+  \item \textbf{Bounded causal context tensors:} Fixed input caps ($21$ target states, $\le 8$ neighbors, $\le 32$ lane points) strictly bound attention matrices and tensor FLOPs regardless of intersection crowd density.
+  \item \textbf{One-shot parallel future decoding:} Once cutoff $t_c{=}40$ is reached, deterministic encoders and \texttt{conditional\_vae} emit all $K{=}6$ complete 30-step future trajectories in a single vectorized tensor projection rather than an autoregressive 30-step decoding loop.
+  \item \textbf{Lightweight fixed-horizon gap rollout:} Missing-interval reconstruction executes at most $5\text{--}20$ tiny hidden-width ($d{=}48$) steps using closed-form kinematic updates (Eq.~\eqref{eq:pos_rollout}--\eqref{eq:vel_rollout}).
+\end{enumerate}
+As noted in our runtime manifest (\texttt{artifacts/final/external/runtime.json}), these audited timings measure local offline batched forward-pass compute (including all causal encoding, gap reconstruction, multi-modal decoding, and reverse sampling) and exclude disk I/O, upstream perception/tracking latency, and single-target ($B{=}1$) scheduling overhead; they demonstrate sub-millisecond computational cost rather than certifying deployed onboard real-time safety.
+
+We additionally deliver an offline prediction CLI (\texttt{scripts/predict\_final.py}) loading the frozen \texttt{scene\_attention} seed-0 checkpoint (\texttt{output/models/selected\_model\_seed0.pt}) to emit label-free JSON forecasts and trajectory plots (demonstrated in \texttt{output/demo/prediction.json}).
+
+\begin{table}[t]
+  \caption{Parameter accounting and measured CPU inference latency (batch size 64, 2 CPU threads on Apple Silicon \texttt{arm64}, main 8-neighbor/32-map inputs, 10 timed repeats after 3 warmups). Amortized per-vehicle delay is sub-millisecond ($<1\text{ ms/target}$) for every method, well below a $100\text{ ms}$ ($10\text{ Hz}$) perception frame.}
+  \label{tab:runtime}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Method} & \textbf{Alloc.} & \textbf{Active} & \textbf{Med.\ (ms)} & \textbf{P10--P90 (ms)} & \textbf{ms / Target} \\
+    \midrule
+    \texttt{cv} & 0 & 0 & 0.07 & 0.06 -- 0.08 & 0.001 \\
+    \texttt{ca} & 0 & 0 & 0.11 & 0.11 -- 0.11 & 0.002 \\
+    \midrule
+    \texttt{target\_gru} & 97,161 & 79,064 & 14.07 & 13.91 -- 14.19 & 0.220 \\
+    \texttt{target\_map\_gru} & 97,161 & 81,656 & 14.51 & 14.17 -- 15.16 & 0.227 \\
+    \texttt{equal\_gru} & 97,161 & 92,264 & 16.91 & 16.80 -- 17.20 & 0.264 \\
+    \texttt{distance\_gru} & 97,161 & 92,264 & 17.07 & 16.91 -- 17.19 & 0.267 \\
+    \texttt{learned\_gru} & 97,161 & 97,161 & 20.40 & 20.19 -- 20.64 & 0.319 \\
+    \texttt{transformer} & 125,385 & 125,385 & 23.10 & 22.86 -- 23.33 & 0.361 \\
+    \midrule
+    \texttt{scene\_attention} & 99,321 & 99,321 & 52.87 & 52.75 -- 53.05 & 0.826 \\
+    \texttt{tcn\_scene} & 88,472 & 88,472 & 18.87 & 18.60 -- 19.38 & 0.295 \\
+    \texttt{graph\_attention} & 102,977 & 102,977 & 31.43 & 31.31 -- 31.79 & 0.491 \\
+    \texttt{latent\_attention} & 99,801 & 99,801 & 22.84 & 22.66 -- 22.98 & 0.357 \\
+    \midrule
+    \texttt{conditional\_vae} & 161,853 & 111,735 & 53.68 & 53.58 -- 54.27 & 0.839 \\
+    \texttt{trajectory\_diffusion} & 195,773 & 145,655 & 61.89 & 61.68 -- 62.80 & 0.967 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Qualitative Error Analysis and Dynamic Attention Diagnostics}
+\label{subsec:qualitative}
+
+To avoid cherry-picking favorable visualizations, Figures~\ref{fig:qual_cases} and~\ref{fig:attn_weights} inspect two \emph{reproducibly selected} external cases under the frozen validation-selected \texttt{scene\_attention} seed-0 checkpoint at the $1.0\text{ s}$ gap: (left) the example with the single largest Constant Velocity gap-end error ($6.12\text{ m}$), and (right) the lexicographically median $(\text{scenario\_id}, \text{target\_id})$ among index-20-moving targets after excluding the first case.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/final_report_cases.png}
+  \caption{Qualitative trajectory reconstructions and 3-second forecasts for two reproducibly selected external cases (\texttt{scene\_attention}, seed 0, $1.0\text{ s}$ gap). \textbf{Left:} Largest CV gap error (model $5.54\text{ m}$ vs.\ CV $6.12\text{ m}$): both methods struggle with sharp unseen deceleration, though the six predicted modes bracket the held-out trajectory. \textbf{Right:} Metadata-selected moving target (model $0.50\text{ m}$ vs.\ CV $0.41\text{ m}$): an honest failure relative to CV, showing that neural models do not dominate every individual scene.}
+  \label{fig:qual_cases}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/final_attention_weights.png}
+  \caption{Dynamic query attention over the $1.0\text{ s}$ missing interval for the same two cases. \textbf{Top:} Conditional attention renormalized across currently valid neighbor slots. \textbf{Bottom:} Raw total query mass placed on neighbor tokens versus target and map tokens. Because scene self-attention mixes token representations before readout, these weights represent predictive coefficients rather than causal agent influence.}
+  \label{fig:attn_weights}
+\end{figure}
+
+Both successes and failures remain visible: in the extreme deceleration case (left), \texttt{scene\_attention} trims gap-end error by $0.58\text{ m}$ ($5.54\text{ m}$ vs.\ $6.12\text{ m}$ for CV) and spans multiple longitudinal/lateral modes around ground truth, yet still incurs substantial residual error when deceleration begins during the unobserved window. In the metadata-selected moving case (right), smooth cruise motion favors \texttt{cv} ($0.41\text{ m}$ vs.\ $0.50\text{ m}$). In Figure~\ref{fig:attn_weights}, conditional neighbor-slot weights shift dynamically across the ten missing steps (e.g., dropping weight on slot 0 after $0.8\text{ s}$ in the right panel while raising raw neighbor query mass from $\sim 0.70$ to $>0.90$). Crucially, because per-step scene self-attention contextualizes all slots prior to target-query readout, high slot weight is a \emph{predictive coefficient} rather than proof that the corresponding physical vehicle causally drove the target's maneuver.
+
+% ==============================================================================
+\section{Discussion, Limitations, and Future Work}
+\label{sec:discussion}
+% ==============================================================================
+
+\subsection{Synthesis of Empirical Findings}
+\label{subsec:synthesis}
+
+Three overarching lessons emerge from this completed 51-fit study:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Within matched compact GRUs, learned weighting did not beat inverse-distance weighting.} Combining the development pilot ($+0.0166\text{ m}$, favoring distance) with the reserved external cohort ($-0.0036\text{ m}$, 95\% CI $[-0.0102, +0.0032]\text{ m}$), there is no statistical evidence that replacing $1/(1+d)$ weighting with an MLP interaction scorer inside a 48-unit GRU improves $1.0\text{ s}$ missing-interval reconstruction. Short-horizon kinematics, the prevalence of near-constant-velocity or stationary segments, and finite optimization appear to cap gains from isolated GRU edge reweighting.
+  \item \textbf{Architecture family choice mattered far more than GRU neighbor-weighting rules.} Moving from recurrent encoders to GRU-free \texttt{scene\_attention} reduced $1.0\text{ s}$ point ADE from $1.348\text{ m}$ (\texttt{learned\_gru}) to $1.189\text{ m}$ and cut seed SD by more than $5\times$ ($0.019\text{ m}$ vs.\ $0.101\text{ m}$). Perceiver-style \texttt{latent\_attention} ($1.256\text{ m}$ ADE at $22.8\text{ ms/batch}$) achieved strong accuracy at less than half the latency of full scene self-attention. Meanwhile, \texttt{conditional\_vae} matched \texttt{scene\_attention} on point ADE ($1.190\text{ m}$) while achieving the best reconstruction error across all nonzero gaps ($0.092 / 0.196 / 0.657\text{ m}$), illustrating that KL-regularized latent decoding can regularize the shared scene reconstructor even when its six unranked samples have wider individual spread than WTA-ranked deterministic modes.
+  \item \textbf{Generative complexity can hurt under bounded data and compute.} \texttt{trajectory\_diffusion} provides an instructive negative result: despite sharing the same causal scene reconstructor (and achieving strong $0.224\text{ m}$ gap-end error), its 32-level $\epsilon$-prediction head with 18 CPU epochs produced noisy, over-dispersed samples ($6.939\text{ m}$ spread; $3.450\text{ m}$ point ADE). Under tight data and optimization budgets, deterministic multi-modal WTA heads and compact CVAEs proved dramatically easier to optimize than iterative denoising models.
+\end{enumerate}
+
+\subsection{Material Limitations}
+\label{subsec:limitations}
+
+Our conclusions are bounded by six explicit methodological limitations:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Selective population and cohort shift:} Using convenience shards (\texttt{training\_20s} 00004--00019 plus one validation shard), requiring continuous valid annotations across $0\text{--}70$, and capping at two targets per source materially alters the vehicle motion distribution (raising moving share from $\sim 26\%$ to $\sim 41\%$). Inverse-inclusion reweighting corrects only within-source target subsampling, not shard selection or complete-track survival bias.
+  \item \textbf{Residual source dependence:} Moving-trajectory fingerprinting detected and clustered one overlapping external window pair and found no cross-split matches, yet stationary scenes, changed track IDs, or repeated geographic corridors can induce unmeasured dependence across scenarios.
+  \item \textbf{Imposed annotation masking vs.\ physical occlusion:} Withholding clean offline target labels while preserving contemporaneous neighbor tracks does not replicate real LiDAR/camera occlusion geometry, perception latency, tracker fragmentation, or unknown occluded vehicles.
+  \item \textbf{Unequal active capacity and bounded CPU optimization:} Sharing hidden width ($48$), batch size ($128$), learning rate ($10^{-3}$), and an 18-epoch ceiling does not equalize active parameter counts ($79\text{k}\text{--}146\text{k}$), FLOPs, or hyperparameter optimality across diverse model families---particularly disadvantaging diffusion and deeper graph/convolutional encoders.
+  \item \textbf{Context truncation and omitted semantics:} The primary 8-neighbor cap truncated $73\%$ of fit/tune and $75\%$ of external pairs; moreover, our input representation omits traffic-light states, crosswalks, road edges, newly entering agents during gaps, and target heading reconstruction.
+  \item \textbf{Exploratory multiplicity and non-causal attribution:} Only the learned-vs-distance GRU contrast was confirmatory. All cross-family, multi-gap, subgroup, and ablation comparisons are exploratory, and displayed attention weights over contextualized tokens cannot be interpreted as causal agent influence.
+\end{itemize}
+
+\subsection{Future Work}
+\label{subsec:future_work}
+
+Guided directly by the empirical findings and limitations above, we identify five concrete directions for future research:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Scaling capacity, data volume, and family-specific optimization on GPUs:} Training on hundreds of WOMD shards with wider embeddings ($d \in \{128, 256\}$), cosine learning-rate schedules, exponential moving averages (EMA), and family-tuned training budgets would clarify whether \texttt{graph\_attention}, \texttt{tcn\_scene}, and \texttt{trajectory\_diffusion} close the gap with \texttt{scene\_attention}. For diffusion specifically, evaluating $x_0$- or $v$-prediction parameterizations, lower-variance noise schedules, classifier-free context guidance, and dedicated score-matching epochs directly addresses the underfitting observed in our 18-epoch CPU benchmark.
+  \item \textbf{Realistic sensor-occlusion modeling and noisy tracker inputs:} Replacing clean contiguous label masking with ray-cast geometric visibility masks from the ego vehicle's pose, injected perception noise, and asynchronous observation dropouts would bridge the gap between offline annotation masking and realistic onboard perception. Extending the task to jointly detect and forecast \emph{previously unobserved} occluded agents (building on occupancy-aware methods like Scene Informer \citep{lange2024sceneinformer}) is a natural next step.
+  \item \textbf{Richer scene context and full-state kinematic reconstruction:} Incorporating dynamic traffic-signal states, lane connectivity graphs, stop signs, dynamic candidate entry during gaps (using causal arrival masks rather than a frozen $t_{\text{obs}}$ candidate list), and explicit yaw-rate/heading reconstruction would directly target the braking and turning regimes where error remains highest ($0.37\text{--}0.65\text{ m}$ gap-end error).
+  \item \textbf{Calibrated uncertainty, mode scoring, and kinematic feasibility:} Adding a learned trajectory scoring/ranking head over CVAE and diffusion samples (rather than averaging six unranked draws, which can fall between incompatible turn modes), evaluating proper probabilistic calibration (NLL, CRPS, coverage-vs-confidence curves), and enforcing bicycle-model curvature/acceleration feasibility constraints would strengthen both safety and interpretability.
+  \item \textbf{Counterfactual and closed-loop interaction evaluation:} Moving beyond observational slot-weight inspection toward controlled counterfactual interventions in closed-loop driving simulators (e.g., perturbing a lead vehicle's braking profile and measuring downstream collision-avoidance response) would enable genuine causal testing of social interaction representations.
+\end{enumerate}
+
+% ==============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ==============================================================================
+
+We presented a complete, auditable comparative study of fourteen vehicle position-reconstruction and trajectory-forecasting methods under controlled missing-observation gaps on registered WOMD v1.3.1 trajectories. Through 51 checkpointed neural fits (36 main + 15 retrained context ablations), cryptographic data and protocol freezing, source-cluster bootstrap inference, population reweighting, runtime benchmarking, and qualitative attention analysis, we found that dynamically learned neighbor weighting inside a compact GRU did not establish a clear endpoint gain over fixed inverse-distance weighting at the $1.0\text{ s}$ gap ($-0.0036\text{ m}$, 95\% CI $[-0.0102, +0.0032]\text{ m}$). In contrast, architectural inductive bias proved decisive under our bounded compute budget: GRU-free \texttt{scene\_attention} delivered the lowest point-forecast ADE across all four gaps ($1.189\text{ m}$ at $1.0\text{ s}$ vs.\ $1.842\text{ m}$ for Constant Velocity) and the best oracle coverage and energy score, \texttt{conditional\_vae} achieved the lowest gap-end reconstruction error ($0.196\text{ m}$ at $1.0\text{ s}$), \texttt{latent\_attention} offered a strong accuracy-to-latency trade-off, and \texttt{trajectory\_diffusion} exposed the optimization fragility of iterative denoising heads in compact regimes. All code, tests, manifests, and trained checkpoints are released for full reproducibility.
+
+% ==============================================================================
+\section{Team Member Contributions}
+\label{sec:contributions}
+% ==============================================================================
+
+This group project was executed collaboratively by \textbf{Team Vision} (\textbf{Sriman} and \textbf{Vamsi}) following our submitted proposal, with clear primary ownership of engineering modules and joint responsibility for cross-review, interpretation, and final deliverables (Table~\ref{tab:contributions}).
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt]
+  \item \textbf{Sriman:} Led WOMD v1.3.1 acquisition, cryptographic verification (56 shards), cohort preprocessing, EDA (population shift and neighbor-cap truncation), four-gap causal masking, source/development-overlap auditing, physical baselines (\texttt{cv}/\texttt{ca}), external evaluation, paired cluster-bootstrap and Holm-adjusted statistical tests, inverse-inclusion reweighting, CPU latency benchmarking, offline inference CLI, and dataset/results sections.
+  \item \textbf{Vamsi:} Led architecture design and implementation across all twelve neural variants (GRU controls, kinematic rollout, WTA decoder, hybrid Transformer, \texttt{scene\_attention}, \texttt{tcn\_scene}, \texttt{graph\_attention}, \texttt{latent\_attention}, \texttt{conditional\_vae}, \texttt{trajectory\_diffusion}), orchestrated the synthetic stress test, development pilot, 36-fit main suite, validation freezing, and 15-fit ablation suite, and authored the literature survey, bibliography, and related work/methods sections.
+  \item \textbf{Shared (Both):} Co-designed research questions and responses to all six visible instructor comments; peer-reviewed code and the 123-test (89-subtest) leakage suite; jointly performed qualitative/attention diagnostics, limitations and future work synthesis, final release audit, report, notebook, and 18-slide presentation.
+\end{itemize}
+
+\begin{table}[t]
+  \caption{Detailed breakdown of Team Vision member contributions mapped to project deliverables and repository modules.}
+  \label{tab:contributions}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Member} & \textbf{Primary Ownership Areas} & \textbf{Concrete Deliverables \& Codebase Artifacts} \\
+    \midrule
+    \textbf{Sriman} & Data acquisition \& EDA; causal masking; overlap auditing; physical baselines; external evaluation \& statistics & \texttt{data.py}, \texttt{overlap.py}, \texttt{prepare\_final\_data.py}, \texttt{audit\_*.py}, \texttt{final\_statistics.py}, \texttt{analyze\_final\_results.py}, \texttt{predict\_final.py}; CV/CA baselines; cohort/protocol, results, and statistical analysis sections. \\
+    \midrule
+    \textbf{Vamsi} & Neural encoders \& interaction weighting; advanced \& generative models; training \& ablation execution; related work & \texttt{models.py}, \texttt{attention.py}, \texttt{advanced.py}, \texttt{generative.py}, \texttt{run\_final\_suite.py}, \texttt{run\_final\_experiments.py}, \texttt{run\_final\_ablations.py}; 51 neural fits; \texttt{references.bib}; related work and methods sections. \\
+    \midrule
+    \textbf{Shared (Both)} & Protocol design; code \& leakage testing; qualitative analysis; report, notebook \& presentation & 123 unit tests (89 subtests); independent final release audit; qualitative case \& attention diagnostics; limitations \& future work; NeurIPS report, Jupyter notebook, and 18-slide final presentation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% References
+% ==============================================================================
+{\footnotesize
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+% ==============================================================================
+% Appendix
+% ==============================================================================
+\appendix
+
+\section{Reproducibility, Cryptographic Audit, and Instructor Feedback}
+\label{app:reproducibility}
+
+\paragraph{Environment and Reproduction Commands.}
+All experiments ran on Mac CPU (Python 3.15, PyTorch 2.15.0, NumPy 2.5.4; pinned in \texttt{requirements-lock.txt}, portable specs in \texttt{pyproject.toml}). The verification suite records \textbf{123 passed tests and 89 passed subtests} (0 failures). Exact commands for verification, full restoration + 51-fit retraining (requiring authorized Google ADC and Waymo access), and offline inference:
+{\scriptsize
+\begin{verbatim}
+python3 -m venv .venv && source .venv/bin/activate && python -m pip install -e '.[dev,data]'
+python scripts/reproduce_final.py                                        # Verify hashes & 123 tests
+python scripts/reproduce_final.py --restore-data --train --output artifacts/repro  # All 51 fits
+python scripts/predict_final.py --data data/processed/womd_final_external.npz \
+    --row 2 --output output/demo/prediction                                        # Offline CLI
+\end{verbatim}
+}
+Registered WOMD trajectories are excluded from the source archive per Waymo licensing; fetchers pin official object generations, sizes, MD5, and SHA-256 checksums.
+
+\paragraph{Frozen Protocol and Cryptographic Integrity.}
+Before opening external test predictions (\texttt{2026-11-09T03:15:51Z}, \texttt{external\_scores\_opened = false}), all code/data/selection hashes were sealed and enforced by the external scorer:
+{\scriptsize
+\begin{itemize}[leftmargin=1.4em,itemsep=0.5pt]
+  \item \textbf{Protocol:} \texttt{fd16611615753db57bbe7e2a442fbddbe9ed0703a27345e6d990ddda7ef3d1a2}
+  \item \textbf{Data Verification:} \texttt{e56cb36a8d3961341e39b73456a47c9fccb6a357389ba49434a941d2d63d8589}
+  \item \textbf{Dev.\ Overlap Audit:} \texttt{2adeada97bc01c2b256a98d43935010495d38a4c0f363b54932a3c2634d162eb}
+  \item \textbf{Main Training Complete:} \texttt{cbb38864ad95e50a1a5645d79e37f189bbb5426bbd3eeed9dd138e1246d6e455}
+\end{itemize}
+}
+
+\paragraph{Instructor Feedback Traceability.}
+Table~\ref{tab:feedback_trace} maps all six visible proposal comments to completed evidence (one collapsed comment in the feedback screenshots could not be read or verified).
+
+\begin{table}[!htb]
+  \caption{Traceability matrix linking visible instructor proposal feedback to completed final-project evidence.}
+  \label{tab:feedback_trace}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Visible Feedback} & \textbf{Completed Technical Response and Verification Evidence} \\
+    \midrule
+    Reflective title & Explicitly names both \emph{Vehicle Position Reconstruction} and \emph{Trajectory Forecasting under Missing Observations}, matching supervised 2D position outputs. \\
+    Proper references & Verified 17-entry BibTeX bibliography (\texttt{references.bib}) covering WOMD, Social Attention, AgentFormer, Scene Informer, occlusion completion, physics-informed missing-obs models, Wayformer, TCN, GAT, Perceiver, CVAE, and DDPM/DDIM. \\
+    Why only a GRU? & Retained GRU variants as matched weighting controls while adding hybrid Transformer, GRU-free Scene Attention, Causal TCN, Graph Attention, Latent Attention, CVAE, and Trajectory Diffusion. \\
+    Small dataset & Replaced two-fixture smoke evidence with 1,449 audited WOMD v1.3.1 records (2,812 targets; 11,248 gap pairs) with split isolation, overlap screening, and population-reweighting sensitivity. \\
+    Meaning of weights & Formally defined masked time-dependent attention scores and model-specific attention semantics; separated conditional slot weights from raw neighbor mass without asserting causal attribution. \\
+    Baseline identity & Implemented and externally benchmarked two physical baselines, target/map controls, three GRU weighting rules, hybrid Transformer, and six advanced/generative architectures across 51 fitted runs. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}

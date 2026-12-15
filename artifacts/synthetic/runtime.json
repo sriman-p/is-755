@@ -1,0 +1,86 @@
+[
+  {
+    "model": "target_gru",
+    "parameters_allocated": 97161,
+    "parameters_connected_to_training_loss": 79064,
+    "batch_size": 64,
+    "milliseconds_per_batch": 16.73804169986397,
+    "milliseconds_per_example_amortized": 0.26153190156037454,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "target_map_gru",
+    "parameters_allocated": 97161,
+    "parameters_connected_to_training_loss": 81656,
+    "batch_size": 64,
+    "milliseconds_per_batch": 16.68278750148602,
+    "milliseconds_per_example_amortized": 0.26066855471071904,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "equal_gru",
+    "parameters_allocated": 97161,
+    "parameters_connected_to_training_loss": 92264,
+    "batch_size": 64,
+    "milliseconds_per_batch": 19.473145896336064,
+    "milliseconds_per_example_amortized": 0.304267904630251,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "distance_gru",
+    "parameters_allocated": 97161,
+    "parameters_connected_to_training_loss": 92264,
+    "batch_size": 64,
+    "milliseconds_per_batch": 19.981933297822252,
+    "milliseconds_per_example_amortized": 0.3122177077784727,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "learned_gru",
+    "parameters_allocated": 97161,
+    "parameters_connected_to_training_loss": 97161,
+    "batch_size": 64,
+    "milliseconds_per_batch": 22.98916250001639,
+    "milliseconds_per_example_amortized": 0.3592056640627561,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "transformer",
+    "parameters_allocated": 125385,
+    "parameters_connected_to_training_loss": 125385,
+    "batch_size": 64,
+    "milliseconds_per_batch": 26.77184169879183,
+    "milliseconds_per_example_amortized": 0.41831002654362237,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  },
+  {
+    "model": "scene_attention",
+    "parameters_allocated": 99321,
+    "parameters_connected_to_training_loss": 99321,
+    "batch_size": 64,
+    "milliseconds_per_batch": 61.56818330055103,
+    "milliseconds_per_example_amortized": 0.9620028640711098,
+    "device": "CPU",
+    "threads": 2,
+    "warmups": 3,
+    "repeats": 10
+  }
+]

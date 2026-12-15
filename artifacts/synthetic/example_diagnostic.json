@@ -1,0 +1,23 @@
+{
+  "scope": "Synthetic engineering experiment; diagnostic example, not causal interpretation",
+  "model": "scene_attention",
+  "scenario_id": "synthetic-755-test-00059",
+  "row_index": 1038,
+  "selection": "Largest CV top1 ADE at1s gap among test scenes; independent of learned-model scores",
+  "seed": 0,
+  "with_neighbors_top1_ade": 9.493412971496582,
+  "without_neighbors_top1_ade": 9.664862632751465,
+  "warning": "Removing inputs creates distribution shift. A change in error does not establish that attention identifies a causal influence. After scene self-attention, slot weights refer to contextualized tokens, not isolated raw agents.",
+  "neighbor_attention_mass_during_gap": [
+    0.7659398317337036,
+    0.8018926382064819,
+    0.8516955971717834,
+    0.8802927136421204,
+    0.8996788263320923,
+    0.9112176895141602,
+    0.9163275361061096,
+    0.9160758256912231,
+    0.9078211784362793,
+    0.9020904302597046
+  ]
+}

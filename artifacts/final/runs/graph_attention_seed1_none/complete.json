@@ -1,0 +1,18 @@
+{
+  "model": "graph_attention",
+  "seed": 1,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 16,
+  "validation_score": 1.8084415435614236,
+  "elapsed_seconds": 225.99335193634033,
+  "parameters_allocated": 102977,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/graph_attention_seed1_none/best.pt",
+  "training_fingerprint": "f265ff618124878348a4d47371e56743782131456179194806f16f7ac0c543bf",
+  "checkpoint_sha256": "d764a4d337b55e5bb16ff3d6be89db03e74daa7842a8b5a08b82d64e92addb8e",
+  "output_sha256": {
+    "validation_predictions.csv": "0be47a5b02cb294a36c98fc44491828f102c4824ac25c5ec1e869ec7dd3e85d8",
+    "training.csv": "373d8501e1278f0b78caf82c5d2ee33eddc98f5f24fc61f6b0130ea81067a216"
+  }
+}

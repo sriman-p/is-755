@@ -1,0 +1,31 @@
+{
+  "path": "/Users/sriman/Documents/is-755-project/notebooks/IS755_Final_Project.ipynb",
+  "sha256": "190ed02da73f83589c0cc2e9e18f9969ef445848eb1db47b782815da7c2f673a",
+  "executed_code_cells": 12,
+  "error_outputs": 0,
+  "main_fits": 36,
+  "ablation_fits": 15,
+  "default_retraining": false,
+  "execution_seconds": 2.1547458171844482,
+  "evidence_sha256": {
+    "artifacts/final/protocol.json": "fd16611615753db57bbe7e2a442fbddbe9ed0703a27345e6d990ddda7ef3d1a2",
+    "artifacts/final/training_complete.json": "cbb38864ad95e50a1a5645d79e37f189bbb5426bbd3eeed9dd138e1246d6e455",
+    "artifacts/final/selection_frozen.json": "425a19764d5e130b4862c7df9c87c87cfa64fd6a8e46be067e74daa0ecca2c76",
+    "artifacts/final/ablations/training_complete.json": "1181558500bc72d1272878809005f3398ff285136b6ca0d138986578787064eb",
+    "artifacts/final/external/summary.json": "0d494ac3cc2bcd961da5ff4c1e91d18ac2f5a2351d7af3bbaec17c390f247aff",
+    "artifacts/final/external/predictions.csv": "03b8fa8f04e3c9c8efde23997849fd9755788886a1cd8b9e25f0f7eadf542964",
+    "artifacts/final/external/runtime.json": "8beba015ddfb540ca852db21aaefc6a18cce0e3a481675e9fa57735ba0bb27ff",
+    "artifacts/final/external/example_diagnostic.json": "ef0bd0375b97fccb83912b76a0a281da7b8415769e14662d8434fe4d461f6f7d",
+    "artifacts/final/analysis/statistical_comparisons.json": "2401b972c1528b29637ef8c6f3ea5234842a7aeadc4273e09991645902b752ff",
+    "artifacts/final/analysis/ablation_comparison.json": "47e10f21941e3bf5ad8f44988eafe859139762b16a2e8a2b85eff444d421a8da",
+    "artifacts/final_data_verification.json": "e56cb36a8d3961341e39b73456a47c9fccb6a357389ba49434a941d2d63d8589",
+    "artifacts/development_overlap_release_gate.json": "2adeada97bc01c2b256a98d43935010495d38a4c0f363b54932a3c2634d162eb",
+    "artifacts/final_cache_verification.json": "b097b2e4e01fb6a994103726dcf47c98b95aacabf3f7e1580affef163b86775c",
+    "data/processed/womd_final_train.manifest.json": "71e81ffed417c7977bfefe8eaca71e001018a4532253e0f8f9b179e2a9c23cf5",
+    "data/processed/womd_final_external.manifest.json": "c3aad307545db2423f49b8259e1203c133827c47d01e9c5781700b6c0a34a352",
+    "output/figures/final_cohort_eda.png": "6aaf401499348b26f9832ceb1905d7fe4e20246ab9802f491c6a65037ab17d9f",
+    "output/figures/final_comparison.png": "9738c2e7de92b91c1d3973e3e9a807323d07756ad6f17b0bacfb63ff2cef1cea",
+    "output/figures/final_example.png": "06710f4967d78ee0a72e4bca26b3482c29475799f65bef2fb07d04b4e8ee1088",
+    "output/figures/final_training_curves.png": "eb818cd076e45c5ffd2d9301015392dedd3391ba573ad1800beb9a98bf881545"
+  }
+}

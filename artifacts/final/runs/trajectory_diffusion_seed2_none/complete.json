@@ -1,0 +1,18 @@
+{
+  "model": "trajectory_diffusion",
+  "seed": 2,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 5,
+  "validation_score": 3.961620864489476,
+  "elapsed_seconds": 352.9409992694855,
+  "parameters_allocated": 195773,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/trajectory_diffusion_seed2_none/best.pt",
+  "training_fingerprint": "32a335f167d7308218aaa8177c32f791ec9b8081ff2318830a4d3b057fbaf3f0",
+  "checkpoint_sha256": "9033000d4153ee7af1ec562e6cbcabd9e9dc1e96191cd16b5db041dbb828617b",
+  "output_sha256": {
+    "validation_predictions.csv": "2bba08b1ae9d9d09d315a3a3f9f98af6e51e29899e8525fdd47b183b1b105baf",
+    "training.csv": "32b4c7b5a54e5ff47a5dd5de81f781120fbabab297fdd3a11a3d588205cc70a8"
+  }
+}

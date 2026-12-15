@@ -1,0 +1,72 @@
+{
+  "fit_tune_external_groups_disjoint": true,
+  "datasets": [
+    {
+      "path": "data/processed/womd_final_train.npz",
+      "sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+      "bytes": 27683292
+    },
+    {
+      "path": "data/processed/womd_final_context16_32_train.npz",
+      "sha256": "c8f038c3ee9254eb08ea23e72417bf4bb5536ffd603ff40df84765e3deb302a7",
+      "bytes": 38817057
+    },
+    {
+      "path": "data/processed/womd_final_context8_64_train.npz",
+      "sha256": "2239a2d29d65b4115e3bb90638b54cbd83532a69709d6cf9b9030f82e6c910b9",
+      "bytes": 30324746
+    },
+    {
+      "path": "data/processed/womd_final_context16_64_train.npz",
+      "sha256": "4177c4d4b7959e158bf2ef1bef06576e21ffa821c0bee50885c39042ceb17088",
+      "bytes": 41458511
+    },
+    {
+      "path": "data/processed/womd_final_external.npz",
+      "sha256": "2be5114b175575a84c8c90eca1375cf919e45323abd385331cb91a659f7f8a42",
+      "bytes": 7573679
+    },
+    {
+      "path": "data/processed/womd_final_context16_32_external.npz",
+      "sha256": "37abd69679e6ec3125244cf740447d9b30d8b03956e19ebfaf0eee68606f827c",
+      "bytes": 10722742
+    },
+    {
+      "path": "data/processed/womd_final_context8_64_external.npz",
+      "sha256": "c3291bedc074f305f175cc2600f53ba25a08d7e806bb7a17438cdbdb544c2b2d",
+      "bytes": 8252562
+    },
+    {
+      "path": "data/processed/womd_final_context16_64_external.npz",
+      "sha256": "412bf0189e63e9e45f3fe5bd714e3d147484786e9869bc9c9ae1545447b71538",
+      "bytes": 11401625
+    }
+  ],
+  "checks": [
+    {
+      "split": "train",
+      "examples": 9004,
+      "all_four_masks_grouped": true,
+      "hidden_target_and_invalid_neighbor_inputs_zero": true,
+      "index20_observed_in_all_masks": true,
+      "inverse_inclusion_weights_cover_eligible_vehicle_count": true,
+      "larger_context_prefix_exactly_matches_all_primary_arrays": true
+    },
+    {
+      "split": "external",
+      "examples": 2244,
+      "all_four_masks_grouped": true,
+      "hidden_target_and_invalid_neighbor_inputs_zero": true,
+      "index20_observed_in_all_masks": true,
+      "inverse_inclusion_weights_cover_eligible_vehicle_count": true,
+      "larger_context_prefix_exactly_matches_all_primary_arrays": true
+    }
+  ],
+  "development_overlap_release_gate": {
+    "artifact": "artifacts/development_overlap_release_gate.json",
+    "status": "cleared",
+    "development_valid_records": 294,
+    "final_valid_records": 1449,
+    "matched_final_records": 0
+  }
+}

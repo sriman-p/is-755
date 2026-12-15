@@ -1,0 +1,192 @@
+{
+  "selection": {
+    "model": "scene_attention",
+    "rule": "minimum mean validation score across three seeds",
+    "mean_validation_score": 1.5244491222809453
+  },
+  "rows": [
+    {
+      "name": "main",
+      "model": "scene_attention",
+      "neighbor_cap": 8,
+      "map_point_cap": 32,
+      "seed_count": 3,
+      "pointADE1": 1.189327174061118,
+      "pointADE1_sd": 0.01870140334794645,
+      "gapend1": 0.21875468569968737,
+      "minADE6_1": 0.5972743215630372,
+      "comparison_kind": "main",
+      "target_pairs": 561,
+      "source_groups": 284
+    },
+    {
+      "name": "no_neighbors",
+      "model": "scene_attention",
+      "neighbor_cap": 0,
+      "map_point_cap": 32,
+      "seed_count": 3,
+      "pointADE1": 1.2138826314645443,
+      "pointADE1_sd": 0.057156513462870775,
+      "gapend1": 0.226757537878829,
+      "minADE6_1": 0.6091365416081035,
+      "comparison_kind": "retrained",
+      "target_pairs": 561,
+      "source_groups": 284
+    },
+    {
+      "name": "no_maps",
+      "model": "scene_attention",
+      "neighbor_cap": 8,
+      "map_point_cap": 0,
+      "seed_count": 3,
+      "pointADE1": 1.2188321825551822,
+      "pointADE1_sd": 0.027279175703359845,
+      "gapend1": 0.22272876521789117,
+      "minADE6_1": 0.5916110904515454,
+      "comparison_kind": "retrained",
+      "target_pairs": 561,
+      "source_groups": 284
+    },
+    {
+      "name": "context16_32",
+      "model": "scene_attention",
+      "neighbor_cap": 16,
+      "map_point_cap": 32,
+      "seed_count": 3,
+      "pointADE1": 1.1907568693656831,
+      "pointADE1_sd": 0.04374353164868735,
+      "gapend1": 0.20876763928989772,
+      "minADE6_1": 0.5836100851385386,
+      "comparison_kind": "retrained",
+      "target_pairs": 561,
+      "source_groups": 284
+    },
+    {
+      "name": "context8_64",
+      "model": "scene_attention",
+      "neighbor_cap": 8,
+      "map_point_cap": 64,
+      "seed_count": 3,
+      "pointADE1": 1.177377111594449,
+      "pointADE1_sd": 0.06587090280127515,
+      "gapend1": 0.21915000848653624,
+      "minADE6_1": 0.604444880324039,
+      "comparison_kind": "retrained",
+      "target_pairs": 561,
+      "source_groups": 284
+    },
+    {
+      "name": "context16_64",
+      "model": "scene_attention",
+      "neighbor_cap": 16,
+      "map_point_cap": 64,
+      "seed_count": 3,
+      "pointADE1": 1.1727676224782488,
+      "pointADE1_sd": 0.03475584479173262,
+      "gapend1": 0.21123688318375836,
+      "minADE6_1": 0.6115903607334452,
+      "comparison_kind": "retrained",
+      "target_pairs": 561,
+      "source_groups": 284
+    }
+  ],
+  "exploratory_five_control_family": [
+    {
+      "difference_m": 0.024555457403426243,
+      "ci95": [
+        -0.058822285676676425,
+        0.10870162342185123
+      ],
+      "approximate_centered_bootstrap_p": 0.5641217939103045,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors the retrained control; positive favors primary8/32 model",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "case": "no_neighbors",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "baseline": "scene_attention",
+      "holm_adjusted_approximate_p": 1.0
+    },
+    {
+      "difference_m": 0.029505008494064212,
+      "ci95": [
+        -0.017586244790136246,
+        0.07817904119273025
+      ],
+      "approximate_centered_bootstrap_p": 0.22858857057147142,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors the retrained control; positive favors primary8/32 model",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "case": "no_maps",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "baseline": "scene_attention",
+      "holm_adjusted_approximate_p": 1.0
+    },
+    {
+      "difference_m": 0.001429695304565072,
+      "ci95": [
+        -0.06375596849136804,
+        0.06618855700104281
+      ],
+      "approximate_centered_bootstrap_p": 0.9641517924103795,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors the retrained control; positive favors primary8/32 model",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "case": "context16_32",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "baseline": "scene_attention",
+      "holm_adjusted_approximate_p": 1.0
+    },
+    {
+      "difference_m": -0.011950062466669105,
+      "ci95": [
+        -0.057511057027873694,
+        0.03345120054421686
+      ],
+      "approximate_centered_bootstrap_p": 0.5984200789960502,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors the retrained control; positive favors primary8/32 model",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "case": "context8_64",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "baseline": "scene_attention",
+      "holm_adjusted_approximate_p": 1.0
+    },
+    {
+      "difference_m": -0.016559551582869262,
+      "ci95": [
+        -0.07278539264399439,
+        0.040535795064562986
+      ],
+      "approximate_centered_bootstrap_p": 0.568071596420179,
+      "inference_status": "exploratory_asymptotic_cluster_bootstrap",
+      "source_groups": 284,
+      "target_pairs": 561,
+      "draws": 20000,
+      "direction": "negative favors the retrained control; positive favors primary8/32 model",
+      "estimand": "selected-target mean after averaging fitted seeds; source-level resampling with target-count denominators",
+      "case": "context16_64",
+      "metric": "ade_point",
+      "gap_seconds": 1.0,
+      "baseline": "scene_attention",
+      "holm_adjusted_approximate_p": 1.0
+    }
+  ],
+  "inference": "Five predeclared control-minus-main pointADE comparisons;20,000 centered source-cluster draws andHolm within5. Gap endpoint/minADE are descriptive.",
+  "interpretation": "Retraining changes the learned estimator under a fixed input policy; effects do not identify causal influence of physical road users."
+}

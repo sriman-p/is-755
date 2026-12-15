@@ -1,0 +1,7 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/w6nzxq","index":14,"layout":{"id":"ly/zy5o7yhk","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/y1gned0v","kind":"textbox","position":{"left":72,"top":48,"width":1136,"height":98},"text":"Motion and sampling sensitivity change the measured population","style":{"fontSize":37,"typeface":"Arial","color":"#16516C","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/qxsz6p4z","kind":"table","position":{"left":72,"top":168,"width":1136,"height":405},"text":"Method\tSlow/stationary ADE\tMoving ADE\tVehicle-weighted ADE\nConstant velocity\t0.514\t3.739\t1.249\nDistance GRU\t0.565\t2.527\t1.016\nScene attention\t0.433\t2.270\t0.799\nCausal TCN\t0.512\t2.784\t0.964\nConditional VAE\t0.453\t2.243\t0.804\nTrajectory diffusion\t3.111\t3.935\t3.329","rows":7,"cols":4},
+{"id":"sh/87i5knix","kind":"textbox","position":{"left":76,"top":649,"width":1125,"height":42},"text":"1 s gap. Actual target and group counts accompany the complete result exports.","style":{"fontSize":16,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/n69obihc","kind":"textbox","position":{"left":1164,"top":677,"width":60,"height":25},"text":"15","style":{"fontSize":15,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

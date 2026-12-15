@@ -1,0 +1,322 @@
+{
+  "protocol": "final registered WOMD source-record experiment with reserved official-validation external test",
+  "source_kind": "train20s",
+  "fixture_only": false,
+  "synthetic": false,
+  "development_pilot_sources_used": false,
+  "seed": 7552026,
+  "sources": [
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00004-of-01000",
+      "cohort": "train20s",
+      "sha256": "9b0731468597b52d411d50c9cee3fe39da35bfd799659c6a071d06e09c946e44",
+      "bytes": 87487907,
+      "records": 70,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00005-of-01000",
+      "cohort": "train20s",
+      "sha256": "a0142a940b9f258282aa85f491b54c245b779f0eb81477822f339e3588362e66",
+      "bytes": 85811840,
+      "records": 65,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00006-of-01000",
+      "cohort": "train20s",
+      "sha256": "b2ec322e11f55e997f7b4ac4eb017d53e75f33cf63e127099cf8b716b86db0a6",
+      "bytes": 108465218,
+      "records": 85,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00007-of-01000",
+      "cohort": "train20s",
+      "sha256": "39c5b3d0b57e7b2c76d4dd787da5760b742e30d9bb76442827905e9e49f07a04",
+      "bytes": 94133978,
+      "records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00008-of-01000",
+      "cohort": "train20s",
+      "sha256": "38aaaa761ffabe74819a1be14c27159fa61243d387fd6039eaf834c5e7a9b6a5",
+      "bytes": 105660912,
+      "records": 80,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00009-of-01000",
+      "cohort": "train20s",
+      "sha256": "0b49cd0ac65597309346fec54db0bc5ab3a92ca1a77a5de5dede2afae6a7ac05",
+      "bytes": 106002862,
+      "records": 80,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00010-of-01000",
+      "cohort": "train20s",
+      "sha256": "91b52656a589f170de62efb3da40ff04d5c0566e57248199bce814867c0e2ad3",
+      "bytes": 103853331,
+      "records": 78,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00011-of-01000",
+      "cohort": "train20s",
+      "sha256": "84c8803f6625682ed75a1527001799278f221edd93faa0770ed2cadaccb03222",
+      "bytes": 98704878,
+      "records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "cohort": "train20s",
+      "sha256": "96a117d00e84bb381a009965fc6040cc934c301bc3ad393cab951e5b8fdb1d67",
+      "bytes": 99203646,
+      "records": 76,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00013-of-01000",
+      "cohort": "train20s",
+      "sha256": "e319b7a40e402ec48f64c573708fac7ce09a892b8756cc108d56509068abb861",
+      "bytes": 87776688,
+      "records": 67,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00014-of-01000",
+      "cohort": "train20s",
+      "sha256": "1883f96bef64eee3710c8bbe223d32a2270a9e395914e2c9b548391f705c6a26",
+      "bytes": 113731474,
+      "records": 83,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00015-of-01000",
+      "cohort": "train20s",
+      "sha256": "1d7e090e6a81780249c17d6009524cf03949853b812aed21e8d5802838911f98",
+      "bytes": 83775089,
+      "records": 61,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00016-of-01000",
+      "cohort": "train20s",
+      "sha256": "f57e09bd6d7f4b2042bb222e6a01a94ab99433bf727783ffcaeede1c01246729",
+      "bytes": 93629697,
+      "records": 72,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00017-of-01000",
+      "cohort": "train20s",
+      "sha256": "9f5f475a1e7e6d29a57a1882cace6f45f4a6b1b2db06d1096064877dd0e30253",
+      "bytes": 86768741,
+      "records": 68,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00018-of-01000",
+      "cohort": "train20s",
+      "sha256": "103d972ef021c4b72d9d5e2676c9a8f7637f7f978dcb54513d2f1934fd1f051d",
+      "bytes": 80180556,
+      "records": 62,
+      "all_tfrecord_crc32c_verified": true
+    },
+    {
+      "path": "data/registered/training_20s/training_20s.tfrecord-00019-of-01000",
+      "cohort": "train20s",
+      "sha256": "6f18db51bf8957c1dc2274b66bd524aa3099587997482185e2de20cf5c54ab46",
+      "bytes": 103364051,
+      "records": 74,
+      "all_tfrecord_crc32c_verified": true
+    }
+  ],
+  "source_records_scanned": 1165,
+  "retained_valid_source_records": 1163,
+  "contributing_source_groups": 1140,
+  "groups_by_split": {
+    "train": 901,
+    "val": 239
+  },
+  "source_records_by_split": {
+    "train": 918,
+    "val": 245
+  },
+  "examples_by_split": {
+    "train": 7132,
+    "val": 1872
+  },
+  "targets_by_split": {
+    "train": 1783,
+    "val": 468
+  },
+  "examples": 9004,
+  "selected_targets": 2251,
+  "all_eligible_targets": 18550,
+  "total_tracks": 115420,
+  "total_vehicle_tracks": 100103,
+  "all_eligible_speed_at_observed_index20": {
+    "count": 18550,
+    "mean": 2.227243423721962,
+    "median": 0.0,
+    "p90": 9.286801450622661,
+    "moving_at_least1mps": 4732
+  },
+  "selected_speed_at_observed_index20": {
+    "count": 2251,
+    "mean": 4.531804381262633,
+    "median": 0.06905339660024878,
+    "p90": 16.12140164293304,
+    "moving_at_least1mps": 922
+  },
+  "selection": "at most2eligible vehicles/source by SHA256(seed:target:scenario_id:track_id); all4masks; no motion priority",
+  "sample_weight": "eligible_vehicle_count/selected_vehicle_count in each source; inverse target inclusion probability, repeated consistently across masks",
+  "moving_stratum": "speed>=1m/s at index20, an observed target state common to all4gap settings",
+  "split": "new20s sources:SHA256(seed:split:scenario_id)<.8 train,otherwise validation; reserved official9s validation:testonly",
+  "source_grouping": "shared-moving-trajectory connected components; all crosssplit components quarantined",
+  "overlap_audit": "data/processed/womd_final.overlap.json",
+  "excluded_malformed_records": [
+    {
+      "source": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "cohort": "train20s",
+      "record_index": 1,
+      "reason": "Scenario 61527c401f6020f9: timestamp/track length mismatch"
+    },
+    {
+      "source": "data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "cohort": "train20s",
+      "record_index": 3,
+      "reason": "Scenario 2569601e2b351b77: timestamp/track length mismatch"
+    }
+  ],
+  "quarantined_records": [],
+  "cutoff_index": 40,
+  "history_states": 21,
+  "gap_steps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "future_indices_inclusive": [
+    41,
+    70
+  ],
+  "windows_per_record": 1,
+  "neighbor_cap": 8,
+  "map_point_cap": 32,
+  "neighbor_cap_truncated_examples": 6545,
+  "array_shapes": {
+    "target": [
+      9004,
+      41,
+      6
+    ],
+    "target_valid": [
+      9004,
+      41
+    ],
+    "neighbors": [
+      9004,
+      41,
+      8,
+      6
+    ],
+    "neighbors_valid": [
+      9004,
+      41,
+      8
+    ],
+    "neighbor_ids": [
+      9004,
+      8
+    ],
+    "maps": [
+      9004,
+      32,
+      4
+    ],
+    "map_valid": [
+      9004,
+      32
+    ],
+    "reconstruction": [
+      9004,
+      20,
+      2
+    ],
+    "reconstruction_valid": [
+      9004,
+      20
+    ],
+    "future": [
+      9004,
+      30,
+      2
+    ],
+    "gap_steps": [
+      9004
+    ],
+    "anchor_velocity": [
+      9004,
+      2
+    ],
+    "relative_times": [
+      9004,
+      71
+    ],
+    "center": [
+      9004,
+      2
+    ],
+    "rotation": [
+      9004,
+      2,
+      2
+    ],
+    "scenario_ids": [
+      9004
+    ],
+    "target_ids": [
+      9004
+    ],
+    "group_ids": [
+      9004
+    ],
+    "split": [
+      9004
+    ],
+    "source_kind": [
+      9004
+    ],
+    "sample_weight": [
+      9004
+    ],
+    "sampling_probability": [
+      9004
+    ],
+    "eligible_targets_in_source": [
+      9004
+    ],
+    "moving_at_index20": [
+      9004
+    ],
+    "speed_at_index20": [
+      9004
+    ],
+    "neighbor_count_before_cap": [
+      9004
+    ]
+  },
+  "limitations": [
+    "Convenience shard subset, at most2vehicles/source, and common valid0:70cohort limit population generalization.",
+    "Inverse-inclusion weights address target subsampling within retained records, not shard or validity-cohort sampling bias.",
+    "Negative overlap screening does not prove source independence; sparse/static scenes, changed IDs/origins, and sampling can conceal overlap.",
+    "Source groups and seed repetitions must not be treated as additional independent target examples.",
+    "Masked annotations do not establish physical occlusion or online detector availability."
+  ]
+}

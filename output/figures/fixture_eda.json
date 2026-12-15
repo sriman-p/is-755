@@ -1,0 +1,103 @@
+{
+  "status": "two official repository fixtures only; descriptive EDA and pipeline verification",
+  "scenes": [
+    {
+      "scenario_id": "637f20cafde22ff8",
+      "tracks": 83,
+      "vehicles": 70,
+      "eligible_targets": 23,
+      "eligible_moving_at_index30": 7,
+      "future_only_at_original_cutoff10": 28,
+      "valid_tracks_at_original_cutoff10": 50,
+      "complete_original_history0to10": 43,
+      "eligible_median_speed_mps": 0.0,
+      "eligible_p90_speed_mps": 10.73550591593462,
+      "neighbor8_cap_truncated_examples": 69,
+      "example_count": 92
+    },
+    {
+      "scenario_id": "ee519cf571686d19",
+      "tracks": 257,
+      "vehicles": 189,
+      "eligible_targets": 10,
+      "eligible_moving_at_index30": 1,
+      "future_only_at_original_cutoff10": 141,
+      "valid_tracks_at_original_cutoff10": 84,
+      "complete_original_history0to10": 64,
+      "eligible_median_speed_mps": 0.0,
+      "eligible_p90_speed_mps": 0.30048361208377744,
+      "neighbor8_cap_truncated_examples": 40,
+      "example_count": 40
+    }
+  ],
+  "total_eligible_targets": 33,
+  "total_vehicles": 259,
+  "moving_targets_index30": 8,
+  "cv_summary": [
+    {
+      "gap_seconds_nominal": 0,
+      "stratum": "all",
+      "targets": 33,
+      "cutoff_error_m": 0.0,
+      "future_ade_m": 0.1819578901102597,
+      "future_fde_m": 0.48945653596610733
+    },
+    {
+      "gap_seconds_nominal": 0,
+      "stratum": "moving_last_observation",
+      "targets": 7,
+      "cutoff_error_m": 0.0,
+      "future_ade_m": 0.7128189269985471,
+      "future_fde_m": 1.975429002727781
+    },
+    {
+      "gap_seconds_nominal": 0.5,
+      "stratum": "all",
+      "targets": 33,
+      "cutoff_error_m": 0.03542019807818261,
+      "future_ade_m": 0.33393840514349216,
+      "future_fde_m": 0.7457965230851462
+    },
+    {
+      "gap_seconds_nominal": 0.5,
+      "stratum": "moving_last_observation",
+      "targets": 8,
+      "cutoff_error_m": 0.13049944362137467,
+      "future_ade_m": 1.3249419294297695,
+      "future_fde_m": 2.9879541248083115
+    },
+    {
+      "gap_seconds_nominal": 1,
+      "stratum": "all",
+      "targets": 33,
+      "cutoff_error_m": 0.07891530509699475,
+      "future_ade_m": 0.4165956192847454,
+      "future_fde_m": 0.8368064043196765
+    },
+    {
+      "gap_seconds_nominal": 1,
+      "stratum": "moving_last_observation",
+      "targets": 8,
+      "cutoff_error_m": 0.28999893786385655,
+      "future_ade_m": 1.6290396749973297,
+      "future_fde_m": 3.3147365376353264
+    },
+    {
+      "gap_seconds_nominal": 2,
+      "stratum": "all",
+      "targets": 33,
+      "cutoff_error_m": 0.30285562270066957,
+      "future_ade_m": 0.7718456886482962,
+      "future_fde_m": 1.2514543203693447
+    },
+    {
+      "gap_seconds_nominal": 2,
+      "stratum": "moving_last_observation",
+      "targets": 8,
+      "cutoff_error_m": 1.0387930423021317,
+      "future_ade_m": 2.7677052095532417,
+      "future_fde_m": 4.554567456245422
+    }
+  ],
+  "interpretation": "Slow/stationary vehicles dominate this tiny convenience sample. No training, significance, population, real occlusion, or benchmark performance claim follows from these measurements."
+}

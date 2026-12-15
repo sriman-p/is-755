@@ -1,0 +1,8 @@
+[
+  {
+    "kind": "cover",
+    "title": "Interaction-aware vehicle position\nreconstruction and trajectory forecasting\nunder missing observations",
+    "subtitle": "IS 755 Final Project\nTeam Vision\nVamsi and Sriman",
+    "notes": "This project compares compact physical, recurrent, temporal-convolutional, graph-attention, latent-attention, conditional-VAE and diffusion forecasting variants on an audited WOMD subset. The target is a previously tracked vehicle with imposed missing annotations. The presentation distinguishes position reconstruction during the gap from forecasting after the cutoff. The study uses established mechanisms and does not claim a new attention algorithm, named-method reproduction, or physical-occlusion safety validation."
+  }
+]

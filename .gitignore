@@ -1,0 +1,33 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# macOS & Google Drive metadata
+.DS_Store
+**/.DS_Store
+*.gslides
+
+# Licensed WOMD raw/processed trajectory data (rebuilt via scripts/reproduce_final.py --restore-data)
+data/raw/
+data/registered/
+data/processed/*.npz
+
+# Scratch & temporary files
+tmp/
+
+# Redundant release archives & LaTeX build intermediates
+output/IS755_Final_Project_Package.zip
+output/IS755_Midterm_Project_Package.zip
+paper/*.zip
+paper/*.log
+paper/*.blg
+paper/*.aux
+paper/*.bbl
+paper/*.out
+
+# Unrelated local files outside IS 755 project scope
+Variational Reasoning for Language Models — Sriman P..pptx

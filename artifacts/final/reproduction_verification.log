@@ -1,0 +1,5 @@
+................................ [ 26%]
+...........................................................................................     [100%]
+123 passed, 89 subtests passed in 3.22s
+Verified 51 delivered checkpoint/configuration/CSV fingerprints against current frozen model source.
+Verification finished. Use --restore-data for a fresh checkout; --train starts the full experiment.

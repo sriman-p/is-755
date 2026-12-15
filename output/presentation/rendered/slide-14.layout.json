@@ -1,0 +1,7 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/e8cvgg","index":13,"layout":{"id":"ly/zy5o7yhk","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/7ilcfm1c","kind":"textbox","position":{"left":72,"top":48,"width":1136,"height":98},"text":"Forecast error changes as the target history becomes stale","style":{"fontSize":37,"typeface":"Arial","color":"#16516C","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"ch/hkn6dsf2","kind":"chart","position":{"left":94,"top":168,"width":1080,"height":420},"chartType":"line","title":""},
+{"id":"sh/wbedcvm9","kind":"textbox","position":{"left":76,"top":649,"width":1125,"height":42},"text":"External selected-target cohort. Gap settings are equally spaced categories; slopes are descriptive.","style":{"fontSize":16,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/va5w3qlo","kind":"textbox","position":{"left":1164,"top":677,"width":60,"height":25},"text":"14","style":{"fontSize":15,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

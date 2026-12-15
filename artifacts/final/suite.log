@@ -1,0 +1,41 @@
+COMPLETED 1/36 target_gru seed1 val=1.7512
+COMPLETED 2/36 target_gru seed0 val=1.8621
+COMPLETED 3/36 target_gru seed2 val=1.7090
+COMPLETED 4/36 target_map_gru seed0 val=1.7881
+COMPLETED 5/36 target_map_gru seed1 val=1.9852
+COMPLETED 6/36 target_map_gru seed2 val=1.8641
+COMPLETED 7/36 equal_gru seed0 val=1.7290
+COMPLETED 8/36 equal_gru seed1 val=1.7561
+COMPLETED 9/36 equal_gru seed2 val=1.9975
+COMPLETED 10/36 distance_gru seed0 val=1.7968
+COMPLETED 11/36 distance_gru seed1 val=1.7582
+COMPLETED 12/36 distance_gru seed2 val=1.7142
+COMPLETED 13/36 learned_gru seed0 val=1.8597
+COMPLETED 14/36 learned_gru seed1 val=1.7047
+COMPLETED 15/36 learned_gru seed2 val=1.7097
+COMPLETED 16/36 transformer seed0 val=1.8545
+COMPLETED 17/36 transformer seed1 val=1.7522
+COMPLETED 18/36 transformer seed2 val=1.6405
+COMPLETED 19/36 scene_attention seed0 val=1.5146
+COMPLETED 20/36 scene_attention seed2 val=1.5105
+COMPLETED 21/36 scene_attention seed1 val=1.5483
+COMPLETED 22/36 tcn_scene seed0 val=1.8387
+COMPLETED 23/36 tcn_scene seed1 val=1.6701
+COMPLETED 24/36 tcn_scene seed2 val=1.8734
+COMPLETED 25/36 graph_attention seed1 val=1.8084
+COMPLETED 26/36 graph_attention seed0 val=1.8222
+COMPLETED 27/36 graph_attention seed2 val=1.7548
+COMPLETED 28/36 latent_attention seed0 val=1.5590
+COMPLETED 29/36 latent_attention seed1 val=1.7239
+COMPLETED 30/36 latent_attention seed2 val=1.5530
+COMPLETED 31/36 conditional_vae seed0 val=1.5036
+COMPLETED 32/36 conditional_vae seed2 val=1.5961
+COMPLETED 33/36 conditional_vae seed1 val=1.5403
+COMPLETED 34/36 trajectory_diffusion seed0 val=3.8628
+COMPLETED 35/36 trajectory_diffusion seed2 val=3.9616
+COMPLETED 36/36 trajectory_diffusion seed1 val=3.9712
+{
+  "fits": 36,
+  "seconds": 2212.689960002899,
+  "external_scores_opened": false
+}

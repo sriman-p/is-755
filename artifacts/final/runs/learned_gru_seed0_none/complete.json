@@ -1,0 +1,18 @@
+{
+  "model": "learned_gru",
+  "seed": 0,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 18,
+  "validation_score": 1.8596610561034945,
+  "elapsed_seconds": 112.56612920761108,
+  "parameters_allocated": 97161,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/learned_gru_seed0_none/best.pt",
+  "training_fingerprint": "7cb276629a582505aacf4a3b48839664e68e87e635530c7d7965c2125fe26eac",
+  "checkpoint_sha256": "e26a48959f0790daa02c4067858a6f01431a62ab1a499d22dcbdcb664ef90446",
+  "output_sha256": {
+    "validation_predictions.csv": "4d3f05288b7ec71130565b1514c447ea883ee628f29ef16803e1cf45de61e19f",
+    "training.csv": "f4cd2d6d334e5fdec55a1315c0a51e25c9880af3176017673ff6cde13d549853"
+  }
+}

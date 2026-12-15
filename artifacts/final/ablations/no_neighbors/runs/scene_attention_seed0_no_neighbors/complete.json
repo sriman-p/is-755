@@ -1,0 +1,18 @@
+{
+  "model": "scene_attention",
+  "seed": 0,
+  "ablation": "no_neighbors",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 16,
+  "validation_score": 1.6969761312084768,
+  "elapsed_seconds": 349.22494196891785,
+  "parameters_allocated": 99321,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/ablations/no_neighbors/runs/scene_attention_seed0_no_neighbors/best.pt",
+  "training_fingerprint": "d6291dd6bfef37b915c99d45afd6f6202d0fe7bdf1a6850e51ff5101cb8ed2f1",
+  "checkpoint_sha256": "db598e307a6e9e70e29f802d8315c67d655d50a71bf8c2bdd07cc2e1c1186c7b",
+  "output_sha256": {
+    "validation_predictions.csv": "193077670d34063e092e8be4be28c334987aa7c561b1b74c7fd38abe9e6b57d8",
+    "training.csv": "3025a01c67a22071c2e14072f5933f12c3cf2b607737d0026c4c472ee7aa971f"
+  }
+}

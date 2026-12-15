@@ -1,0 +1,29 @@
+[
+  {
+    "file": "data/registered/training_20s/training_20s.tfrecord-00000-of-01000",
+    "first_scenario_id": "41600af30ab8cc55",
+    "time_steps": 198,
+    "first_timestamp": 0.0,
+    "last_timestamp": 19.7001690864563,
+    "tracks": 54,
+    "eligible_targets": 20
+  },
+  {
+    "file": "data/registered/training/training.tfrecord-00000-of-01000",
+    "first_scenario_id": "28fe360951cf98d6",
+    "time_steps": 91,
+    "first_timestamp": 0.0,
+    "last_timestamp": 8.9995,
+    "tracks": 16,
+    "eligible_targets": 9
+  },
+  {
+    "file": "data/registered/validation/validation.tfrecord-00000-of-00150",
+    "first_scenario_id": "b85e1bd6cc8e74c0",
+    "time_steps": 91,
+    "first_timestamp": 0.0,
+    "last_timestamp": 9.00002,
+    "tracks": 14,
+    "eligible_targets": 3
+  }
+]

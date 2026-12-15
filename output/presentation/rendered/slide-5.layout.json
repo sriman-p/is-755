@@ -1,0 +1,8 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/qgw6ps","index":4,"layout":{"id":"ly/zy5o7yhk","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/qpoze18z","kind":"textbox","position":{"left":72,"top":48,"width":1136,"height":98},"text":"Data auditing exposes dependence and selection limits","style":{"fontSize":37,"typeface":"Arial","color":"#16516C","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/bax0n6pk","kind":"textbox","position":{"left":82,"top":168,"width":1100,"height":128},"text":"Two malformed final fit/tune records are excluded without guessed alignment.","style":{"fontSize":28,"typeface":"Arial","color":"#172B38","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/kfqhkbq1","kind":"textbox","position":{"left":82,"top":308,"width":1100,"height":128},"text":"One accepted overlapping pair stays inside the external set and shares a source group.","style":{"fontSize":28,"typeface":"Arial","color":"#172B38","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/lgzitg7m","kind":"textbox","position":{"left":82,"top":448,"width":1100,"height":128},"text":"A source-balanced target cap and complete-label cohort limit population generalization.","style":{"fontSize":28,"typeface":"Arial","color":"#172B38","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/yd8zil8v","kind":"textbox","position":{"left":1190,"top":677,"width":34,"height":25},"text":"5","style":{"fontSize":15,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

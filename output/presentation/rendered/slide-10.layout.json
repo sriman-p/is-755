@@ -1,0 +1,6 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/i3ofbg","index":9,"layout":{"id":"ly/zy5o7yhk","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/apori5wj","kind":"textbox","position":{"left":72,"top":48,"width":1136,"height":98},"text":"A frozen fit phase precedes external scoring","style":{"fontSize":37,"typeface":"Arial","color":"#16516C","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/mx4z65sr","kind":"table","position":{"left":72,"top":168,"width":1136,"height":405},"text":"Control\tRule\nFitting\t12 neural variants, 3 seeds, width 48, 18 epochs, Adam 0.001\nCheckpoint selection\tValidation point ADE + mean nonzero-gap endpoint error\nPoint forecast\tHighest-logit path, or mean of six unranked generative samples\nCoverage\tminADE/minFDE with K=6 learned forecasts, K=1 physical controls\nUncertainty\tPaired source-group bootstrap for the single primary contrast","rows":6,"cols":2},
+{"id":"sh/wr69kfep","kind":"textbox","position":{"left":1164,"top":677,"width":60,"height":25},"text":"10","style":{"fontSize":15,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

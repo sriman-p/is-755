@@ -1,0 +1,46 @@
+{
+  "data": "data/processed/synthetic.npz",
+  "output": "artifacts/benchmark",
+  "models": [
+    "learned_gru"
+  ],
+  "seeds": [
+    0
+  ],
+  "epochs": 1,
+  "batch_size": 64,
+  "hidden": 48,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "threads": 2,
+  "data_sha256": "a7114b7e75790cae6b4c07f05041c23995b15a2e94c68a0d418f33c019f98e95",
+  "torch_version": "2.15.0",
+  "split_counts": {
+    "test": 240,
+    "train": 640,
+    "val": 160
+  },
+  "source_manifest": {
+    "source_kind": "synthetic",
+    "seed": 755,
+    "scenes": {
+      "train": 160,
+      "val": 40,
+      "test": 60
+    },
+    "examples": 1040,
+    "gaps_seconds": [
+      0,
+      0.5,
+      1,
+      2
+    ],
+    "sha256": "a7114b7e75790cae6b4c07f05041c23995b15a2e94c68a0d418f33c019f98e95",
+    "warning": "Engineering stress test with constructed correlated motion; not WOMD or a real-world generalization result.",
+    "generator": "scripts/generate_synthetic.py",
+    "neighbor_policy": "Nearest at last observed target state; frozen cohort; validity mask at each step."
+  },
+  "fixture_only": false,
+  "units": "meters",
+  "min_metric_note": "minade6/minfde6 use K=6 for learned models and K=1 for CV; inspect modes in predictions.csv."
+}

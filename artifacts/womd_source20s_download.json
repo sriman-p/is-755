@@ -1,0 +1,52 @@
+{
+  "bucket": "waymo_open_dataset_motion_v_1_3_1",
+  "files": [
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00000-of-01000",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00000-of-01000",
+      "bytes": 94580752,
+      "md5Hash": "HMuWFRWmcyPWg1jtA6+SGA==",
+      "server_md5_verified": true,
+      "sha256": "7e4162b2eff3e597124e13405d3a783976453865aba0021dc1416ea904432a6f",
+      "generation": "1760568188013947",
+      "tfrecord_all_records_crc32c_verified": true,
+      "records": 75
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00001-of-01000",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "bytes": 98219608,
+      "md5Hash": "8i1lH1aRjeOAWCKIdMQLpg==",
+      "server_md5_verified": true,
+      "sha256": "37868a008a384aa70172be3521035b33051f5dfafa0ebd0b56305a1685ee29dc",
+      "generation": "1760568192941259",
+      "tfrecord_all_records_crc32c_verified": true,
+      "records": 74
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00002-of-01000",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00002-of-01000",
+      "bytes": 83271546,
+      "md5Hash": "Ki36h4hrsOYCvlDN8+J6Tw==",
+      "server_md5_verified": true,
+      "sha256": "b2a9b9cf333223940d2e416f8c466659b124e18affac08bac90c51373c8c93b4",
+      "generation": "1760568199282391",
+      "tfrecord_all_records_crc32c_verified": true,
+      "records": 66
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00003-of-01000",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00003-of-01000",
+      "bytes": 101010883,
+      "md5Hash": "4+Hs49Ip350qlREBo8v6Pg==",
+      "server_md5_verified": true,
+      "sha256": "faae7830ec3dcef6553b4cae94c3060de5de49179bb0d02141ed449f6c150f99",
+      "generation": "1760568191738221",
+      "tfrecord_all_records_crc32c_verified": true,
+      "records": 78
+    }
+  ],
+  "bytes": 377082789,
+  "verified_at_utc": "2026-11-09T02:06:06.194663+00:00",
+  "records_total": 293
+}

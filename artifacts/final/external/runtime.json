@@ -1,0 +1,495 @@
+{
+  "captured_local_time": "2026-11-08T22:53:04.230815-05:00",
+  "hardware": {
+    "os": "Darwin",
+    "os_version": "27.2.0",
+    "architecture": "arm64",
+    "logical_cpus": 12,
+    "torch_version": "2.15.0",
+    "python_version": "3.15.2",
+    "device": "cpu",
+    "torch_intraop_threads": 2,
+    "torch_interop_threads": 12
+  },
+  "protocol": "Identical first64 validation rows, seed0 checkpoints, three warmup calls, ten inference-mode repeats; no other final training jobs active at audit start.",
+  "latency_note": "Amortized throughput at batch64, not single-target online latency. One objective/backward audit does not prove a parameter is reachable on every example.",
+  "inactive_head_note": "Several matched GRU controls allocate unused interaction parameters; generative encoders allocate ranked forecast heads unused by their own training objective. All are disclosed below.",
+  "methods": [
+    {
+      "model": "cv",
+      "seed": null,
+      "parameters_allocated": 0,
+      "parameters_connected_to_training_objective": 0,
+      "nonzero_gradient_elements_in_audit": 0,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "no fitted parameters",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 0.06964599015191197,
+      "batch_ms_mean": 0.07363338372670114,
+      "batch_ms_p10": 0.06377019453793764,
+      "batch_ms_p90": 0.08212526445277034,
+      "amortized_ms_per_example": 0.0010882185961236246,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": null
+    },
+    {
+      "model": "ca",
+      "seed": null,
+      "parameters_allocated": 0,
+      "parameters_connected_to_training_objective": 0,
+      "nonzero_gradient_elements_in_audit": 0,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "no fitted parameters",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 0.112229521619156,
+      "batch_ms_mean": 0.11224991758354008,
+      "batch_ms_p10": 0.11057083029299974,
+      "batch_ms_p90": 0.11444189585745335,
+      "amortized_ms_per_example": 0.0017535862752993125,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": null
+    },
+    {
+      "model": "target_gru",
+      "seed": 0,
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_objective": 79064,
+      "nonzero_gradient_elements_in_audit": 45020,
+      "inactive_parameters": [
+        {
+          "name": "neighbor_cell.weight_ih",
+          "parameters": 864
+        },
+        {
+          "name": "neighbor_cell.weight_hh",
+          "parameters": 6912
+        },
+        {
+          "name": "neighbor_cell.bias_ih",
+          "parameters": 144
+        },
+        {
+          "name": "neighbor_cell.bias_hh",
+          "parameters": 144
+        },
+        {
+          "name": "map_encoder.0.weight",
+          "parameters": 192
+        },
+        {
+          "name": "map_encoder.0.bias",
+          "parameters": 48
+        },
+        {
+          "name": "map_encoder.2.weight",
+          "parameters": 2304
+        },
+        {
+          "name": "map_encoder.2.bias",
+          "parameters": 48
+        },
+        {
+          "name": "neighbor_value.weight",
+          "parameters": 2496
+        },
+        {
+          "name": "neighbor_value.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.0.weight",
+          "parameters": 4800
+        },
+        {
+          "name": "attention_score.0.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.weight",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.bias",
+          "parameters": 1
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 14.068916498217732,
+      "batch_ms_mean": 14.047912403475493,
+      "batch_ms_p10": 13.910374697297812,
+      "batch_ms_p90": 14.188924699556082,
+      "amortized_ms_per_example": 0.21982682028465206,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "7f7caa2e76c549b689b7bdd7a63611bd3146efa1960349d05bcb2d2104151588"
+    },
+    {
+      "model": "target_map_gru",
+      "seed": 0,
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_objective": 81656,
+      "nonzero_gradient_elements_in_audit": 67544,
+      "inactive_parameters": [
+        {
+          "name": "neighbor_cell.weight_ih",
+          "parameters": 864
+        },
+        {
+          "name": "neighbor_cell.weight_hh",
+          "parameters": 6912
+        },
+        {
+          "name": "neighbor_cell.bias_ih",
+          "parameters": 144
+        },
+        {
+          "name": "neighbor_cell.bias_hh",
+          "parameters": 144
+        },
+        {
+          "name": "neighbor_value.weight",
+          "parameters": 2496
+        },
+        {
+          "name": "neighbor_value.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.0.weight",
+          "parameters": 4800
+        },
+        {
+          "name": "attention_score.0.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.weight",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.bias",
+          "parameters": 1
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 14.505500497762114,
+      "batch_ms_mean": 14.669083507033065,
+      "batch_ms_p10": 14.169557829154655,
+      "batch_ms_p90": 15.161362785147503,
+      "amortized_ms_per_example": 0.22664844527753303,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "1666022e6f991bc1423c7db9880250ea881b1e069076fdec662903b270f886df"
+    },
+    {
+      "model": "equal_gru",
+      "seed": 0,
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_objective": 92264,
+      "nonzero_gradient_elements_in_audit": 92264,
+      "inactive_parameters": [
+        {
+          "name": "attention_score.0.weight",
+          "parameters": 4800
+        },
+        {
+          "name": "attention_score.0.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.weight",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.bias",
+          "parameters": 1
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 16.905062540899962,
+      "batch_ms_mean": 16.96378340711817,
+      "batch_ms_p10": 16.800716595025733,
+      "batch_ms_p90": 17.19897951115854,
+      "amortized_ms_per_example": 0.2641416022015619,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "bd635971ade622da3eeb4be9e7f4d40a6fe925cba3fff0fa518ab60bae0bd093"
+    },
+    {
+      "model": "distance_gru",
+      "seed": 0,
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_objective": 92264,
+      "nonzero_gradient_elements_in_audit": 92264,
+      "inactive_parameters": [
+        {
+          "name": "attention_score.0.weight",
+          "parameters": 4800
+        },
+        {
+          "name": "attention_score.0.bias",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.weight",
+          "parameters": 48
+        },
+        {
+          "name": "attention_score.2.bias",
+          "parameters": 1
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 17.073958995752037,
+      "batch_ms_mean": 17.07062919740565,
+      "batch_ms_p10": 16.913774999557063,
+      "batch_ms_p90": 17.192962195258588,
+      "amortized_ms_per_example": 0.26678060930862557,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "e58b353b6720097bd9e2909db05c02451fc68bbc4119782339539f200ef464cf"
+    },
+    {
+      "model": "learned_gru",
+      "seed": 0,
+      "parameters_allocated": 97161,
+      "parameters_connected_to_training_objective": 97161,
+      "nonzero_gradient_elements_in_audit": 97161,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 20.398708526045084,
+      "batch_ms_mean": 20.483554305974394,
+      "batch_ms_p10": 20.19310030154884,
+      "batch_ms_p90": 20.6359253032133,
+      "amortized_ms_per_example": 0.31872982071945444,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "e26a48959f0790daa02c4067858a6f01431a62ab1a499d22dcbdcb664ef90446"
+    },
+    {
+      "model": "transformer",
+      "seed": 0,
+      "parameters_allocated": 125385,
+      "parameters_connected_to_training_objective": 125385,
+      "nonzero_gradient_elements_in_audit": 124221,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 23.102416977053508,
+      "batch_ms_mean": 23.10592479771003,
+      "batch_ms_p10": 22.86058270256035,
+      "batch_ms_p90": 23.333521105814725,
+      "amortized_ms_per_example": 0.36097526526646107,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "762ef7685ff63d9bc467adee1ec7fa92ec43b34d839c484373571d96a62f3800"
+    },
+    {
+      "model": "scene_attention",
+      "seed": 0,
+      "parameters_allocated": 99321,
+      "parameters_connected_to_training_objective": 99321,
+      "nonzero_gradient_elements_in_audit": 93501,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 52.868312515784055,
+      "batch_ms_mean": 52.89940840448253,
+      "batch_ms_p10": 52.75137470453046,
+      "batch_ms_p90": 53.04737109108828,
+      "amortized_ms_per_example": 0.8260673830591259,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "32cb7232010fb743ebf10216eca89108978ecba86daa9d74f96caa4029efe879"
+    },
+    {
+      "model": "tcn_scene",
+      "seed": 0,
+      "parameters_allocated": 88472,
+      "parameters_connected_to_training_objective": 88472,
+      "nonzero_gradient_elements_in_audit": 88472,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 18.867749982746318,
+      "batch_ms_mean": 18.937566893873736,
+      "batch_ms_p10": 18.598362483317032,
+      "batch_ms_p90": 19.38270417158492,
+      "amortized_ms_per_example": 0.2948085934804112,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "32fa3e7093c9d78836e9e513754e979e8755fd165c845a5a5e694054872240d9"
+    },
+    {
+      "model": "graph_attention",
+      "seed": 0,
+      "parameters_allocated": 102977,
+      "parameters_connected_to_training_objective": 102977,
+      "nonzero_gradient_elements_in_audit": 97157,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 31.426375004230067,
+      "batch_ms_mean": 31.487899913918227,
+      "batch_ms_p10": 31.31415412062779,
+      "batch_ms_p90": 31.791495461948216,
+      "amortized_ms_per_example": 0.4910371094410948,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "b44bc9b04c24badaef2813c7ec5d3e3a068f7984811821fb6107b59eea2ad3f1"
+    },
+    {
+      "model": "latent_attention",
+      "seed": 0,
+      "parameters_allocated": 99801,
+      "parameters_connected_to_training_objective": 99801,
+      "nonzero_gradient_elements_in_audit": 93981,
+      "inactive_parameters": [],
+      "zero_gradient_tensors": [],
+      "training_objective": "winner-take-all forecast + mode CE + gap reconstruction",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 22.838562494143844,
+      "batch_ms_mean": 22.818795894272625,
+      "batch_ms_p10": 22.664903587428853,
+      "batch_ms_p90": 22.976666130125523,
+      "amortized_ms_per_example": 0.35685253897099756,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "3e1f14c14ac256134789eb67aeb9c2e4587e7c44f6b9f3fced838cfae552e33d"
+    },
+    {
+      "model": "conditional_vae",
+      "seed": 0,
+      "parameters_allocated": 161853,
+      "parameters_connected_to_training_objective": 111735,
+      "nonzero_gradient_elements_in_audit": 111735,
+      "inactive_parameters": [
+        {
+          "name": "encoder.future_decoder.0.weight",
+          "parameters": 14208
+        },
+        {
+          "name": "encoder.future_decoder.0.bias",
+          "parameters": 96
+        },
+        {
+          "name": "encoder.future_decoder.2.weight",
+          "parameters": 34560
+        },
+        {
+          "name": "encoder.future_decoder.2.bias",
+          "parameters": 360
+        },
+        {
+          "name": "encoder.mode_classifier.weight",
+          "parameters": 888
+        },
+        {
+          "name": "encoder.mode_classifier.bias",
+          "parameters": 6
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "model.training_objective",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 53.67902049329132,
+      "batch_ms_mean": 53.815649898024276,
+      "batch_ms_p10": 53.576441295444965,
+      "batch_ms_p90": 54.270658624591306,
+      "amortized_ms_per_example": 0.8387346952076769,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "0b579a4daa37f3f9f6a00620b261f9318c5aaccfcb8a540030578c6d3c739532"
+    },
+    {
+      "model": "trajectory_diffusion",
+      "seed": 0,
+      "parameters_allocated": 195773,
+      "parameters_connected_to_training_objective": 145655,
+      "nonzero_gradient_elements_in_audit": 145655,
+      "inactive_parameters": [
+        {
+          "name": "encoder.future_decoder.0.weight",
+          "parameters": 14208
+        },
+        {
+          "name": "encoder.future_decoder.0.bias",
+          "parameters": 96
+        },
+        {
+          "name": "encoder.future_decoder.2.weight",
+          "parameters": 34560
+        },
+        {
+          "name": "encoder.future_decoder.2.bias",
+          "parameters": 360
+        },
+        {
+          "name": "encoder.mode_classifier.weight",
+          "parameters": 888
+        },
+        {
+          "name": "encoder.mode_classifier.bias",
+          "parameters": 6
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "training_objective": "model.training_objective",
+      "inactive_definition": "Autograd grad=None after the actual declared training objective; zero-valued gradients are counted as connected.",
+      "batch_size": 64,
+      "warmup_calls": 3,
+      "timed_calls": 10,
+      "batch_ms_median": 61.89372899825685,
+      "batch_ms_mean": 62.17335829278454,
+      "batch_ms_p10": 61.678479675902054,
+      "batch_ms_p90": 62.798566586570814,
+      "amortized_ms_per_example": 0.9670895155977632,
+      "timing_includes": "all causal input encoding, reconstruction, all declared forecast paths, and fixed-noise reverse sampling where applicable; excludes disk IO and data preparation",
+      "checkpoint_sha256": "456d8f16417ec87c913100ac6f7304ca7e5dcb18f82e2df47d19154958b451f6"
+    }
+  ]
+}

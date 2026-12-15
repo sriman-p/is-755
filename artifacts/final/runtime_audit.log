@@ -1,0 +1,14 @@
+Runtime cv: 0.07 ms/batch64; connected 0/0
+Runtime ca: 0.11 ms/batch64; connected 0/0
+Runtime target_gru: 14.07 ms/batch64; connected 79064/97161
+Runtime target_map_gru: 14.51 ms/batch64; connected 81656/97161
+Runtime equal_gru: 16.91 ms/batch64; connected 92264/97161
+Runtime distance_gru: 17.07 ms/batch64; connected 92264/97161
+Runtime learned_gru: 20.40 ms/batch64; connected 97161/97161
+Runtime transformer: 23.10 ms/batch64; connected 125385/125385
+Runtime scene_attention: 52.87 ms/batch64; connected 99321/99321
+Runtime tcn_scene: 18.87 ms/batch64; connected 88472/88472
+Runtime graph_attention: 31.43 ms/batch64; connected 102977/102977
+Runtime latent_attention: 22.84 ms/batch64; connected 99801/99801
+Runtime conditional_vae: 53.68 ms/batch64; connected 111735/161853
+Runtime trajectory_diffusion: 61.89 ms/batch64; connected 145655/195773

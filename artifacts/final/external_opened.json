@@ -1,0 +1,7 @@
+{
+  "opened_at_utc": "2026-11-09T03:16:15.062815+00:00",
+  "selection_frozen_sha256": "425a19764d5e130b4862c7df9c87c87cfa64fd6a8e46be067e74daa0ecca2c76",
+  "protocol_sha256": "fd16611615753db57bbe7e2a442fbddbe9ed0703a27345e6d990ddda7ef3d1a2",
+  "complete_main_fits": 36,
+  "purpose": "External scoring after all fits and validation-only architecture selection; no further architecture tuning."
+}

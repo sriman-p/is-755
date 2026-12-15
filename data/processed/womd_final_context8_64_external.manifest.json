@@ -1,0 +1,190 @@
+{
+  "protocol": "final registered WOMD source-record experiment with reserved official-validation external test",
+  "source_kind": "external9s",
+  "fixture_only": false,
+  "synthetic": false,
+  "development_pilot_sources_used": false,
+  "seed": 7552026,
+  "sources": [
+    {
+      "path": "data/registered/validation/validation.tfrecord-00000-of-00150",
+      "cohort": "external9s",
+      "sha256": "272260d9e724f429fd41ede3bbbb4776a6eb08aa419486317f6a2896205d3e18",
+      "bytes": 262636608,
+      "records": 286,
+      "all_tfrecord_crc32c_verified": true
+    }
+  ],
+  "source_records_scanned": 286,
+  "retained_valid_source_records": 286,
+  "contributing_source_groups": 284,
+  "groups_by_split": {
+    "test": 284
+  },
+  "source_records_by_split": {
+    "test": 286
+  },
+  "examples_by_split": {
+    "test": 2244
+  },
+  "targets_by_split": {
+    "test": 561
+  },
+  "examples": 2244,
+  "selected_targets": 561,
+  "all_eligible_targets": 4800,
+  "total_tracks": 18311,
+  "total_vehicle_tracks": 16377,
+  "all_eligible_speed_at_observed_index20": {
+    "count": 4800,
+    "mean": 2.2044893562841614,
+    "median": 0.0,
+    "p90": 9.012559287956483,
+    "moving_at_least1mps": 1328
+  },
+  "selected_speed_at_observed_index20": {
+    "count": 561,
+    "mean": 4.321327269520243,
+    "median": 0.09618025197066508,
+    "p90": 15.285307620493473,
+    "moving_at_least1mps": 231
+  },
+  "selection": "at most2eligible vehicles/source by SHA256(seed:target:scenario_id:track_id); all4masks; no motion priority",
+  "sample_weight": "eligible_vehicle_count/selected_vehicle_count in each source; inverse target inclusion probability, repeated consistently across masks",
+  "moving_stratum": "speed>=1m/s at index20, an observed target state common to all4gap settings",
+  "split": "new20s sources:SHA256(seed:split:scenario_id)<.8 train,otherwise validation; reserved official9s validation:testonly",
+  "source_grouping": "shared-moving-trajectory connected components; all crosssplit components quarantined",
+  "overlap_audit": "data/processed/womd_final_context16_64.overlap.json",
+  "excluded_malformed_records": [],
+  "quarantined_records": [],
+  "cutoff_index": 40,
+  "history_states": 21,
+  "gap_steps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "future_indices_inclusive": [
+    41,
+    70
+  ],
+  "windows_per_record": 1,
+  "neighbor_cap": 8,
+  "map_point_cap": 64,
+  "neighbor_cap_truncated_examples": 1688,
+  "array_shapes": {
+    "target": [
+      2244,
+      41,
+      6
+    ],
+    "target_valid": [
+      2244,
+      41
+    ],
+    "neighbors": [
+      2244,
+      41,
+      8,
+      6
+    ],
+    "neighbors_valid": [
+      2244,
+      41,
+      8
+    ],
+    "neighbor_ids": [
+      2244,
+      8
+    ],
+    "maps": [
+      2244,
+      64,
+      4
+    ],
+    "map_valid": [
+      2244,
+      64
+    ],
+    "reconstruction": [
+      2244,
+      20,
+      2
+    ],
+    "reconstruction_valid": [
+      2244,
+      20
+    ],
+    "future": [
+      2244,
+      30,
+      2
+    ],
+    "gap_steps": [
+      2244
+    ],
+    "anchor_velocity": [
+      2244,
+      2
+    ],
+    "relative_times": [
+      2244,
+      71
+    ],
+    "center": [
+      2244,
+      2
+    ],
+    "rotation": [
+      2244,
+      2,
+      2
+    ],
+    "scenario_ids": [
+      2244
+    ],
+    "target_ids": [
+      2244
+    ],
+    "group_ids": [
+      2244
+    ],
+    "split": [
+      2244
+    ],
+    "source_kind": [
+      2244
+    ],
+    "sample_weight": [
+      2244
+    ],
+    "sampling_probability": [
+      2244
+    ],
+    "eligible_targets_in_source": [
+      2244
+    ],
+    "moving_at_index20": [
+      2244
+    ],
+    "speed_at_index20": [
+      2244
+    ],
+    "neighbor_count_before_cap": [
+      2244
+    ]
+  },
+  "limitations": [
+    "Convenience shard subset, at most2vehicles/source, and common valid0:70cohort limit population generalization.",
+    "Inverse-inclusion weights address target subsampling within retained records, not shard or validity-cohort sampling bias.",
+    "Negative overlap screening does not prove source independence; sparse/static scenes, changed IDs/origins, and sampling can conceal overlap.",
+    "Source groups and seed repetitions must not be treated as additional independent target examples.",
+    "Masked annotations do not establish physical occlusion or online detector availability."
+  ],
+  "derived_from": {
+    "path": "data/processed/womd_final_context16_64_external.npz",
+    "sha256": "412bf0189e63e9e45f3fe5bd714e3d147484786e9869bc9c9ae1545447b71538",
+    "operation": "crop nearest context prefixes only; no label, group, source, selection, weight, or split changes"
+  }
+}

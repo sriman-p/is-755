@@ -1,0 +1,18 @@
+{
+  "model": "latent_attention",
+  "seed": 1,
+  "ablation": "none",
+  "data_sha256": "6fd03034b51a82c1c3d7d4fead1d6cf63298cbc7eab33f4c0308e634d3751a1e",
+  "epochs_budget": 18,
+  "selected_epoch": 18,
+  "validation_score": 1.7239282841926984,
+  "elapsed_seconds": 165.41491794586182,
+  "parameters_allocated": 99801,
+  "checkpoint": "/Users/sriman/Documents/is-755-project/artifacts/final/runs/latent_attention_seed1_none/best.pt",
+  "training_fingerprint": "3bf82da946e5ff589f00b461cbe8bb71aa59b8bc9639f842958c2640c4b07267",
+  "checkpoint_sha256": "5d1d629dad224302208d96da93bebf5cd0817f3e1ca0ae9f929da880eadba575",
+  "output_sha256": {
+    "validation_predictions.csv": "0e1934ad535105c333836dfd8d079d2ea7dfa9977c78de59284c87c91db1397e",
+    "training.csv": "8b54543ce870f915953c0ad009d1f73d7abc55990ff13b2ce8737bafab98ef05"
+  }
+}

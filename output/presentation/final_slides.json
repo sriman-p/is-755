@@ -1,0 +1,704 @@
+[
+  {
+    "kind": "cover",
+    "title": "Interaction-aware vehicle position\nreconstruction and trajectory forecasting\nunder missing observations",
+    "notes": "Controlled comparison of established compact forecasting mechanisms. The target is known and annotations are artificially withheld.\n\nPrimary data source: Ettinger et al., WOMD (ICCV 2021), https://arxiv.org/abs/2104.10133. The report and saved manifests identify the exact registered release, files, target-selection policy and custom task.",
+    "subtitle": "IS 755 Final Project\nTeam Vision\nVamsi and Sriman"
+  },
+  {
+    "kind": "columns",
+    "title": "Can neighbors improve a temporarily unobserved vehicle estimate?",
+    "notes": "The primary hypothesis is learned versus distance weighting at the one-second missing-interval endpoint. Advanced families are exploratory comparisons. The task does not certify physical visibility.",
+    "columns": [
+      {
+        "title": "Known target",
+        "body": "A tracked vehicle loses its own annotations for 0.5, 1 or 2 seconds."
+      },
+      {
+        "title": "Available context",
+        "body": "Neighbor annotations and static lane geometry remain available up to each reconstruction step."
+      },
+      {
+        "title": "Two outputs",
+        "body": "Reconstruct hidden positions. Forecast three seconds after a shared later cutoff."
+      }
+    ]
+  },
+  {
+    "kind": "table",
+    "title": "Every model receives the same target and gap protocol",
+    "notes": "Indices are inclusive. Actual timestamps drive integration. Twenty-one observations span about two seconds. Gap comparisons also change the earlier observed window.",
+    "table": {
+      "headers": [
+        "Gap",
+        "Observed target",
+        "Hidden target",
+        "Future labels"
+      ],
+      "rows": [
+        [
+          "0 s",
+          "20-40",
+          "None",
+          "41-70"
+        ],
+        [
+          "0.5 s",
+          "15-35",
+          "36-40",
+          "41-70"
+        ],
+        [
+          "1 s",
+          "10-30",
+          "31-40",
+          "41-70"
+        ],
+        [
+          "2 s",
+          "0-20",
+          "21-40",
+          "41-70"
+        ]
+      ],
+      "widths": [
+        0.15,
+        0.3,
+        0.26,
+        0.29
+      ]
+    },
+    "footnote": "Custom cutoff index 40. This differs from the official WOMD index-10 prediction challenge."
+  },
+  {
+    "kind": "table",
+    "title": "Separate source cohorts support fitting and external evaluation",
+    "notes": "All target instances and masks from a source stay together. Counts identify source-record/track pairs, rather than proven globally unique physical vehicles. The external sample comes from reserved official validation windows. Three seeds do not multiply independent targets.",
+    "table": {
+      "headers": [
+        "Partition",
+        "Groups",
+        "Target instances",
+        "Target/mask pairs"
+      ],
+      "rows": [
+        [
+          "Training",
+          "901",
+          "1,783",
+          "7,132"
+        ],
+        [
+          "Validation",
+          "239",
+          "468",
+          "1,872"
+        ],
+        [
+          "External",
+          "284",
+          "561",
+          "2,244"
+        ]
+      ],
+      "widths": [
+        0.25,
+        0.23,
+        0.26,
+        0.26
+      ]
+    },
+    "footnote": "At most two eligible target instances per source, selected by an ID hash. Four masks per target."
+  },
+  {
+    "kind": "text",
+    "title": "Data auditing exposes dependence and selection limits",
+    "notes": "Multi-track fingerprints identify one overlapping pair within the external cohort and group those windows. Negative screening does not establish independence. The source cap changes population weighting; inverse-inclusion sensitivity addresses only within-source subsampling.\n\nThe cache counts serialized records rather than independent traffic events. The hash-based two-target cap changes population weighting without using future motion. A negative trajectory-overlap screen cannot establish source independence.",
+    "paragraphs": [
+      "Two malformed final fit/tune records are excluded without guessed alignment.",
+      "One accepted overlapping pair stays inside the external set and shares a source group.",
+      "A source-balanced target cap and complete-label cohort limit population generalization."
+    ]
+  },
+  {
+    "kind": "table",
+    "title": "Fourteen methods cover distinct mechanism families",
+    "notes": "These are compact implementations rather than reproductions of named driving systems. Sources: Social Attention, AgentFormer, Scene Informer, Wayformer, TCN, GAT, Perceiver, CVAE, DDPM and DDIM. Full references accompany the report.\n\nForecasting context: AgentFormer https://arxiv.org/abs/2103.14023; Scene Informer https://arxiv.org/abs/2309.13893; Wayformer https://arxiv.org/abs/2207.05844. Missing-observation context: Liao et al. https://doi.org/10.24963/ijcai.2024/756; Krueger et al. https://doi.org/10.1109/LRA.2022.3196459. These sources establish prior mechanisms; they do not establish our comparative results. The compact implementations are not named-paper reproductions.",
+    "table": {
+      "headers": [
+        "Role",
+        "Variants"
+      ],
+      "rows": [
+        [
+          "Physical controls",
+          "Constant velocity, constant acceleration"
+        ],
+        [
+          "Target and map controls",
+          "Target GRU, target + map GRU"
+        ],
+        [
+          "Primary weighting ablation",
+          "Equal, distance, learned GRU"
+        ],
+        [
+          "History sensitivity",
+          "Transformer/GRU hybrid"
+        ],
+        [
+          "Advanced encoders",
+          "Scene attention, causal TCN, graph attention, latent attention"
+        ],
+        [
+          "Generative heads",
+          "Conditional VAE, residual-trajectory diffusion"
+        ]
+      ],
+      "widths": [
+        0.34,
+        0.66
+      ]
+    }
+  },
+  {
+    "kind": "columns",
+    "title": "The primary GRU comparison changes the weighting rule",
+    "notes": "The scorer uses target hidden state, neighbor hidden state and relative position/velocity. Shared parameter shapes do not imply identical loss-connected parameter counts. Source: Social Attention https://arxiv.org/abs/1710.04689\n\nCandidate IDs are fixed using the last observed target state. Invalid candidates receive zero weight; an empty valid set gives zero neighbor context. Conditional scene-token weights are contextualized by previous token mixing and cannot be interpreted as causal physical-agent influence.",
+    "columns": [
+      {
+        "title": "Equal and distance",
+        "body": "Uniform weights or normalized 1 / (1 + distance).\n\nCandidates, recurrent encoders, decoder and masks remain paired."
+      },
+      {
+        "title": "Learned",
+        "body": "Masked scores depend on motion history and the current target estimate.\n\nWeights update as available evidence changes."
+      }
+    ],
+    "footnote": "Primary endpoint: learned-minus-distance position error at the end of a 1 s gap."
+  },
+  {
+    "kind": "columns",
+    "title": "Advanced encoders change how context enters the forecast",
+    "notes": "TCN: Bai et al. 2018, https://arxiv.org/abs/1803.01271. Graph attention: Velickovic et al. 2018, https://arxiv.org/abs/1710.10903. Latent bottleneck: Jaegle et al. 2021, https://proceedings.mlr.press/v139/jaegle21a.html\n\nThe TCN uses depthwise separable causal kernel-3 convolutions with per-time channel normalization. Its 31-state field covers the complete 21-sample target history, but not every early state of a 41-slot neighbor stream. The graph and latent models change context fusion rather than the masking protocol.",
+    "columns": [
+      {
+        "title": "Causal TCN",
+        "body": "Dilations 1, 2, 4, 8\n\n31-state receptive field\n\nTarget-query scene attention",
+        "fontSize": 24
+      },
+      {
+        "title": "Graph attention",
+        "body": "Two directed message layers\n\nRelative motion edge features\n\nNeighbor-to-neighbor evidence",
+        "fontSize": 24
+      },
+      {
+        "title": "Latent attention",
+        "body": "Eight learned latent queries\n\nCompressed scene transformer\n\nTarget-state readout",
+        "fontSize": 24
+      }
+    ]
+  },
+  {
+    "kind": "columns",
+    "title": "Generative heads produce six unranked future samples",
+    "notes": "The CVAE uses a learned conditional prior and a separate supervised posterior, 16 latent dimensions, a fixed 10 m residual scale, and beta rising to 0.01 over five epochs. Diffusion uses 32 cosine noise levels and deterministic DDIM sampling with eta zero. Its fixed clean-residual guard is 80 m per coordinate. These are compact conditional generation heads, without a calibrated probability claim. Sources: Sohn et al. 2015, https://papers.nips.cc/paper/2015/file/8d55a249e6baa5c06772297520da2051-Paper.pdf; Ho et al. 2020, https://arxiv.org/abs/2006.11239; Song et al. 2021, https://arxiv.org/abs/2010.02502; Nichol and Dhariwal 2021, https://proceedings.mlr.press/v139/nichol21a.html\n\nEach generative fit independently trains the same scene-reconstructor architecture; it does not reuse frozen scene-attention weights. The CVAE objective averages normalized forecast-coordinate MSE (10 m residual scale), adds gap MSE in square metres, and averages KL across 16 latent dimensions with the stated beta anneal. It is a weighted surrogate, not a calibrated likelihood. The diffusion objective uses noise MSE plus gap MSE. Six samples are unranked; uniform empirical masses are not learned mode probabilities. Original scored forecast heads remain allocated and computed but have no gradient path to either generative objective.",
+    "columns": [
+      {
+        "title": "Conditional VAE",
+        "body": "Learned prior conditioned on permitted context\n\nPosterior sees labels only in supervised training\n\n16 latent dimensions"
+      },
+      {
+        "title": "Trajectory diffusion",
+        "body": "Noise prediction on normalized residual paths\n\n32 cosine levels with deterministic DDIM\n\nFixed +/-80 m residual guard"
+      }
+    ],
+    "footnote": "The point forecast is the sample mean. A fixed first sample is reported separately from point and oracle metrics."
+  },
+  {
+    "kind": "table",
+    "title": "A frozen fit phase precedes external scoring",
+    "notes": "Each neural variant receives three fitted seeds and an 18-epoch budget. Checkpoint selection uses validation point ADE plus nonzero-gap endpoint error. The external partition does not select architecture, epochs, or a favorable sample bank. Family comparisons beyond the primary weighting contrast are exploratory. Fixed per-example generative seeds preserve sampling under batching and reordering.\n\nArchitecture selection compares twelve fitted neural variants by mean three-seed validation utility before external scoring; CV and CA are external references rather than fitted selection candidates. The method suite and five supplementary controls were also predeclared. The original weighting contrast is primary; the other comparisons are exploratory. Matching width, heads and epochs does not match active capacity, objective scale, optimization quality or runtime.",
+    "table": {
+      "headers": [
+        "Control",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "Fitting",
+          "12 neural variants, 3 seeds, width 48, 18 epochs, Adam 0.001"
+        ],
+        [
+          "Checkpoint selection",
+          "Validation point ADE + mean nonzero-gap endpoint error"
+        ],
+        [
+          "Point forecast",
+          "Highest-logit path, or mean of six unranked generative samples"
+        ],
+        [
+          "Coverage",
+          "minADE/minFDE with K=6 learned forecasts, K=1 physical controls"
+        ],
+        [
+          "Uncertainty",
+          "Paired source-group bootstrap for the single primary contrast"
+        ]
+      ],
+      "widths": [
+        0.3,
+        0.7
+      ]
+    }
+  },
+  {
+    "kind": "finding",
+    "title": "The primary interval does not resolve a clear direction",
+    "notes": "This is the primary contrast; the other predeclared comparisons are exploratory. The interval is conditional on retained source groups and the fitted seed set. It does not establish universal WOMD behavior.\n\nThe primary estimate uses 561 source-record/track target instances in 284 detected source groups. Average matched errors over the three fitted seeds before the 2,000-draw source-group bootstrap. Interpret the interval and declared sign together rather than treating the point ranking as a confirmed benefit. This is separate from the earlier development-pilot result.",
+    "value": "-0.0036 m",
+    "body": "Learned minus distance GRU\n1 s gap endpoint position error\n\n95% interval [-0.0102, +0.0032] m",
+    "footnote": "Source-group bootstrap after averaging matched fitted seeds within each target."
+  },
+  {
+    "kind": "table",
+    "title": "External 1 s gap results for physical and recurrent controls",
+    "notes": "All values are in metres and average fitted seeds. Physical controls have one path, while learned methods have six. Ranked point forecasts use the highest-logit path. This family summary does not replace the prespecified paired uncertainty analysis. Discuss exact differences without interpreting every nominal ranking as a significant effect.\n\nThree fitted seeds are repeated model fits, not three times as many traffic scenes. Oracle minima choose complete candidate paths and may choose different modes for ADE and FDE. Physical baselines use K=1 and learned methods K=6. Point forecasts and oracle coverage answer different questions; seed SD and full per-example rows are retained in the report/exports.",
+    "table": {
+      "headers": [
+        "Method",
+        "Point ADE",
+        "Point FDE",
+        "minADE",
+        "Gap end"
+      ],
+      "rows": [
+        [
+          "Constant velocity",
+          "1.842",
+          "3.874",
+          "1.842",
+          "0.315"
+        ],
+        [
+          "Constant acceleration",
+          "1.712",
+          "3.807",
+          "1.712",
+          "0.263"
+        ],
+        [
+          "Target GRU",
+          "1.446",
+          "3.127",
+          "0.643",
+          "0.249"
+        ],
+        [
+          "Target + map GRU",
+          "1.478",
+          "3.120",
+          "0.690",
+          "0.265"
+        ],
+        [
+          "Equal GRU",
+          "1.431",
+          "2.984",
+          "0.690",
+          "0.258"
+        ],
+        [
+          "Distance GRU",
+          "1.373",
+          "2.856",
+          "0.678",
+          "0.244"
+        ],
+        [
+          "Learned GRU",
+          "1.348",
+          "2.820",
+          "0.664",
+          "0.240"
+        ],
+        [
+          "Hybrid transformer",
+          "1.293",
+          "2.683",
+          "0.676",
+          "0.250"
+        ],
+        [
+          "Scene attention",
+          "1.189",
+          "2.517",
+          "0.597",
+          "0.219"
+        ]
+      ],
+      "widths": [
+        0.34,
+        0.17,
+        0.17,
+        0.16,
+        0.16
+      ],
+      "fontSize": 19
+    },
+    "tableHeight": 430,
+    "footnote": "Lower is better. Scores describe this selected external cohort."
+  },
+  {
+    "kind": "table",
+    "title": "Advanced and generative families have different tradeoffs",
+    "notes": "The generative point forecast averages six unranked samples. Oracle minADE can improve through candidate coverage even when point prediction worsens. The report retains per-seed variation, energy score, sample dispersion and fixed first-sample errors. A method can therefore perform well on one metric and poorly on another.\n\nScene attention and CVAE have nearly identical one-second point-ADE means; their small descriptive difference does not establish a meaningful separation. Diffusion has worse point and oracle error than CV under this fixed budget. The energy score and sample dispersion accompany accuracy without establishing probability calibration.",
+    "table": {
+      "headers": [
+        "Method",
+        "Point ADE",
+        "Point FDE",
+        "minADE",
+        "Gap end"
+      ],
+      "rows": [
+        [
+          "Constant velocity",
+          "1.842",
+          "3.874",
+          "1.842",
+          "0.315"
+        ],
+        [
+          "Scene attention",
+          "1.189",
+          "2.517",
+          "0.597",
+          "0.219"
+        ],
+        [
+          "Causal TCN",
+          "1.447",
+          "3.041",
+          "0.665",
+          "0.269"
+        ],
+        [
+          "Graph attention",
+          "1.378",
+          "2.861",
+          "0.711",
+          "0.299"
+        ],
+        [
+          "Latent attention",
+          "1.256",
+          "2.661",
+          "0.625",
+          "0.233"
+        ],
+        [
+          "Conditional VAE",
+          "1.190",
+          "2.543",
+          "0.712",
+          "0.196"
+        ],
+        [
+          "Trajectory diffusion",
+          "3.450",
+          "6.234",
+          "3.165",
+          "0.224"
+        ]
+      ],
+      "widths": [
+        0.34,
+        0.17,
+        0.17,
+        0.16,
+        0.16
+      ],
+      "fontSize": 19
+    },
+    "tableHeight": 405,
+    "footnote": "All family comparisons are exploratory. No single metric establishes universal superiority."
+  },
+  {
+    "kind": "chart",
+    "title": "Forecast error changes as the target history becomes stale",
+    "notes": "The native chart uses point ADE from saved external scores. Larger gaps shift the 21-sample observed target history earlier. The learned-method lines average three fitted seeds, while CV uses one deterministic path. The same target cohort appears within every gap, but history content changes between gaps.\n\nThe native chart treats the four gap settings as categories, so equal horizontal spacing does not imply equal elapsed-time differences or justify slope comparisons. The report figure uses numeric gap spacing. Each larger gap also shifts the entire observed target window earlier, changing history content as well as staleness.",
+    "chart": {
+      "type": "line",
+      "categories": [
+        "0",
+        "0.5",
+        "1",
+        "2"
+      ],
+      "series": [
+        {
+          "name": "Constant velocity",
+          "values": [
+            0.8241304094054854,
+            1.363902381337422,
+            1.8418639807392463,
+            3.106672229987375
+          ],
+          "fill": "#748795",
+          "line": {
+            "fill": "#748795",
+            "width": 2
+          }
+        },
+        {
+          "name": "Distance GRU",
+          "values": [
+            0.7261360378308411,
+            1.0620994585910972,
+            1.3731246801238204,
+            2.407342051265986
+          ],
+          "fill": "#9462a6",
+          "line": {
+            "fill": "#9462a6",
+            "width": 2
+          }
+        },
+        {
+          "name": "Scene attention",
+          "values": [
+            0.5801344443570803,
+            0.9125897148585327,
+            1.189327174061118,
+            2.096138123876625
+          ],
+          "fill": "#195f7b",
+          "line": {
+            "fill": "#195f7b",
+            "width": 2
+          }
+        },
+        {
+          "name": "Causal TCN",
+          "values": [
+            0.7213536473428271,
+            1.11648581878006,
+            1.4473582913526912,
+            2.4878776844776835
+          ],
+          "fill": "#3d9b82",
+          "line": {
+            "fill": "#3d9b82",
+            "width": 2
+          }
+        },
+        {
+          "name": "Conditional VAE",
+          "values": [
+            0.6371633921059837,
+            0.933232168076572,
+            1.1899824181247327,
+            2.1819676561740384
+          ],
+          "fill": "#bb5370",
+          "line": {
+            "fill": "#bb5370",
+            "width": 2
+          }
+        },
+        {
+          "name": "Trajectory diffusion",
+          "values": [
+            3.250791433306585,
+            3.2850622945220005,
+            3.4499959929387485,
+            4.318212498743054
+          ],
+          "fill": "#6c7f41",
+          "line": {
+            "fill": "#6c7f41",
+            "width": 2
+          }
+        }
+      ],
+      "yTitle": "Point ADE (m)",
+      "xTitle": "Target observation gap (s)"
+    },
+    "footnote": "External selected-target cohort. Gap settings are equally spaced categories; slopes are descriptive."
+  },
+  {
+    "kind": "table",
+    "title": "Motion and sampling sensitivity change the measured population",
+    "notes": "Moving means speed at least 1 m/s at observed index 20. This stratum is stable across gap settings. Inverse-inclusion weights address the two-vehicle source cap within sampled records. They do not correct convenience-shard sampling, the complete-label rule, or undetected event dependence.\n\nAt the one-second gap, slow/stationary strata contain 330 target instances and 204 source groups; moving strata contain 231 instances and 154 groups. Source groups may occur in both strata. Inverse-inclusion weights correct only target subsampling inside retained source records, not convenience-shard selection, invalid-label exclusions or hidden source dependence.",
+    "table": {
+      "headers": [
+        "Method",
+        "Slow/stationary ADE",
+        "Moving ADE",
+        "Vehicle-weighted ADE"
+      ],
+      "rows": [
+        [
+          "Constant velocity",
+          "0.514",
+          "3.739",
+          "1.249"
+        ],
+        [
+          "Distance GRU",
+          "0.565",
+          "2.527",
+          "1.016"
+        ],
+        [
+          "Scene attention",
+          "0.433",
+          "2.270",
+          "0.799"
+        ],
+        [
+          "Causal TCN",
+          "0.512",
+          "2.784",
+          "0.964"
+        ],
+        [
+          "Conditional VAE",
+          "0.453",
+          "2.243",
+          "0.804"
+        ],
+        [
+          "Trajectory diffusion",
+          "3.111",
+          "3.935",
+          "3.329"
+        ]
+      ],
+      "widths": [
+        0.3,
+        0.24,
+        0.22,
+        0.24
+      ],
+      "fontSize": 19
+    },
+    "footnote": "1 s gap. Actual target and group counts accompany the complete result exports."
+  },
+  {
+    "kind": "two_tables",
+    "title": "Context sensitivity and computation accompany accuracy",
+    "notes": "The neural architecture for the five retrained context settings is selected among the twelve trainable variants using mean validation utility before external scores. CV and CA remain comparison baselines, rather than fitted selection candidates. These exploratory ablations retain source/target cohorts. Runtime includes actual sampling. Shared width and epochs do not equalize capacity or compute. Loss-connected counts indicate gradient-tensor presence, not parameter importance.\n\nThe validation-selected neural architecture is Scene attention. The five retrained controls have three seeds each and retain targets, masks and source groups. Their uncertainty analysis is an exploratory five-test Holm family, separate from the twelve neural-minus-CV point-ADE comparisons. Local timing is median batch time for batch size 64, 2 CPU threads, 3 warmups and 10 repeats, with fitting jobs inactive. Loss-connected counts mean autograd gradient-tensor presence for the actual objective on the audit batch, including zero-valued gradients; they are not parameter-importance scores or a proof of reachability for every example.",
+    "tables": [
+      {
+        "title": "Retrained context settings",
+        "headers": [
+          "Setting",
+          "Point ADE",
+          "Gap end"
+        ],
+        "rows": [
+          [
+            "main",
+            "1.189",
+            "0.219"
+          ],
+          [
+            "no_neighbors",
+            "1.214",
+            "0.227"
+          ],
+          [
+            "no_maps",
+            "1.219",
+            "0.223"
+          ],
+          [
+            "context16_32",
+            "1.191",
+            "0.209"
+          ],
+          [
+            "context8_64",
+            "1.177",
+            "0.219"
+          ],
+          [
+            "context16_64",
+            "1.173",
+            "0.211"
+          ]
+        ],
+        "widths": [
+          0.48,
+          0.26,
+          0.26
+        ],
+        "fontSize": 18
+      },
+      {
+        "title": "Measured local cost",
+        "headers": [
+          "Method",
+          "Connected params",
+          "ms / batch"
+        ],
+        "rows": [
+          [
+            "Distance GRU",
+            "92,264",
+            "17.1"
+          ],
+          [
+            "Scene attention",
+            "99,321",
+            "52.9"
+          ],
+          [
+            "Causal TCN",
+            "88,472",
+            "18.9"
+          ],
+          [
+            "Conditional VAE",
+            "111,735",
+            "53.7"
+          ],
+          [
+            "Trajectory diffusion",
+            "145,655",
+            "61.9"
+          ]
+        ],
+        "widths": [
+          0.43,
+          0.33,
+          0.24
+        ],
+        "fontSize": 18
+      }
+    ],
+    "footnote": "1 s external errors (m). CPU batch 64, 2 threads, 3 warmups/10 repeats; amortized throughput."
+  },
+  {
+    "kind": "image",
+    "title": "Replayed cases expose remaining failure modes",
+    "notes": "The first case has the largest CV gap-end error. The second is the middle lexical scenario/target ID among index-20-moving targets, excluding the first. Shading marks the one-second reconstruction gap; later errors compare point forecasts. Vertical scales differ. The validation-selected architecture and seed 0 were fixed for illustration. Cases are not selected merely to demonstrate a learned-model gain. Removing neighbors changes the input distribution. Contextualized attention weights do not identify causal importance of individual vehicles.",
+    "path": "/Users/sriman/Documents/is-755-project/output/figures/final_slide_cases.png",
+    "alt": "External position errors during reconstruction and forecasting",
+    "body": "Shading marks the 1 s gap. Later errors compare point forecasts. The two panels use separate vertical scales."
+  },
+  {
+    "kind": "text",
+    "title": "The completed study answers a bounded empirical question",
+    "notes": "The completed comparison makes no algorithmic-novelty, named-model-reproduction, physical-occlusion safety, uncertainty-calibration or faculty-acceptance claim. Full primary references accompany the final report.\n\nSix readable professor comments are addressed with evidence. One collapsed additional comment and the unreleased final rubric cannot be certified as resolved. No course submission, faculty acceptance or unverified independent student authorship is claimed. Students must review and understand the generated implementation, measurements and prose.",
+    "paragraphs": [
+      "Learned minus distance endpoint error: -0.0036 m; 95% interval [-0.0102, +0.0032] m.",
+      "Fourteen compact variants are compared under one audited task and frozen external evaluation.",
+      "The report preserves negative results, selection limits, and actual computation."
+    ],
+    "fontSize": 25,
+    "footnote": "Team Vision. Full references, source manifests, checkpoints and reproducibility instructions accompany the report."
+  }
+]

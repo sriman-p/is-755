@@ -1,0 +1,164 @@
+{
+  "bucket": "waymo_open_dataset_motion_v_1_3_1",
+  "purpose": "new final-experiment source cohort; pilot shards00000-00003 excluded",
+  "frozen_at_utc": "2026-11-09T02:22:13.693380+00:00",
+  "files": [
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00004-of-01000",
+      "bytes": 87487907,
+      "md5Hash": "/Ab0uIWDhLfn4CmZhtFqYw==",
+      "generation": "1760568192653233",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00004-of-01000",
+      "sha256": "9b0731468597b52d411d50c9cee3fe39da35bfd799659c6a071d06e09c946e44",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00005-of-01000",
+      "bytes": 85811840,
+      "md5Hash": "guyU5Zl9sBCiDO0BVqEuxw==",
+      "generation": "1760568189872157",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00005-of-01000",
+      "sha256": "a0142a940b9f258282aa85f491b54c245b779f0eb81477822f339e3588362e66",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00006-of-01000",
+      "bytes": 108465218,
+      "md5Hash": "eFJskbXGy4BcfmBHqaYsFw==",
+      "generation": "1760568197415166",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00006-of-01000",
+      "sha256": "b2ec322e11f55e997f7b4ac4eb017d53e75f33cf63e127099cf8b716b86db0a6",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00007-of-01000",
+      "bytes": 94133978,
+      "md5Hash": "tSMMQrpoKw4GBV+6FEcAsA==",
+      "generation": "1760568192615399",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00007-of-01000",
+      "sha256": "39c5b3d0b57e7b2c76d4dd787da5760b742e30d9bb76442827905e9e49f07a04",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00008-of-01000",
+      "bytes": 105660912,
+      "md5Hash": "SjK3u47ZN09+LZbZiK9rCw==",
+      "generation": "1760568193506705",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00008-of-01000",
+      "sha256": "38aaaa761ffabe74819a1be14c27159fa61243d387fd6039eaf834c5e7a9b6a5",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00009-of-01000",
+      "bytes": 106002862,
+      "md5Hash": "zlKRBSqfXlFAYidSd7Qc7A==",
+      "generation": "1760568194250452",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00009-of-01000",
+      "sha256": "0b49cd0ac65597309346fec54db0bc5ab3a92ca1a77a5de5dede2afae6a7ac05",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00010-of-01000",
+      "bytes": 103853331,
+      "md5Hash": "hF48umvvc8dEXtHcEmkMSQ==",
+      "generation": "1760568194186595",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00010-of-01000",
+      "sha256": "91b52656a589f170de62efb3da40ff04d5c0566e57248199bce814867c0e2ad3",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00011-of-01000",
+      "bytes": 98704878,
+      "md5Hash": "+VAf+zNOrV+cjHKHlsh01w==",
+      "generation": "1760568193142447",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00011-of-01000",
+      "sha256": "84c8803f6625682ed75a1527001799278f221edd93faa0770ed2cadaccb03222",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00012-of-01000",
+      "bytes": 99203646,
+      "md5Hash": "/64gpoEgwQXvUpfclXxKFQ==",
+      "generation": "1760568197670503",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00012-of-01000",
+      "sha256": "96a117d00e84bb381a009965fc6040cc934c301bc3ad393cab951e5b8fdb1d67",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00013-of-01000",
+      "bytes": 87776688,
+      "md5Hash": "q+traE5ybYpl6b9Iv+3FyQ==",
+      "generation": "1760568194321372",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00013-of-01000",
+      "sha256": "e319b7a40e402ec48f64c573708fac7ce09a892b8756cc108d56509068abb861",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00014-of-01000",
+      "bytes": 113731474,
+      "md5Hash": "OmWnwR4x2FquhL+i9nL5/Q==",
+      "generation": "1760568198651461",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00014-of-01000",
+      "sha256": "1883f96bef64eee3710c8bbe223d32a2270a9e395914e2c9b548391f705c6a26",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00015-of-01000",
+      "bytes": 83775089,
+      "md5Hash": "YE70xQ3gkrmcD9UzeAh6aw==",
+      "generation": "1760568196192301",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00015-of-01000",
+      "sha256": "1d7e090e6a81780249c17d6009524cf03949853b812aed21e8d5802838911f98",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00016-of-01000",
+      "bytes": 93629697,
+      "md5Hash": "dXcWOObq71KLbqc+atczNQ==",
+      "generation": "1760568196192773",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00016-of-01000",
+      "sha256": "f57e09bd6d7f4b2042bb222e6a01a94ab99433bf727783ffcaeede1c01246729",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00017-of-01000",
+      "bytes": 86768741,
+      "md5Hash": "W5bcpZm0kQKPOL3ORVExbA==",
+      "generation": "1760568196206554",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00017-of-01000",
+      "sha256": "9f5f475a1e7e6d29a57a1882cace6f45f4a6b1b2db06d1096064877dd0e30253",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00018-of-01000",
+      "bytes": 80180556,
+      "md5Hash": "1DuryFDOmKOHU1i/2hn0Sw==",
+      "generation": "1760568197218105",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00018-of-01000",
+      "sha256": "103d972ef021c4b72d9d5e2676c9a8f7637f7f978dcb54513d2f1934fd1f051d",
+      "server_md5_verified": true
+    },
+    {
+      "object": "uncompressed/scenario/training_20s/training_20s.tfrecord-00019-of-01000",
+      "bytes": 103364051,
+      "md5Hash": "Ck/x9jNPZOW1dBM7l7EeTw==",
+      "generation": "1760568200276382",
+      "local_path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00019-of-01000",
+      "sha256": "6f18db51bf8957c1dc2274b66bd524aa3099587997482185e2de20cf5c54ab46",
+      "server_md5_verified": true
+    }
+  ],
+  "status": "download_complete",
+  "bytes": 1538550868,
+  "verified_at_utc": "2026-11-09T02:28:07.099678+00:00",
+  "external_source": {
+    "object": "uncompressed/scenario/validation/validation.tfrecord-00000-of-00150",
+    "bytes": 262636608,
+    "md5Hash": "xwE3mLaWOlP26Jd5Hhr8Ow==",
+    "sha256": "272260d9e724f429fd41ede3bbbb4776a6eb08aa419486317f6a2896205d3e18",
+    "generation": "1760568030494990",
+    "local_path": "/Users/sriman/Documents/is-755-project/data/registered/validation/validation.tfrecord-00000-of-00150",
+    "server_md5_verified": true
+  },
+  "bytes_including_external": 1801187476
+}

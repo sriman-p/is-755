@@ -1,0 +1,33 @@
+{
+  "source_records_scanned": 293,
+  "source_records": 292,
+  "all_eligible_targets": 4702,
+  "selected_targets": 563,
+  "examples": 2252,
+  "source_records_by_split": {
+    "val": 40,
+    "test": 40,
+    "train": 212
+  },
+  "examples_by_split": {
+    "train": 1652,
+    "val": 296,
+    "test": 304
+  },
+  "selected_speed_index30_mps": {
+    "count": 563,
+    "median": 0.10018693617521089,
+    "p90": 15.323408641234792,
+    "mean": 4.295629714415362,
+    "at_least1mps": 239
+  },
+  "neighbor8_cap_truncated_examples": 1656,
+  "exclusions": [
+    {
+      "source_file": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "record_index": 42,
+      "reason": "Scenario 424ff6ebf97676ac: timestamp/track length mismatch",
+      "action": "exclude whole record; no inferred alignment or padding"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Registered WOMD source-record pilot; diagnostic example, not causal interpretation",
+  "model": "scene_attention",
+  "scenario_id": "9adafd638f77e66",
+  "row_index": 1246,
+  "selection": "Largest CV top1 ADE at1s gap among test scenes; independent of learned-model scores",
+  "seed": 0,
+  "with_neighbors_top1_ade": 9.287281036376953,
+  "without_neighbors_top1_ade": 9.712876319885254,
+  "warning": "Removing inputs creates distribution shift. A change in error does not establish that attention identifies a causal influence. After scene self-attention, slot weights refer to contextualized tokens, not isolated raw agents.",
+  "neighbor_attention_mass_during_gap": [
+    0.4856528043746948,
+    0.4931281507015228,
+    0.49937862157821655,
+    0.5059400200843811,
+    0.5129308104515076,
+    0.5187577605247498,
+    0.5255202651023865,
+    0.5346759557723999,
+    0.546242892742157,
+    0.559626042842865
+  ]
+}

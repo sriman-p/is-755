@@ -1,0 +1,7 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/g72i3m","index":3,"layout":{"id":"ly/zy5o7yhk","name":"Blank"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/03q5onip","kind":"textbox","position":{"left":72,"top":48,"width":1136,"height":98},"text":"Separate source cohorts support fitting and external evaluation","style":{"fontSize":37,"typeface":"Arial","color":"#16516C","bold":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/65sr69ob","kind":"table","position":{"left":72,"top":168,"width":1136,"height":405},"text":"Partition\tGroups\tTarget instances\tTarget/mask pairs\nTraining\t901\t1,783\t7,132\nValidation\t239\t468\t1,872\nExternal\t284\t561\t2,244","rows":4,"cols":4},
+{"id":"sh/nap0jup4","kind":"textbox","position":{"left":76,"top":649,"width":1125,"height":42},"text":"At most two eligible target instances per source, selected by an ID hash. Four masks per target.","style":{"fontSize":16,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/29gzapoj","kind":"textbox","position":{"left":1190,"top":677,"width":34,"height":25},"text":"4","style":{"fontSize":15,"typeface":"Arial","color":"#526571","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

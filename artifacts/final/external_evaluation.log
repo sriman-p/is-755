@@ -1,0 +1,60 @@
+Evaluated cv seed0
+Evaluated ca seed0
+Evaluated target_gru seed0
+Evaluated target_gru seed1
+Evaluated target_gru seed2
+Evaluated target_map_gru seed0
+Evaluated target_map_gru seed1
+Evaluated target_map_gru seed2
+Evaluated equal_gru seed0
+Evaluated equal_gru seed1
+Evaluated equal_gru seed2
+Evaluated distance_gru seed0
+Evaluated distance_gru seed1
+Evaluated distance_gru seed2
+Evaluated learned_gru seed0
+Evaluated learned_gru seed1
+Evaluated learned_gru seed2
+Evaluated transformer seed0
+Evaluated transformer seed1
+Evaluated transformer seed2
+Evaluated scene_attention seed0
+Evaluated scene_attention seed1
+Evaluated scene_attention seed2
+Evaluated tcn_scene seed0
+Evaluated tcn_scene seed1
+Evaluated tcn_scene seed2
+Evaluated graph_attention seed0
+Evaluated graph_attention seed1
+Evaluated graph_attention seed2
+Evaluated latent_attention seed0
+Evaluated latent_attention seed1
+Evaluated latent_attention seed2
+Evaluated conditional_vae seed0
+Evaluated conditional_vae seed1
+Evaluated conditional_vae seed2
+Evaluated trajectory_diffusion seed0
+Evaluated trajectory_diffusion seed1
+Evaluated trajectory_diffusion seed2
+{
+  "rows": 85272,
+  "fits": 36,
+  "primary": {
+    "contrast": "learned_gru minus distance_gru",
+    "metric": "gap_end_error",
+    "gap_seconds": 1.0,
+    "unit": "meters",
+    "difference": -0.0035723257692009476,
+    "ci95": [
+      -0.010235370456320036,
+      0.00318579469439436
+    ],
+    "source_group_clusters": 284,
+    "bootstrap_draws": 2000,
+    "seeds_per_model": {
+      "learned_gru": 3,
+      "distance_gru": 3
+    },
+    "interpretation": "Negative favors learned weights; source-group bootstrap conditional on this dataset and fitted seeds, not WOMD-wide evidence."
+  }
+}

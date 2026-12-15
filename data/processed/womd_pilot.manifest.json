@@ -1,0 +1,202 @@
+{
+  "source_kind": "registered official WOMD v1.3.1 training_20s source-record pilot",
+  "fixture_only": false,
+  "synthetic": false,
+  "status": "custom source-record held-out pilot; not official WOMD challenge evaluation",
+  "seed": 7552026,
+  "sources": [
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00000-of-01000",
+      "sha256": "7e4162b2eff3e597124e13405d3a783976453865aba0021dc1416ea904432a6f",
+      "bytes": 94580752,
+      "records": 75,
+      "tfrecord_all_crc32c_verified": true
+    },
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "sha256": "37868a008a384aa70172be3521035b33051f5dfafa0ebd0b56305a1685ee29dc",
+      "bytes": 98219608,
+      "records": 74,
+      "tfrecord_all_crc32c_verified": true
+    },
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00002-of-01000",
+      "sha256": "b2a9b9cf333223940d2e416f8c466659b124e18affac08bac90c51373c8c93b4",
+      "bytes": 83271546,
+      "records": 66,
+      "tfrecord_all_crc32c_verified": true
+    },
+    {
+      "path": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00003-of-01000",
+      "sha256": "faae7830ec3dcef6553b4cae94c3060de5de49179bb0d02141ed449f6c150f99",
+      "bytes": 101010883,
+      "records": 78,
+      "tfrecord_all_crc32c_verified": true
+    }
+  ],
+  "source_records": 292,
+  "source_records_scanned": 293,
+  "excluded_source_records": [
+    {
+      "source_file": "/Users/sriman/Documents/is-755-project/data/registered/training_20s/training_20s.tfrecord-00001-of-01000",
+      "record_index": 42,
+      "reason": "Scenario 424ff6ebf97676ac: timestamp/track length mismatch",
+      "action": "exclude whole record; no inferred alignment or padding"
+    }
+  ],
+  "source_grouping": "original approximately 20 s Scenario ID; one cutoff per record; all targets and masks from a record share a split",
+  "split_policy": "SHA256(seed:split:scenario_id) fixed thresholds .70/.85; no label stratification",
+  "target_selection": "at most 2 common-eligible non-SDC vehicles per source, smallest SHA256(seed:target:scenario_id:track_id); no future-motion ranking",
+  "cutoff_index": 40,
+  "forecast_indices_inclusive": [
+    41,
+    70
+  ],
+  "observed_history_states": 21,
+  "gap_steps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "windows_per_source": 1,
+  "all_eligible_targets": 4702,
+  "selected_targets": 563,
+  "examples": 2252,
+  "source_records_by_split": {
+    "val": 40,
+    "test": 40,
+    "train": 212
+  },
+  "contributing_source_records_by_split": {
+    "train": 209,
+    "val": 39,
+    "test": 39
+  },
+  "examples_by_split": {
+    "train": 1652,
+    "val": 296,
+    "test": 304
+  },
+  "selected_targets_by_split": {
+    "train": 413,
+    "val": 74,
+    "test": 76
+  },
+  "total_tracks": 28583,
+  "total_vehicle_tracks": 24701,
+  "all_eligible_speed_index30_mps": {
+    "count": 4702,
+    "median": 0.0,
+    "p90": 8.380928210507344,
+    "mean": 2.1879961619766024,
+    "at_least1mps": 1248
+  },
+  "selected_speed_index30_mps": {
+    "count": 563,
+    "median": 0.10018693617521089,
+    "p90": 15.323408641234792,
+    "mean": 4.295629714415362,
+    "at_least1mps": 239
+  },
+  "all_vehicle_observation_completeness0to70": {
+    "mean": 0.37509344150405044,
+    "median": 0.19718309859154928
+  },
+  "neighbor8_cap_truncated_examples": 1656,
+  "coordinates": "last observed target center/heading; xy metres, velocities m/s",
+  "neighbors": "8 nearest tracks valid at last target observation within50m; candidate IDs fixed before target gap; timestep masks applied",
+  "maps": "32 nearest static lane-centerline xy/tangent points",
+  "official_9s_validation_used": false,
+  "array_shapes": {
+    "target": [
+      2252,
+      41,
+      6
+    ],
+    "target_valid": [
+      2252,
+      41
+    ],
+    "neighbors": [
+      2252,
+      41,
+      8,
+      6
+    ],
+    "neighbors_valid": [
+      2252,
+      41,
+      8
+    ],
+    "neighbor_ids": [
+      2252,
+      8
+    ],
+    "maps": [
+      2252,
+      32,
+      4
+    ],
+    "map_valid": [
+      2252,
+      32
+    ],
+    "reconstruction": [
+      2252,
+      20,
+      2
+    ],
+    "reconstruction_valid": [
+      2252,
+      20
+    ],
+    "future": [
+      2252,
+      30,
+      2
+    ],
+    "gap_steps": [
+      2252
+    ],
+    "anchor_velocity": [
+      2252,
+      2
+    ],
+    "relative_times": [
+      2252,
+      71
+    ],
+    "center": [
+      2252,
+      2
+    ],
+    "rotation": [
+      2252,
+      2,
+      2
+    ],
+    "scenario_ids": [
+      2252
+    ],
+    "target_ids": [
+      2252
+    ],
+    "group_ids": [
+      2252
+    ],
+    "split": [
+      2252
+    ]
+  },
+  "limitations": [
+    "A small first-four-shard convenience pilot; not a representative dataset sample or powered confirmatory test.",
+    "Only two ID-hash-selected eligible vehicles per source are used for throughput, with no motion-priority selection.",
+    "Source-record splitting prevents sharing generated masks/targets across splits. Scenario IDs alone do not rule out dependence between different source records.",
+    "The common valid-0:70 cohort favors continuously labeled tracks and can overrepresent stationary vehicles.",
+    "Annotation masking does not establish physical occlusion or online detector availability.",
+    "Eight-neighbor/32-map-point caps reduce context."
+  ],
+  "neighbor_cap": 8,
+  "map_point_cap": 32
+}
