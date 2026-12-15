@@ -18,6 +18,8 @@ FIXTURE = ROOT / "data/raw/motion_data_one_scenario.tfrecord"
 class DataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not FIXTURE.exists():
+            raise unittest.SkipTest("Public test fixture absent; run `python scripts/fetch_fixtures.py` or `python scripts/reproduce_final.py`.")
         cls.scenario = parse_scenario(next(iter_tfrecord(FIXTURE)))
 
     def test_crc32c_known_vector_and_corruption(self):

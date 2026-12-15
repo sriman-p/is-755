@@ -17,7 +17,7 @@ This repository contains the complete, audited codebase, trained model checkpoin
 | **LaTeX Source & Figures** | [`paper/IS755_Final_Project_Report_NeurIPS2026.tex`](paper/IS755_Final_Project_Report_NeurIPS2026.tex) (`paper/figures/`, `paper/references.bib`) |
 | **Colab Live Inference Notebook (Zero Setup)** | [`inference/IS755_Inference.ipynb`](inference/IS755_Inference.ipynb) — [Open in Colab](https://colab.research.google.com/github/sriman-p/is-755/blob/main/inference/IS755_Inference.ipynb) |
 | **Colab Full Audited Results & Verification Notebook** | [`notebooks/IS755_Final_Project.ipynb`](notebooks/IS755_Final_Project.ipynb) — [Open in Colab](https://colab.research.google.com/github/sriman-p/is-755/blob/main/notebooks/IS755_Final_Project.ipynb) |
-| **Core Model & Attention Code** | [`src/is755_motion/`](src/is755_motion/) (`models.py`, `attention.py`, `encoders.py`, `generative.py`, `baselines.py`, `metrics.py`) |
+| **Core Model & Attention Code** | [`src/is755_motion/`](src/is755_motion/) (`models.py`, `attention.py`, `advanced.py`, `generative.py`, `data.py`, `overlap.py`) |
 | **Experiment, Audit & CLI Scripts** | [`scripts/`](scripts/) (`reproduce_final.py`, `run_final_experiments.py`, `predict_final.py`, `final_statistics.py`) |
 | **Automated Test Suite** | [`tests/`](tests/) (123 unit tests + 89 subtests covering causality, invariances, and data/model integrity) |
 | **Frozen External Metrics & Statistical Tests** | [`artifacts/final/external/summary.json`](artifacts/final/external/summary.json), [`artifacts/final/analysis/statistical_comparisons.json`](artifacts/final/analysis/statistical_comparisons.json) |
@@ -46,7 +46,7 @@ No GPU, Google Drive mount, or Waymo credentials are required to run either note
 
 ### Option 2: Run Locally (Verify Checkpoints, Run All Tests & Offline Inference CLI)
 
-Tested on Python 3.10+ (executed environment: Python 3.15, PyTorch 2.15, NumPy 2.5.4 on Apple Silicon CPU; `pyproject.toml` declares portable dependencies and `requirements-lock.txt` records the exact lockfile).
+Tested on Python 3.11+ (executed environment: Python 3.15, PyTorch 2.15, NumPy 2.5.4 on Apple Silicon CPU; `pyproject.toml` declares portable dependencies and `requirements-lock.txt` records the exact lockfile).
 
 ```bash
 # 1. Clone the repository
@@ -63,9 +63,9 @@ python scripts/reproduce_final.py
 ```
 
 `python scripts/reproduce_final.py` (default verification mode):
-- Generates `data/processed/synthetic.npz` if absent,
+- Downloads & SHA-256-verifies the two tiny public Waymo unit-test fixtures (`scripts/fetch_fixtures.py`) and generates `data/processed/synthetic.npz` if absent,
 - Cryptographically verifies all **51 delivered checkpoint, configuration, and CSV SHA-256 fingerprints** (`36` main fits + `15` ablation fits) against the frozen Python source files,
-- Runs the complete `pytest -q` suite (causality/zero-leakage assertions, permutation/batch invariances, kinematics, generative heads, and statistical helpers),
+- Runs the full `pytest -q` suite (causality/zero-leakage assertions, permutation/batch invariances, kinematics, generative heads, and statistical helpers; 10 WOMD-only integration tests skip gracefully when licensed shards are absent),
 - Does **not** overwrite `artifacts/final/` or require Waymo credentials.
 
 #### Run the Offline Single-Target Prediction CLI Locally

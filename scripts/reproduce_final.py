@@ -53,6 +53,7 @@ def main():
             if not (ROOT/(prefix+'_train.npz')).exists():
                 command('derive_context_variant.py','--output-prefix',prefix,'--neighbor-cap',neighbors,'--map-point-cap',maps)
         command('audit_development_overlap.py');command('audit_final_data.py')
+    if not (ROOT/'data/raw/motion_data_one_scenario.tfrecord').exists():command('fetch_fixtures.py')
     if not (ROOT/'data/processed/synthetic.npz').exists():command('generate_synthetic.py')
     verify_delivered_fits()
     subprocess.run([sys.executable,'-m','pytest','-q'],check=True,cwd=ROOT)
